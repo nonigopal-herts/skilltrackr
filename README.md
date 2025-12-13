@@ -20,7 +20,8 @@ The result is a concrete, end-to-end example of **applied NLP + vector retrieval
 ---
 
 ## High-Level Architecture
-![Architecture](./img/skilltrackr-system-design.png System Architecture)
+![Architecture](./img/skilltrackr-system-design.png "System Architecture")
+
 
 ### Frontend
 - React + Vite + Tailwind  
