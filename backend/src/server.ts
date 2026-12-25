@@ -15,6 +15,7 @@ import coursesRoutes from './routes/courses';
 import recommendRoutes from './routes/recommend';
 import CourseDirectoryRoutes from './routes/courseDirectory';
 import pathsRoutes from './routes/paths';
+import moduleExplorerRoutes from './routes/moduleExplorer';
 
 const app = express();
 const PORT = 4000;
@@ -35,6 +36,7 @@ app.use('/api/courses', coursesRoutes);
 app.use('/api/courseDirectory', CourseDirectoryRoutes);
 app.use('/api/recommendations', recommendRoutes);
 app.use('/api/paths', pathsRoutes);
+app.use('/api/modules', moduleExplorerRoutes);
 
 // Initialize DB tables on boot
 initDb().then(() => {
