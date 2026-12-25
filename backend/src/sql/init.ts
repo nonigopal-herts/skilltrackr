@@ -3,6 +3,7 @@
  * Ensures pgvector and pgcrypto extensions.
  */
 import { query } from './db';
+import { initModuleExplorer } from './moduleExplorer';
 
 export async function initDb() {
   await query(`CREATE EXTENSION IF NOT EXISTS vector;`);
@@ -90,4 +91,6 @@ export async function initDb() {
     created_at TIMESTAMPTZ DEFAULT now(),
     PRIMARY KEY (user_id, course_id, action)
   );`);
+
+  await initModuleExplorer();
 }
