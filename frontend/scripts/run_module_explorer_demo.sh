@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Local-only three-process demo. --verify performs smoke checks and exits.
+# Local-only demo. --verify runs HTTP checks; --acceptance adds browser checks.
 set -euo pipefail
 mode="${1:-}"
-if [[ -n "$mode" && "$mode" != "--verify" ]]; then echo "Usage: $0 [--verify]" >&2; exit 1; fi
+if [[ -n "$mode" && "$mode" != "--verify" && "$mode" != "--acceptance" ]]; then echo "Usage: $0 [--verify|--acceptance]" >&2; exit 1; fi
 cd "$(git rev-parse --show-toplevel)"
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 [[ -x "$model_python" ]] || { echo "Embedding virtual environment is missing" >&2; exit 1; }
@@ -63,13 +63,20 @@ ready "http://127.0.0.1:8002/health" "$embedding_pid"
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 ready "http://127.0.0.1:5173/api/modules?limit=1" "$frontend_pid"
 
-if [[ "$mode" == "--verify" ]]; then
+if [[ "$mode" == "--verify" || "$mode" == "--acceptance" ]]; then
   python3 -B frontend/scripts/verify_module_proxy.py
+  if [[ "$mode" == "--acceptance" ]]; then
+    node frontend/tests/moduleExplorer.browser.cjs online
+  fi
   kill "$embedding_pid"
   wait "$embedding_pid" 2>/dev/null || true
   embedding_pid=""
   python3 -B frontend/scripts/verify_module_proxy.py --model-offline
   echo "ST-001-09: real frontend proxy checks passed"
+  if [[ "$mode" == "--acceptance" ]]; then
+    node frontend/tests/moduleExplorer.browser.cjs offline
+    echo "ST-001-10: real browser acceptance checks passed"
+  fi
 else
   echo "Module Explorer ready: http://localhost:5173/modules"
   if [[ -n "${CODESPACE_NAME:-}" && -n "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}" ]]; then
