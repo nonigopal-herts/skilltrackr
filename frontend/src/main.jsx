@@ -9,19 +9,22 @@ import UploadResume from './pages/UploadResume.jsx'
 import Recommendations from './pages/Recommendations.jsx'
 import Courses from './pages/Courses.jsx'
 import PathPlanner from './pages/PathPlanner.jsx'
+import ModuleExplorer from './pages/ModuleExplorer.jsx'
 
 
 const api = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const moduleApi = import.meta.env.VITE_MODULE_API_URL || '/api';
 
 function Nav() {
   const token = localStorage.getItem('token');
   return (
-    <nav className="bg-white shadow p-4 flex gap-4">
+    <nav aria-label="Main navigation" className="bg-white shadow p-4 flex flex-wrap items-center gap-x-4 gap-y-2">
       <Link to="/" className="font-semibold">SkillTrackr</Link>
       {token && <Link to="/profile">Profile</Link>}
       {token && <Link to="/upload">Upload CV</Link>}
       {token && <Link to="/recommendations">Recommendations</Link>}
       <Link to="/courses">Courses</Link>
+      <Link to="/modules" className="font-medium text-teal-800">Module Explorer</Link>
       {token && <Link to="/path">Course Path</Link>}
       <div className="ml-auto">
         {token ? <button className="text-red-600" onClick={() => { localStorage.removeItem('token'); location.href = '/' }}>Logout</button> : <>
@@ -267,6 +270,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/courses" element={<Courses api={api} />} />
+        <Route path="/modules" element={<ModuleExplorer api={moduleApi} />} />
         <Route path="/login" element={<Login api={api} />} />
         <Route path="/register" element={<Register api={api} />} />
         <Route path="/profile" element={<RequireAuth><Profile api={api} /></RequireAuth>} />
