@@ -5,16 +5,15 @@ import { getClient } from './db';
 /** Run the additive Module Explorer schema as one atomic transaction. */
 export async function initModuleExplorer(): Promise<void> {
   // The current Dockerfile includes src. Works from src/sql and dist/sql.
-  const migrationPath = path.resolve(
-    __dirname,
-    '../../src/sql/migrations/001_module_explorer.sql'
-  );
-  const sql = readFileSync(migrationPath, 'utf8');
+  const migrations = ['001_module_explorer.sql', '002_module_keyword_search.sql']
+    .map(name => readFileSync(path.resolve(__dirname, '../../src/sql/migrations', name), 'utf8'));
   const client = await getClient();
   let discard = false;
   try {
     await client.query('BEGIN');
-    await client.query(sql);
+    for (const sql of migrations) {
+      await client.query(sql);
+    }
     await client.query('COMMIT');
   } catch (error) {
     try {
