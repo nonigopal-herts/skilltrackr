@@ -12,6 +12,7 @@ import PathPlanner from './pages/PathPlanner.jsx'
 import ModuleExplorer from './pages/ModuleExplorer.jsx'
 import RagAssistant from './pages/RagAssistant.jsx'
 import EvaluationDashboard from './pages/EvaluationDashboard.jsx'
+import ReviewDashboard from './pages/ReviewDashboard.jsx'
 
 
 const api = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
@@ -29,6 +30,7 @@ function Nav() {
       <Link to="/modules" className="font-medium text-teal-800">Module Explorer</Link>
       <Link to="/assistant" className="font-medium text-teal-800">Learning Assistant</Link>
       <Link to="/evaluation" className="font-medium text-teal-800">AI Evaluation Lab</Link>
+      <Link to="/review" className="font-medium text-teal-800">Human Review</Link>
       {token && <Link to="/path">Course Path</Link>}
       <div className="ml-auto">
         {token ? <button className="text-red-600" onClick={() => { localStorage.removeItem('token'); location.href = '/' }}>Logout</button> : <>
@@ -277,6 +279,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/modules" element={<ModuleExplorer api={moduleApi} />} />
         <Route path="/assistant" element={<RagAssistant api={moduleApi} />} />
         <Route path="/evaluation" element={<EvaluationDashboard />} />
+        <Route path="/review" element={<ReviewDashboard />} />
         <Route path="/login" element={<Login api={api} />} />
         <Route path="/register" element={<Register api={api} />} />
         <Route path="/profile" element={<RequireAuth><Profile api={api} /></RequireAuth>} />
