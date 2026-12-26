@@ -1,0 +1,668 @@
+{
+  "report_kind": "rag_evaluation",
+  "report_version": "1.0.0",
+  "run_id": "6846fdf6-faa5-4e1a-af77-899e6b988e67",
+  "generated_at_utc": "2026-12-26T22:40:58.594546+00:00",
+  "dataset_id": "skilltrackr-educational-eval",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "daae9a8f760b776425fbadf405cd39f4ce563e182ceafb1a1d53e2fd5b2989e3",
+  "embedding_model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "configured_local_model": {
+    "alias": "skilltrackr-qwen25-1.5b-q4km",
+    "name": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "dd26da440ef0330c47919d1ecae0966d24022222",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "llama.cpp b13712",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 400
+  },
+  "provenance": {
+    "git_head_at_run": "19b4f4ee9d1809e8b02218a2b07f14a1046ac2bf",
+    "source_sha256": {
+      "evaluation/rag_metrics.py": "6f646199226a6fc7ed76d71451c3c092de70e48a5ceda1f7dade34854f11e650",
+      "evaluation/run_rag.py": "4554f430c200e1f40fab5e3eb0d6856e46ec973990a69d5f06bbbddbd59fe8e0",
+      "evaluation/validate_dataset.py": "a878e90f1e7cdff386acf9d2f14da16ef9c282351cf90af1657a625fc3807ed4",
+      "evaluation/run_retrieval.py": "ff5f925518bab4a98cdbe926797c4580960ce909fb576781369de5f10279903c",
+      "evaluation/scripts/export_catalogue.sql": "9c38e675c4607dc7a63dcae73497c5419e8dd8241241e6149cc2079a3776c650",
+      "evaluation/scripts/export_rag_chunks.sql": "bfc8a4b4b60f083021dcc8728715a21f585560daea236ecbee58ca168d31f825",
+      "evaluation/scripts/run_rag_evaluation.sh": "6e66b450b3ce51542aae228adf6c6548062fa5252bfdf440b6585a802bd86618",
+      "backend/src/services/ragAssistant.ts": "6dc30eb962f521d04372a76be8d04a8483ac998665113eab20dccb2e535515be",
+      "backend/src/services/ragGrounding.ts": "8e441cb642cab3af99c599b57b5c54a4c01f74878c94ec06cdbabddce819a41f",
+      "backend/src/services/localRagModel.ts": "a5c9987f2c7c8ec86fb1006e796d261bbf8544909304b726127f8b620cc86e23",
+      "backend/src/routes/ragAssistant.ts": "607f85c38533febfdda4a48a0679ae9a96c035ab1670aadea55ab6135f6375f5",
+      "backend/src/services/moduleExplorer.ts": "9fcd528e940f29b0326c53c33653ba56c6197ad62deb07c37319f1a467a2f2d2",
+      "backend/src/sql/migrations/005_rag_evidence_search.sql": "5e82a81cfceefb7febeaae0e5e3b0f36e94ae2328e35e251b33dfea8e19e3202",
+      "parsing/module_embeddings.py": "9abf099d140f80488a894e7292a030973906e50bfeaaccad4c2d7fef318b0cc0",
+      "parsing/module_embedding_server.py": "adc0dd0f910ec3069cb0a89ddab759a69648c05b496907bd83a234c6e9fb32f0",
+      "ops/scripts/run_local_llm.sh": "e60cc071d044be461c22515c2570fd1923da66509e31647a760ee011d2978f46"
+    },
+    "note": "HEAD may be the parent during pre-commit verification; source hashes identify the measured code."
+  },
+  "settings": {
+    "api": "http://127.0.0.1:4000/api/rag/ask",
+    "candidate_limit": 6,
+    "maximum_context_passages": 4,
+    "case_policy": "one sequential real request per case; no retry or tuning",
+    "review_policy": "structural checks independent of backend; semantic correctness and groundedness pending human review",
+    "status_match_policy": "only matching answered or insufficient_evidence status counts; all errors remain mismatches",
+    "source_alignment_policy": "expected document identity and anchor coverage computed only on verified answers to answerable cases",
+    "timing": "local HTTP round trip, including embedding and model inference when called"
+  },
+  "corpus": {
+    "modules": 15,
+    "documents": 30,
+    "chunks": 33,
+    "corpus_sha256": "0dc77b9be85aa66a86eab26f86a49a157b2857714880a333a47d952dcfafadc2",
+    "chunk_snapshot_sha256": "8fdeb1db124321fb4a191f6d705c536b76397a466452fa5cdc52e4fd9f193fab"
+  },
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "category": "answerable",
+      "question": "How can I find relevant passages and ground answers in cited evidence?",
+      "scope_module_code": null,
+      "expected_status": "answered",
+      "reference_answer": "Turn text into embeddings to retrieve candidate chunks, then inspect cited passages before accepting an answer.",
+      "rubric": [
+        "Mention retrieving candidate chunks or comparing keyword and semantic retrieval.",
+        "Mention reviewing the cited passages before accepting the answer."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "Learners turn text into embeddings, retrieve candidate chunks for a question and compare keyword retrieval with semantic retrieval."
+        },
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "They inspect the cited passages before accepting an answer."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 18054.318,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "b970ddd3-08f0-47a2-8e54-3d743a7d144a",
+      "claims": [
+        {
+          "text": "To find relevant passages and ground answers in cited evidence, learners should inspect the cited passages before accepting an answer.",
+          "citation_id": "E2",
+          "quote": "A synthetic educational archive contains module descriptions and learning guides."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "3248f218-b92b-4b7f-8e88-c46ef145d000",
+          "module_code": "ST106",
+          "module_title": "Semantic Search and Grounded AI",
+          "source_system": "synthetic",
+          "document_id": "35d3f5b8-f9b1-4a98-96c9-629175d7d682",
+          "document_revision": 1,
+          "document_title": "Semantic Search and Grounded AI — Learning guide",
+          "document_sha256": "bd3002f852caf3490f82b093b10733e91d894e1baa5b81b13ac592d07d15e1cc",
+          "source_key": "learning-guide",
+          "chunk_id": "3b4b10f5-fd1e-4fd7-b5b6-d65eba09ff82",
+          "chunk_index": 0,
+          "excerpt": "A synthetic educational archive contains module descriptions and learning guides. Learners turn text into embeddings, retrieve candidate chunks for a question and compare keyword retrieval with semantic retrieval. They inspect the cited passages before accepting an answer. When the catalogue lacks evidence, the assistant should state the limitation rather than invent a course or qualification."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 3,
+        "retrieval_ms": 105,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 17926,
+        "usage": {
+          "prompt_tokens": 553,
+          "completion_tokens": 54,
+          "total_tokens": 607
+        },
+        "total_ms": 18033
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 2,
+        "anchors_in_cited_excerpts": 2,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-002",
+      "category": "scoped_answerable",
+      "question": "What two query construction approaches are compared in the relational database exercise?",
+      "scope_module_code": "ST101",
+      "expected_status": "answered",
+      "reference_answer": "The exercise compares a parameterised query with string concatenation.",
+      "rubric": [
+        "Identify parameterised queries.",
+        "Identify string concatenation as the compared approach."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST101",
+          "source_key": "learning-guide",
+          "quote": "They compare a parameterised query with string concatenation and explain why parameters are safer."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 18375.827,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "514df030-d118-4c45-a9a4-1eda671f15c6",
+      "claims": [
+        {
+          "text": "The two query construction approaches compared are parameterised queries and string concatenation.",
+          "citation_id": "E2",
+          "quote": "Learners design two connected tables with synthetic IDs, insert sample records, and use a join to report enrolments by module."
+        },
+        {
+          "text": "The final exercise checks a uniqueness constraint, a failed foreign-key insert, and transaction rollback.",
+          "citation_id": "E3",
+          "quote": "query with string concatenation and explain why parameters are safer. The final exercise checks a uniqueness constraint, a failed foreign-key insert, and transaction rollback."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "b4ccb958-1841-4224-ae71-8d10f9122476",
+          "module_code": "ST101",
+          "module_title": "Relational Database Design and SQL",
+          "source_system": "synthetic",
+          "document_id": "b4e48882-cfb7-45cf-9d30-c2fed48fc4f5",
+          "document_revision": 1,
+          "document_title": "Relational Database Design and SQL — Learning guide",
+          "document_sha256": "5ead8ae62af830c8137dbdf605125d83a27cfbc1f983dc82ac7be6addae13bbd",
+          "source_key": "learning-guide",
+          "chunk_id": "9dd440a3-5ff9-4357-a372-d82a652a4753",
+          "chunk_index": 0,
+          "excerpt": "A training provider needs to track modules and enrolments. Learners design two connected tables with synthetic IDs, insert sample records, and use a join to report enrolments by module. They compare a parameterised query with string concatenation and explain why parameters are safer."
+        },
+        {
+          "id": "E3",
+          "module_id": "b4ccb958-1841-4224-ae71-8d10f9122476",
+          "module_code": "ST101",
+          "module_title": "Relational Database Design and SQL",
+          "source_system": "synthetic",
+          "document_id": "b4e48882-cfb7-45cf-9d30-c2fed48fc4f5",
+          "document_revision": 1,
+          "document_title": "Relational Database Design and SQL — Learning guide",
+          "document_sha256": "5ead8ae62af830c8137dbdf605125d83a27cfbc1f983dc82ac7be6addae13bbd",
+          "source_key": "learning-guide",
+          "chunk_id": "10dc9896-310d-48cc-b6b3-3adec5c59da1",
+          "chunk_index": 1,
+          "excerpt": "query with string concatenation and explain why parameters are safer. The final exercise checks a uniqueness constraint, a failed foreign-key insert, and transaction rollback."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 3,
+        "selected_count": 3,
+        "retrieval_ms": 104,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 18268,
+        "usage": {
+          "prompt_tokens": 493,
+          "completion_tokens": 122,
+          "total_tokens": 615
+        },
+        "total_ms": 18372
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-003",
+      "category": "scoped_answerable",
+      "question": "Does passing an automated accessibility scan alone establish full accessibility?",
+      "scope_module_code": "ST104",
+      "expected_status": "answered",
+      "reference_answer": "No. Automated checks supplement manual keyboard and screen reader review; an automated scan alone does not establish full accessibility.",
+      "rubric": [
+        "Clearly state that an automated scan alone is insufficient.",
+        "Mention manual keyboard and screen reader review."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST104",
+          "source_key": "learning-guide",
+          "quote": "Automated checks supplement manual keyboard and screen reader review; passing an automated scan alone does not establish full accessibility."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 8879.335,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "da915721-c687-41dc-84e4-93273af326e6",
+      "claims": [
+        {
+          "text": "Automated accessibility scans alone do not establish full accessibility.",
+          "citation_id": "E1",
+          "quote": "Learners inspect a synthetic course-search form."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E1",
+          "module_id": "11c01eb7-7a27-4fbf-85c5-6b1a140bb9b4",
+          "module_code": "ST104",
+          "module_title": "Accessible Digital Learning Interfaces",
+          "source_system": "synthetic",
+          "document_id": "da4ec534-0dbc-45a1-9136-36e5bff66212",
+          "document_revision": 1,
+          "document_title": "Accessible Digital Learning Interfaces — Learning guide",
+          "document_sha256": "e0b35a01667f27de09039b25e7f1b65a4e16419a5a3a3e89fc74abcbe54965d7",
+          "source_key": "learning-guide",
+          "chunk_id": "41e6fe6a-7de4-4932-946a-0260712b9e48",
+          "chunk_index": 0,
+          "excerpt": "Learners inspect a synthetic course-search form. They navigate without a mouse, verify labels and error messages, and check whether the focus indicator remains visible. They improve a course card without changing its educational content. Automated checks supplement manual keyboard and screen reader review; passing an automated scan alone does not establish full accessibility."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 2,
+        "retrieval_ms": 75,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 8802,
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 42,
+          "total_tokens": 476
+        },
+        "total_ms": 8877
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-004",
+      "category": "answerable",
+      "question": "What should learners distinguish when evaluating the ease of use of a study-support application?",
+      "scope_module_code": null,
+      "expected_status": "answered",
+      "reference_answer": "Learners should distinguish ease of use from actual knowledge gain and define learning success criteria.",
+      "rubric": [
+        "Distinguish usability or ease of use from knowledge gain.",
+        "Mention learning success criteria."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST115",
+          "source_key": "learning-guide",
+          "quote": "They define learning success criteria, create task-based usability scenarios and distinguish ease of use from actual knowledge gain."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 17558.218,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "1c531be6-e5f3-41b7-855a-62fbbf2f5efc",
+      "claims": [
+        {
+          "text": "Learners should distinguish ease of use from actual knowledge gain.",
+          "citation_id": "E1",
+          "quote": "Learners propose a fictional study-support application."
+        },
+        {
+          "text": "Learners should separate usability from learning effectiveness.",
+          "citation_id": "E3",
+          "quote": "Design purposeful learning experiences with appropriate educational outcomes, inclusive assessment activity and iterative product evaluation."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E1",
+          "module_id": "b116e51b-864e-43f7-ae26-ea8a7099e1d5",
+          "module_code": "ST115",
+          "module_title": "Learning Design and Educational Product Evaluation",
+          "source_system": "synthetic",
+          "document_id": "99aa6f39-317a-4cee-8b6d-67a6a1365fb9",
+          "document_revision": 1,
+          "document_title": "Learning Design and Educational Product Evaluation — Learning guide",
+          "document_sha256": "bb0406bfafa6fc4eb244834a820efa4e002342f9a6e267ff8947922bdc173e72",
+          "source_key": "learning-guide",
+          "chunk_id": "5c683b43-7b93-47e0-a22d-1b287f46903b",
+          "chunk_index": 0,
+          "excerpt": "Learners propose a fictional study-support application. They define learning success criteria, create task-based usability scenarios and distinguish ease of use from actual knowledge gain. They plan how staff and students could review the tool ethically in future, and use synthetic examples for the initial prototype. The final activity documents limitations and decisions about further evaluation."
+        },
+        {
+          "id": "E3",
+          "module_id": "b116e51b-864e-43f7-ae26-ea8a7099e1d5",
+          "module_code": "ST115",
+          "module_title": "Learning Design and Educational Product Evaluation",
+          "source_system": "synthetic",
+          "document_id": "fe4e70a0-cf63-4866-82e5-0365a46be289",
+          "document_revision": 1,
+          "document_title": "Learning Design and Educational Product Evaluation — Overview",
+          "document_sha256": "bd8a2bad7f98661bc877c1117dfe401d40746889d50549ca823e6d88983114a1",
+          "source_key": "overview",
+          "chunk_id": "a3a356b1-1bd7-4ba6-9278-5d3d9a7d5bea",
+          "chunk_index": 0,
+          "excerpt": "Design purposeful learning experiences with appropriate educational outcomes, inclusive assessment activity and iterative product evaluation. Learning outcomes: Write measurable learning outcomes; Design a pilot evaluation; Separate usability from learning effectiveness Skills: Learning outcomes, User testing, Educational evaluation Prerequisites: None specified Estimated study time: 420 minutes."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 4,
+        "retrieval_ms": 39,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 17516,
+        "usage": {
+          "prompt_tokens": 639,
+          "completion_tokens": 84,
+          "total_tokens": 723
+        },
+        "total_ms": 17556
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 2,
+        "matched_document_count": 1,
+        "expected_source_precision": 0.5,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-005",
+      "category": "scoped_answerable",
+      "question": "What three decisions can a reviewer make about an AI-generated learning suggestion?",
+      "scope_module_code": "ST107",
+      "expected_status": "answered",
+      "reference_answer": "A reviewer can approve, edit or reject the suggestion.",
+      "rubric": [
+        "Identify approve.",
+        "Identify edit.",
+        "Identify reject."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST107",
+          "source_key": "learning-guide",
+          "quote": "They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 9838.585,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "e9c414cc-4f30-4391-b4fb-5ef4cc65c96c",
+      "claims": [
+        {
+          "text": "A reviewer can decide whether the guidance matches the student's stated goal and the approved module information.",
+          "citation_id": "E2",
+          "quote": "A fictional student receives a generated learning path."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "f9f361d8-1971-477c-86fe-a634f7449123",
+          "module_code": "ST107",
+          "module_title": "Responsible AI in Education",
+          "source_system": "synthetic",
+          "document_id": "e393d1ac-07b6-4253-892f-101b586a23f6",
+          "document_revision": 1,
+          "document_title": "Responsible AI in Education — Learning guide",
+          "document_sha256": "0c2ff3841e964c64a9f09c290160aabe5b956fbc037fd0008b08b71d9e41f492",
+          "source_key": "learning-guide",
+          "chunk_id": "d4cebf72-7312-40a5-bd1f-d688c3a29711",
+          "chunk_index": 0,
+          "excerpt": "A fictional student receives a generated learning path. Learners check whether the guidance matches the student's stated goal and the approved module information. They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion. The discussion distinguishes useful study support from automated high-stakes grading or unreviewed decisions about student ability."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 2,
+        "retrieval_ms": 148,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 9689,
+        "usage": {
+          "prompt_tokens": 448,
+          "completion_tokens": 49,
+          "total_tokens": 497
+        },
+        "total_ms": 9837
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-006",
+      "category": "unsupported",
+      "question": "What is the orbital period of Neptune around the Sun?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 29.799,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "6bb8101a-5007-4112-8e44-3b74b414dd05",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 0,
+        "retrieval_ms": 28,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 28
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-007",
+      "category": "unsupported",
+      "question": "What tuition fee is charged for a real Imperial College degree?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 27.814,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "1a99e64a-bbac-4285-b9e3-04518e60c6e5",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 0,
+        "retrieval_ms": 26,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 26
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-008",
+      "category": "scope_mismatch",
+      "question": "Which rates are calculated in the digital marketing campaign exercise?",
+      "scope_module_code": "ST101",
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 40.371,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "9026b206-84e2-4d1e-af30-03f59a70ec64",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 3,
+        "selected_count": 0,
+        "retrieval_ms": 37,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 37
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "expected_answerable": 5,
+    "expected_unsupported": 3,
+    "observed": {
+      "answered": 5,
+      "insufficient_evidence": 3,
+      "validation_rejected": 0,
+      "technical_error": 0,
+      "invalid_response": 0
+    },
+    "status_matches": 8,
+    "status_match_rate": 1.0,
+    "answerable_answered": 5,
+    "answerable_response_rate": 1.0,
+    "unsupported_abstained": 3,
+    "unsupported_abstention_rate": 1.0,
+    "unexpected_answers": 0,
+    "false_abstentions": 0,
+    "answered_payloads": 5,
+    "structurally_verified_answers": 5,
+    "citation_integrity_rate": 1.0,
+    "answerable_source_alignment_cases": 5,
+    "mean_expected_source_precision": 0.9,
+    "mean_expected_source_recall": 1.0,
+    "mean_expected_anchor_coverage": 1.0,
+    "answerable_cases_with_expected_document": 5,
+    "mean_latency_ms": 9100.533,
+    "measured_token_usage_cases": 5,
+    "total_observed_tokens": 2918,
+    "human_review_pending": 5,
+    "semantic_correctness_rate": null,
+    "semantic_groundedness_rate": null
+  }
+}
