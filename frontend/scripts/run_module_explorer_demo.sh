@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Local-only demo. --rag enables the local LLM; --rag-verify checks the RAG proxy.
+# Local-only demo. --rag-acceptance exercises the real RAG UI in Chromium.
 set -euo pipefail
 mode="${1:-}"
 case "$mode" in
-  ""|--verify|--acceptance|--rag|--rag-verify) ;;
-  *) echo "Usage: $0 [--verify|--acceptance|--rag|--rag-verify]" >&2; exit 1 ;;
+  ""|--verify|--acceptance|--rag|--rag-verify|--rag-acceptance) ;;
+  *) echo "Usage: $0 [--verify|--acceptance|--rag|--rag-verify|--rag-acceptance]" >&2; exit 1 ;;
 esac
 rag=0
-if [[ "$mode" == "--rag" || "$mode" == "--rag-verify" ]]; then rag=1; fi
+if [[ "$mode" == "--rag" || "$mode" == "--rag-verify" || "$mode" == "--rag-acceptance" ]]; then rag=1; fi
 cd "$(git rev-parse --show-toplevel)"
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 [[ -x "$model_python" ]] || { echo "Embedding virtual environment is missing" >&2; exit 1; }
@@ -16,6 +16,14 @@ model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 
 if [[ "$mode" == "--rag-verify" ]]; then
   (cd frontend && node --test tests/ragAssistant.test.js && npm run build)
+fi
+
+if [[ "$mode" == "--rag-acceptance" ]]; then
+  tool_home="$HOME/.cache/skilltrackr-browser-tests"
+  if [[ ! -d "$tool_home/node_modules/playwright" || ! -d "$tool_home/browsers" ]]; then
+    echo "Browser tooling missing. Run: bash frontend/scripts/install_module_browser_tests.sh" >&2
+    exit 1
+  fi
 fi
 
 python3 - "$rag" <<'PY'
@@ -79,7 +87,18 @@ if [[ "$rag" -eq 1 ]]; then ready "http://127.0.0.1:8010/health" "$llm_pid"; fi
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 ready "http://127.0.0.1:5173/api/modules?limit=1" "$frontend_pid"
 
-if [[ "$mode" == "--rag-verify" ]]; then
+if [[ "$mode" == "--rag-acceptance" ]]; then
+  node frontend/tests/ragAssistant.browser.cjs online
+  kill "$llm_pid"
+  wait "$llm_pid" 2>/dev/null || true
+  llm_pid=""
+  node frontend/tests/ragAssistant.browser.cjs llm-offline
+  kill "$embedding_pid"
+  wait "$embedding_pid" 2>/dev/null || true
+  embedding_pid=""
+  node frontend/tests/ragAssistant.browser.cjs embedding-offline
+  echo "ST-002-06: real RAG browser acceptance checks passed"
+elif [[ "$mode" == "--rag-verify" ]]; then
   python3 -B -m frontend.scripts.verify_rag_proxy
   kill "$llm_pid"
   wait "$llm_pid" 2>/dev/null || true
