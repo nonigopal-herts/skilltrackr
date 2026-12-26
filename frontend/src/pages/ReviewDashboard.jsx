@@ -23,8 +23,8 @@ function AccountForm() {
     <h2 id="hr-auth-title">{mode==='login'?'Reviewer sign in':'Create a local demo account'}</h2>
     <p>Only accounts explicitly authorised by the local operator can access the queue. Creating an account does not grant reviewer rights.</p>
     <form onSubmit={submit} className="hr-form">
-      <label>Email<input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} disabled={busy}/></label>
-      <label>Password<input type="password" autoComplete={mode==='login'?'current-password':'new-password'} required minLength={mode==='register'?8:undefined} value={password} onChange={e=>setPassword(e.target.value)} disabled={busy}/></label>
+      <label>Email<input aria-label="Email" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} disabled={busy}/></label>
+      <label>Password<input aria-label="Password" type="password" autoComplete={mode==='login'?'current-password':'new-password'} required minLength={mode==='register'?8:undefined} value={password} onChange={e=>setPassword(e.target.value)} disabled={busy}/></label>
       {error&&<p role="alert" className="hr-error">{error}</p>}
       <button className="hr-primary" disabled={busy}>{busy?'Please wait…':mode==='login'?'Sign in':'Create demo account'}</button>
     </form>
@@ -86,12 +86,12 @@ function DecisionForm({item,onDecision}) {
       {edits.map((claim,i)=>{
         const citation=item.original_citations.find(c=>c.id===claim.citation_id)
         return <fieldset className="hr-edit" key={i} disabled={busy}><legend>Edited claim {i+1}</legend>
-          <label>Claim {i+1} text<textarea rows={3} maxLength={800} value={claim.text} onChange={e=>changeClaim(i,{text:e.target.value})}/></label>
+          <label>Claim {i+1} text<textarea aria-label={'Claim '+(i+1)+' text'} rows={3} maxLength={800} value={claim.text} onChange={e=>changeClaim(i,{text:e.target.value})}/></label>
           <label>Claim {i+1} citation<select aria-label={'Claim '+(i+1)+' citation'} value={claim.citation_id} onChange={e=>changeClaim(i,{citation_id:e.target.value,quote:''})}>
             {item.original_citations.map(c=><option key={c.id} value={c.id}>{c.id} · {c.module_code}</option>)}
           </select></label>
           {citation&&<blockquote>{citation.excerpt}</blockquote>}
-          <label>Claim {i+1} quotation<textarea rows={3} maxLength={1000} value={claim.quote} onChange={e=>changeClaim(i,{quote:e.target.value})}/></label>
+          <label>Claim {i+1} quotation<textarea aria-label={'Claim '+(i+1)+' quotation'} rows={3} maxLength={1000} value={claim.quote} onChange={e=>changeClaim(i,{quote:e.target.value})}/></label>
           <div className="hr-actions">
             <button type="button" disabled={!citation||citation.excerpt.length>1000} onClick={()=>changeClaim(i,{quote:citation.excerpt})}>Use full excerpt</button>
             <button type="button" disabled={edits.length===1} onClick={()=>{setConfirmed(false);setEdits(old=>old.filter((_,n)=>n!==i))}}>Remove claim {i+1}</button>
@@ -100,7 +100,7 @@ function DecisionForm({item,onDecision}) {
       })}
       <button type="button" disabled={edits.length>=3||busy} onClick={()=>{setConfirmed(false);setEdits(old=>[...old,{text:'',citation_id:item.original_citations[0].id,quote:''}])}}>Add claim</button>
     </div>}
-    <label className="hr-field">Review rationale<textarea rows={4} maxLength={2000} value={rationale} onChange={e=>{setRationale(e.target.value);setConfirmed(false)}} disabled={busy} placeholder="Explain why the answer is suitable, corrected or rejected."/></label>
+    <label className="hr-field">Review rationale<textarea aria-label="Review rationale" rows={4} maxLength={2000} value={rationale} onChange={e=>{setRationale(e.target.value);setConfirmed(false)}} disabled={busy} placeholder="Explain why the answer is suitable, corrected or rejected."/></label>
     <label className="hr-confirm"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} disabled={busy}/>I personally inspected the answer and evidence and understand this decision is final.</label>
     {error&&<p role="alert" className="hr-error">{error}</p>}
     <button className="hr-primary" disabled={busy}>{busy?'Recording decision…':'Record final decision'}</button>
