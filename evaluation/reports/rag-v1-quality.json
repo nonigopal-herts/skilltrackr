@@ -1,0 +1,230 @@
+{
+  "report_kind": "rag_semantic_quality_review",
+  "report_version": "1.0.0",
+  "source_run_id": "6846fdf6-faa5-4e1a-af77-899e6b988e67",
+  "source_report_sha256": "00bace386f3a61d55f1073290e8bdd8b404c7addf71eb39e3db6964ef2b6c562",
+  "dataset_sha256": "daae9a8f760b776425fbadf405cd39f4ce563e182ceafb1a1d53e2fd5b2989e3",
+  "corpus_sha256": "0dc77b9be85aa66a86eab26f86a49a157b2857714880a333a47d952dcfafadc2",
+  "review_input_sha256": "f51bddfa2a33eba96ffb9df21f42a32217192ea506cba2f0c0fbf0e1590dd942",
+  "review_basis": "AI-assisted draft; human may independently revise before explicit attestation",
+  "review_status": "ai_assisted_preliminary",
+  "reviewer_label": "ChatGPT — AI-assisted preliminary desk review (not an independent human or academic reviewer)",
+  "human_review_confirmed": false,
+  "independent_academic_review": false,
+  "generated_at_utc": "2026-12-26T22:49:18.968923+00:00",
+  "summary": {
+    "reviewed_answer_count": 5,
+    "reviewed_claim_count": 7,
+    "rubric_criterion_count": 11,
+    "criterion_decisions": {
+      "met": 5,
+      "not_met": 6,
+      "uncertain": 0
+    },
+    "rubric_outcomes": {
+      "fully_met": 1,
+      "partially_met": 3,
+      "not_met": 1,
+      "uncertain": 0,
+      "not_applicable": 0
+    },
+    "fully_met_rubric_rate": 0.2,
+    "criterion_met_rate": 0.454545,
+    "excerpt_support": {
+      "supported": 6,
+      "partially_supported": 1,
+      "unsupported": 0,
+      "uncertain": 0
+    },
+    "quotation_support": {
+      "supported": 1,
+      "partially_supported": 0,
+      "unsupported": 6,
+      "uncertain": 0
+    },
+    "claim_relevance": {
+      "responsive": 5,
+      "related_only": 2,
+      "off_topic": 0,
+      "uncertain": 0
+    },
+    "fully_excerpt_supported_rate": 0.857143,
+    "fully_quotation_supported_rate": 0.142857
+  },
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "rubric_outcome": "partially_met",
+      "criteria_met": 1,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 0,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "not_met",
+          "notes": "The answer does not explain retrieving candidate chunks, embeddings, or comparing retrieval methods."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "It explicitly advises inspecting cited passages before accepting an answer."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "partially_supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The excerpt explicitly advises inspecting passages after retrieval, but the claim frames that inspection as a way to find relevant passages. The selected quote only describes the archive and does not support the instruction to inspect citations."
+        }
+      ],
+      "notes": "Useful source-review advice, but it omits the retrieval mechanism and conflates finding evidence with reviewing it."
+    },
+    {
+      "case_id": "RAG-002",
+      "rubric_outcome": "fully_met",
+      "criteria_met": 2,
+      "criteria_total": 2,
+      "claim_count": 2,
+      "fully_excerpt_supported_claims": 2,
+      "fully_quotation_supported_claims": 1,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The first claim explicitly names parameterised queries."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The first claim explicitly names string concatenation."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The cited excerpt explicitly compares a parameterised query with string concatenation, but the selected quotation describes table design and joins rather than the two query approaches."
+        },
+        {
+          "claim_index": 2,
+          "excerpt_support": "supported",
+          "quotation_support": "supported",
+          "relevance": "related_only",
+          "notes": "Both the cited excerpt and the actual quote explicitly mention the final exercise checks. However, these are additional exercise details, not the two requested query construction approaches."
+        }
+      ],
+      "notes": "The requested two approaches are correctly identified. The answer includes one unnecessary but source-supported second claim; its first quotation does not substantiate the main answer."
+    },
+    {
+      "case_id": "RAG-003",
+      "rubric_outcome": "partially_met",
+      "criteria_met": 1,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer states that an automated scan alone does not establish full accessibility."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "not_met",
+          "notes": "The answer does not mention manual keyboard and screen reader review."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The final sentence of the cited excerpt directly supports the claim. The selected quotation only says learners inspect a synthetic course-search form; it does not establish the limitation of automated scans."
+        }
+      ],
+      "notes": "Correct response to the literal yes/no question, but incomplete against the broader frozen rubric. The selected quotation is not the supporting sentence."
+    },
+    {
+      "case_id": "RAG-004",
+      "rubric_outcome": "partially_met",
+      "criteria_met": 1,
+      "criteria_total": 2,
+      "claim_count": 2,
+      "fully_excerpt_supported_claims": 2,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "Both claims distinguish usability/ease of use from actual learning or knowledge gain."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "not_met",
+          "notes": "Neither claim mentions learning success criteria."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The learning-guide excerpt explicitly distinguishes ease of use from actual knowledge gain. The quote merely introduces a fictional study-support application."
+        },
+        {
+          "claim_index": 2,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The overview includes the exact learning outcome Separate usability from learning effectiveness. The selected quotation describes purposeful learning experiences generally and does not state that distinction."
+        }
+      ],
+      "notes": "The literal question is correctly answered twice, with redundant phrasing. The additional learning-success criterion in the frozen rubric is omitted. Both quotations are less relevant than the full excerpts."
+    },
+    {
+      "case_id": "RAG-005",
+      "rubric_outcome": "not_met",
+      "criteria_met": 0,
+      "criteria_total": 3,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "not_met",
+          "notes": "Approve is not identified."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "not_met",
+          "notes": "Edit is not identified."
+        },
+        {
+          "criterion_index": 3,
+          "decision": "not_met",
+          "notes": "Reject is not identified."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "related_only",
+          "notes": "The learning guide states that learners check whether the guidance matches the stated goal and approved module information. The selected quote only introduces a fictional student receiving a generated learning path. Neither states the requested approve/edit/reject decisions in the answer."
+        }
+      ],
+      "notes": "The claim paraphrases a related source statement but fails to answer the question asking for three decisions. The expected decisions were present in the cited excerpt, so this is a generation/answer-selection failure rather than a retrieval failure."
+    }
+  ]
+}
