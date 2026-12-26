@@ -17,6 +17,7 @@ import CourseDirectoryRoutes from './routes/courseDirectory';
 import pathsRoutes from './routes/paths';
 import moduleExplorerRoutes from './routes/moduleExplorer';
 import ragAssistantRoutes from './routes/ragAssistant';
+import reviewQueueRoutes from './routes/reviewQueue';
 
 const app = express();
 const PORT = 4000;
@@ -39,6 +40,7 @@ app.use('/api/recommendations', recommendRoutes);
 app.use('/api/paths', pathsRoutes);
 app.use('/api/modules', moduleExplorerRoutes);
 app.use('/api/rag', ragAssistantRoutes);
+app.use('/api/review', reviewQueueRoutes);
 
 // Initialize DB tables on boot
 initDb().then(() => {
