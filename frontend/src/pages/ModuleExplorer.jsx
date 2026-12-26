@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   SEARCH_MODES, fetchCatalogue, fetchSearch, fetchDetail, filterRankedItems,
   formatDuration, formatScore, safeSourceUrl, sourceLabel, validateSearch
@@ -102,6 +103,7 @@ function DetailPanel({ detail, headingRef, onClose, onRetry }) {
             <span>{sourceLabel(detail.data.source_system)}</span>
           </div>
           <p className="me-description">{detail.data.description}</p>
+          <Link className="me-outline" to={'/assistant?module=' + encodeURIComponent(detail.data.module_id)}>Ask about this module</Link>
           <Skills items={detail.data.skills} />
           <TextList title="Learning outcomes" items={detail.data.learning_outcomes} empty="No outcomes listed." />
           <TextList title="Prerequisites" items={detail.data.prerequisites} empty="No prerequisites listed." />

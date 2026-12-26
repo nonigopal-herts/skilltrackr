@@ -1,10 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Keep the existing API configuration; only Module Explorer uses this proxy.
+// Keep the existing API configuration; only educational demo APIs use this proxy.
 // Native Codespace backend is on loopback, avoiding browser localhost/CORS issues.
 const moduleProxy = {
   '/api/modules': {
+    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
+    changeOrigin: true
+  },
+  '/api/rag': {
     target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
     changeOrigin: true
   }
