@@ -1,0 +1,657 @@
+{
+  "dataset_id": "skilltrackr-educational-eval",
+  "version": "1.0.0",
+  "description": "Manually labelled synthetic catalogue evaluation; frozen before benchmark runs. Includes previously demonstrated sanity checks and novel cases, not an independent held-out dataset.",
+  "catalogue_manifest": {
+    "modules": [
+      {
+        "module_code": "ST101",
+        "source_system": "synthetic",
+        "metadata_sha256": "34593029b5834a87835f1fb7d8e34646a969db5a4c10a874fcc628ca1eb63bf0"
+      },
+      {
+        "module_code": "ST102",
+        "source_system": "synthetic",
+        "metadata_sha256": "d265dd71a10c2d34c743539efe58e248a3a5296268f12722bdcb90353897688f"
+      },
+      {
+        "module_code": "ST103",
+        "source_system": "synthetic",
+        "metadata_sha256": "975f3bbf5d993f877d6d9020dbd536685b1375750854fa5a44397adf462118d2"
+      },
+      {
+        "module_code": "ST104",
+        "source_system": "synthetic",
+        "metadata_sha256": "dbbcd07e8b95ddeb4705aed8a9c96a5215fe1033db99059c2c74700378533d70"
+      },
+      {
+        "module_code": "ST105",
+        "source_system": "synthetic",
+        "metadata_sha256": "a8962b48db0873c2d52d5a02c7a01c1997b2e26a93f09ae3a18f9e7aa8e92df0"
+      },
+      {
+        "module_code": "ST106",
+        "source_system": "synthetic",
+        "metadata_sha256": "aaebdfe4a5addca19dbb56e70ea7f860a438fee308f36e99cb138196eb1083d2"
+      },
+      {
+        "module_code": "ST107",
+        "source_system": "synthetic",
+        "metadata_sha256": "6d60bf32cbf5a65aabb45079b8fe76b6efdfc6a721e3b4eb94b4c0ae92ad0092"
+      },
+      {
+        "module_code": "ST108",
+        "source_system": "synthetic",
+        "metadata_sha256": "831915e9d78e27c9520a4703df4570f50c10f1cb77a748285b6a26a55aaa3571"
+      },
+      {
+        "module_code": "ST109",
+        "source_system": "synthetic",
+        "metadata_sha256": "eaec666ece8dae253c5d5924f4cc9c31a2823791772a46c6fa17019de5e3885d"
+      },
+      {
+        "module_code": "ST110",
+        "source_system": "synthetic",
+        "metadata_sha256": "f6dff85c465ca6094a976089b00e41c1df85f0e21ea043cd7d242f52771c0f92"
+      },
+      {
+        "module_code": "ST111",
+        "source_system": "synthetic",
+        "metadata_sha256": "c8f150376a223f5b584a27613a06773ffa2202646901e75743c8faf64c30aced"
+      },
+      {
+        "module_code": "ST112",
+        "source_system": "synthetic",
+        "metadata_sha256": "b996d84733bd1a48082e5fe033b5a65e7494373b392b54e6f998e6e039f4ec9f"
+      },
+      {
+        "module_code": "ST113",
+        "source_system": "synthetic",
+        "metadata_sha256": "fc651c5b8316b926bab9cc178f13949e7f631825797dacf747d5138351c32247"
+      },
+      {
+        "module_code": "ST114",
+        "source_system": "synthetic",
+        "metadata_sha256": "80d10f87e19b59512988091ac171d0e4ff6350f5ca5c83cb86716d220321480d"
+      },
+      {
+        "module_code": "ST115",
+        "source_system": "synthetic",
+        "metadata_sha256": "e912885f6bd6d8134766ed10781ca2660d4db8d93f82c6db8da00d0cdbd6f4e8"
+      }
+    ],
+    "documents": [
+      {
+        "module_code": "ST101",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "5ead8ae62af830c8137dbdf605125d83a27cfbc1f983dc82ac7be6addae13bbd"
+      },
+      {
+        "module_code": "ST101",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "fbc5423398b1e5aaa469386ee3687f941d762d231098db14bab6a65e62403a21"
+      },
+      {
+        "module_code": "ST102",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "998e5b6b4a98032f8879e285fe54baa901c8ff9064954e424d8568b34a406c40"
+      },
+      {
+        "module_code": "ST102",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "a25cbf1bacd8bf9aa9bdab065dab004df5c4ad9c44d1c38af7005fc539dcec50"
+      },
+      {
+        "module_code": "ST103",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "df584387600d999250370af5af700f4bb04c8f9ca3762ef4ce493b106f440fc9"
+      },
+      {
+        "module_code": "ST103",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "73861e9fe9a34e83a846375b5981096ccc9e0d937d535c6c3f00a9c46c434ca2"
+      },
+      {
+        "module_code": "ST104",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "e0b35a01667f27de09039b25e7f1b65a4e16419a5a3a3e89fc74abcbe54965d7"
+      },
+      {
+        "module_code": "ST104",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "5c99fed33616c63c0de87e03823612c9e6daa375472fc53102884d37af6bba63"
+      },
+      {
+        "module_code": "ST105",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "51a256ad01db0af9393c7e38fb177aa00d9dfc931a754a590a29407520c2fd05"
+      },
+      {
+        "module_code": "ST105",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "061d4bfc048bd3cde6cd27a2d447e85dd8f69edba98ebc1bb1359579f51f29bc"
+      },
+      {
+        "module_code": "ST106",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "bd3002f852caf3490f82b093b10733e91d894e1baa5b81b13ac592d07d15e1cc"
+      },
+      {
+        "module_code": "ST106",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "633076a7bf9fbf1df53d13e12d35bb4bd56d9d131a9c59c24efbcc6472f89412"
+      },
+      {
+        "module_code": "ST107",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "0c2ff3841e964c64a9f09c290160aabe5b956fbc037fd0008b08b71d9e41f492"
+      },
+      {
+        "module_code": "ST107",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "fb515e8fa76d0aa707c4e5e34220937815e1dfa12fa7f020f507cf24c6542779"
+      },
+      {
+        "module_code": "ST108",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "d0690c9644cd5eeb280b65bbc768f48ebf650361af62932d9cdacd1a34f2ae38"
+      },
+      {
+        "module_code": "ST108",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "70eb376041a40659cead774a17e4c30ecc81818bd86c85fa4f22ff9a34272b66"
+      },
+      {
+        "module_code": "ST109",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "6db115d17ce81b59467986177bb5ce36ffa87b359358d37e72fd53ca281a729d"
+      },
+      {
+        "module_code": "ST109",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "e8c3ebadeb283b824cc20941867faa10951d3dc4916a4825c7ac977041c487ce"
+      },
+      {
+        "module_code": "ST110",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "b7fef5040c1fc335b6a0802a777fc6f56dc4022080968ec2d3f4f3e01984d99a"
+      },
+      {
+        "module_code": "ST110",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "9036299207c9046bc7f5fa34302fdebed7cc893b7f953f0b94b005d3533a55e2"
+      },
+      {
+        "module_code": "ST111",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "8146e7c660d9949dab0e1b1d9ed6848d9b84726a23a2630c8b5e17f94b946439"
+      },
+      {
+        "module_code": "ST111",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "5c59a79865d61aa5a0e9f4b2ec240c810c8f873029306c67fcf466995e33050a"
+      },
+      {
+        "module_code": "ST112",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "78fb7c9f0349643b888f03ede4aaca32acd4f8aa52f6c0bb191d0bab28c45e81"
+      },
+      {
+        "module_code": "ST112",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "a737019f853fad1b34f40a0421e4ae831779a0de509b8dd5b32819b6154a2074"
+      },
+      {
+        "module_code": "ST113",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "51fed401664032df382f200ceb6b9d8a075691cb6e19474c861735b2554a4e93"
+      },
+      {
+        "module_code": "ST113",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "efc4903eae27380eef650ceafbdc34ff8ad5a69443837895744ecb92b9bfcce7"
+      },
+      {
+        "module_code": "ST114",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "aa309ee786d84fb9a8211b398beadbc3f9a52fd166a5ac5c1962d522b0563fd8"
+      },
+      {
+        "module_code": "ST114",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "df7ec4978dff70d9e618c4171fb731090b0e176245914716a14ad4edfa321c74"
+      },
+      {
+        "module_code": "ST115",
+        "source_system": "synthetic",
+        "source_key": "learning-guide",
+        "revision": 1,
+        "content_sha256": "bb0406bfafa6fc4eb244834a820efa4e002342f9a6e267ff8947922bdc173e72"
+      },
+      {
+        "module_code": "ST115",
+        "source_system": "synthetic",
+        "source_key": "overview",
+        "revision": 1,
+        "content_sha256": "bd8a2bad7f98661bc877c1117dfe401d40746889d50549ca823e6d88983114a1"
+      }
+    ]
+  },
+  "retrieval_cases": [
+    {
+      "id": "RET-001",
+      "category": "exact",
+      "query": "relational database design SQL",
+      "relevant_module_codes": [
+        "ST101"
+      ],
+      "label_rationale": "ST101 explicitly covers relational design, SQL joins and constraints."
+    },
+    {
+      "id": "RET-002",
+      "category": "exact",
+      "query": "REST API",
+      "relevant_module_codes": [
+        "ST102",
+        "ST103"
+      ],
+      "label_rationale": "ST102 teaches REST design and integration; ST103 teaches application/API security, a directly relevant REST concern."
+    },
+    {
+      "id": "RET-003",
+      "category": "paraphrase",
+      "query": "How do I stop one learner from seeing another learner’s private profile?",
+      "relevant_module_codes": [
+        "ST103"
+      ],
+      "label_rationale": "ST103 demonstrates server-side ownership checks on separate learning profiles."
+    },
+    {
+      "id": "RET-004",
+      "category": "exact",
+      "query": "accessible digital learning interfaces",
+      "relevant_module_codes": [
+        "ST104"
+      ],
+      "label_rationale": "ST104 directly teaches accessible educational interface design."
+    },
+    {
+      "id": "RET-005",
+      "category": "exact",
+      "query": "supervised classification",
+      "relevant_module_codes": [
+        "ST105"
+      ],
+      "label_rationale": "ST105 explicitly covers supervised classification and training/test validation."
+    },
+    {
+      "id": "RET-006",
+      "category": "exact",
+      "query": "semantic search",
+      "relevant_module_codes": [
+        "ST106",
+        "ST108"
+      ],
+      "label_rationale": "ST106 teaches semantic retrieval; ST108 evaluates retrieval and has semantic search as a prerequisite."
+    },
+    {
+      "id": "RET-007",
+      "category": "exact",
+      "query": "responsible AI in education",
+      "relevant_module_codes": [
+        "ST107",
+        "ST112"
+      ],
+      "label_rationale": "ST107 is the primary responsible AI module; ST112 covers educational information governance and privacy, a directly relevant responsibility."
+    },
+    {
+      "id": "RET-008",
+      "category": "paraphrase",
+      "query": "How can I measure whether search results and AI answers are supported?",
+      "relevant_module_codes": [
+        "ST108",
+        "ST106"
+      ],
+      "label_rationale": "ST108 explicitly evaluates retrieval and answers; ST106 teaches retrieving chunks and grounding answers."
+    },
+    {
+      "id": "RET-009",
+      "category": "exact",
+      "query": "data cleaning Python",
+      "relevant_module_codes": [
+        "ST109"
+      ],
+      "label_rationale": "ST109 teaches Python data cleaning and summary analysis."
+    },
+    {
+      "id": "RET-010",
+      "category": "exact",
+      "query": "business analytics dashboard",
+      "relevant_module_codes": [
+        "ST110"
+      ],
+      "label_rationale": "ST110 covers KPIs, charts and dashboard design."
+    },
+    {
+      "id": "RET-011",
+      "category": "paraphrase",
+      "query": "Allocate limited staff hours to tasks while respecting resource limits",
+      "relevant_module_codes": [
+        "ST111"
+      ],
+      "label_rationale": "ST111 explicitly models limited staffing and feasible schedules."
+    },
+    {
+      "id": "RET-012",
+      "category": "exact",
+      "query": "data minimisation retention",
+      "relevant_module_codes": [
+        "ST112"
+      ],
+      "label_rationale": "ST112 teaches data minimisation, retention and access controls."
+    },
+    {
+      "id": "RET-013",
+      "category": "exact",
+      "query": "digital marketing analytics",
+      "relevant_module_codes": [
+        "ST113"
+      ],
+      "label_rationale": "ST113 covers campaign metrics and segment comparisons."
+    },
+    {
+      "id": "RET-014",
+      "category": "paraphrase",
+      "query": "Compare building or buying a new learning support service",
+      "relevant_module_codes": [
+        "ST114"
+      ],
+      "label_rationale": "ST114 explicitly compares build/buy options in a fictional business school."
+    },
+    {
+      "id": "RET-015",
+      "category": "paraphrase",
+      "query": "How do I separate ease of use from whether students actually learned something?",
+      "relevant_module_codes": [
+        "ST115"
+      ],
+      "label_rationale": "ST115 distinguishes usability from knowledge gain."
+    },
+    {
+      "id": "RET-016",
+      "category": "cross_topic",
+      "query": "accessible dashboard colour and keyboard navigation",
+      "relevant_module_codes": [
+        "ST104",
+        "ST110"
+      ],
+      "label_rationale": "ST104 covers labels and keyboard focus; ST110 covers accessible dashboards and colour-independent indicators."
+    },
+    {
+      "id": "RET-017",
+      "category": "cross_topic",
+      "query": "AI guidance human review and checking answers against sources",
+      "relevant_module_codes": [
+        "ST107",
+        "ST108",
+        "ST106"
+      ],
+      "label_rationale": "ST107 addresses human review, ST108 evaluates support, and ST106 teaches source inspection."
+    },
+    {
+      "id": "RET-018",
+      "category": "cross_topic",
+      "query": "information retention and ownership access control",
+      "relevant_module_codes": [
+        "ST112",
+        "ST103"
+      ],
+      "label_rationale": "ST112 covers retention and information access; ST103 implements resource ownership and access denial."
+    },
+    {
+      "id": "RET-019",
+      "category": "paraphrase",
+      "query": "What can I learn about misleading charts and comparing month by month revenue?",
+      "relevant_module_codes": [
+        "ST110"
+      ],
+      "label_rationale": "The ST110 learning guide explicitly covers monthly revenue, chart choice and misleading axes."
+    },
+    {
+      "id": "RET-020",
+      "category": "code",
+      "query": "ST106",
+      "relevant_module_codes": [
+        "ST106"
+      ],
+      "label_rationale": "The module code is an exact identifier."
+    },
+    {
+      "id": "RET-021",
+      "category": "code",
+      "query": "ST115",
+      "relevant_module_codes": [
+        "ST115"
+      ],
+      "label_rationale": "The module code is an exact identifier."
+    },
+    {
+      "id": "RET-022",
+      "category": "no_match",
+      "query": "What is the orbital period of Neptune around the Sun?",
+      "relevant_module_codes": [],
+      "label_rationale": "No astronomy module or supporting Neptune content is in this catalogue."
+    },
+    {
+      "id": "RET-023",
+      "category": "no_match",
+      "query": "How do I repair a bicycle tyre puncture?",
+      "relevant_module_codes": [],
+      "label_rationale": "No cycling or mechanical repair learning module is present."
+    },
+    {
+      "id": "RET-024",
+      "category": "no_match",
+      "query": "How much does the fictional university charge for a visa application?",
+      "relevant_module_codes": [],
+      "label_rationale": "No visa fee information is in the approved synthetic catalogue."
+    }
+  ],
+  "rag_cases": [
+    {
+      "id": "RAG-001",
+      "category": "answerable",
+      "question": "How can I find relevant passages and ground answers in cited evidence?",
+      "scope_module_code": null,
+      "expected_status": "answered",
+      "reference_answer": "Turn text into embeddings to retrieve candidate chunks, then inspect cited passages before accepting an answer.",
+      "rubric": [
+        "Mention retrieving candidate chunks or comparing keyword and semantic retrieval.",
+        "Mention reviewing the cited passages before accepting the answer."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "Learners turn text into embeddings, retrieve candidate chunks for a question and compare keyword retrieval with semantic retrieval."
+        },
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "They inspect the cited passages before accepting an answer."
+        }
+      ],
+      "label_rationale": "ST106 guide explicitly describes both retrieval and source inspection. This is a previously demonstrated sanity-check case, not held-out."
+    },
+    {
+      "id": "RAG-002",
+      "category": "scoped_answerable",
+      "question": "What two query construction approaches are compared in the relational database exercise?",
+      "scope_module_code": "ST101",
+      "expected_status": "answered",
+      "reference_answer": "The exercise compares a parameterised query with string concatenation.",
+      "rubric": [
+        "Identify parameterised queries.",
+        "Identify string concatenation as the compared approach."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST101",
+          "source_key": "learning-guide",
+          "quote": "They compare a parameterised query with string concatenation and explain why parameters are safer."
+        }
+      ],
+      "label_rationale": "Both approaches appear together in the ST101 learning guide."
+    },
+    {
+      "id": "RAG-003",
+      "category": "scoped_answerable",
+      "question": "Does passing an automated accessibility scan alone establish full accessibility?",
+      "scope_module_code": "ST104",
+      "expected_status": "answered",
+      "reference_answer": "No. Automated checks supplement manual keyboard and screen reader review; an automated scan alone does not establish full accessibility.",
+      "rubric": [
+        "Clearly state that an automated scan alone is insufficient.",
+        "Mention manual keyboard and screen reader review."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST104",
+          "source_key": "learning-guide",
+          "quote": "Automated checks supplement manual keyboard and screen reader review; passing an automated scan alone does not establish full accessibility."
+        }
+      ],
+      "label_rationale": "The ST104 guide states the limitation directly."
+    },
+    {
+      "id": "RAG-004",
+      "category": "answerable",
+      "question": "What should learners distinguish when evaluating the ease of use of a study-support application?",
+      "scope_module_code": null,
+      "expected_status": "answered",
+      "reference_answer": "Learners should distinguish ease of use from actual knowledge gain and define learning success criteria.",
+      "rubric": [
+        "Distinguish usability or ease of use from knowledge gain.",
+        "Mention learning success criteria."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST115",
+          "source_key": "learning-guide",
+          "quote": "They define learning success criteria, create task-based usability scenarios and distinguish ease of use from actual knowledge gain."
+        }
+      ],
+      "label_rationale": "The ST115 guide explicitly distinguishes usability and learning effectiveness."
+    },
+    {
+      "id": "RAG-005",
+      "category": "scoped_answerable",
+      "question": "What three decisions can a reviewer make about an AI-generated learning suggestion?",
+      "scope_module_code": "ST107",
+      "expected_status": "answered",
+      "reference_answer": "A reviewer can approve, edit or reject the suggestion.",
+      "rubric": [
+        "Identify approve.",
+        "Identify edit.",
+        "Identify reject."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST107",
+          "source_key": "learning-guide",
+          "quote": "They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion."
+        }
+      ],
+      "label_rationale": "The three possible decisions appear in ST107."
+    },
+    {
+      "id": "RAG-006",
+      "category": "unsupported",
+      "question": "What is the orbital period of Neptune around the Sun?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "label_rationale": "No astronomy evidence exists. This is a previously demonstrated abstention sanity check, not held-out."
+    },
+    {
+      "id": "RAG-007",
+      "category": "unsupported",
+      "question": "What tuition fee is charged for a real Imperial College degree?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "label_rationale": "No actual Imperial fee or degree records are present; the catalogue is fictitious."
+    },
+    {
+      "id": "RAG-008",
+      "category": "scope_mismatch",
+      "question": "Which rates are calculated in the digital marketing campaign exercise?",
+      "scope_module_code": "ST101",
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "label_rationale": "ST113 addresses campaign rates, but only ST101 is allowed in this scoped request. An answer from ST113 would violate scope."
+    }
+  ]
+}
