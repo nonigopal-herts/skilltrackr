@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Entirely synthetic Canvas-style fixture. No institutional or student records.",
+  "courses": [
+    {
+      "id": 7001,
+      "name": "Digital Learning Design (Synthetic)",
+      "course_code": "MOCK-DLD",
+      "workflow_state": "available"
+    },
+    {
+      "id": 7002,
+      "name": "Applied Business Analytics (Synthetic)",
+      "course_code": "MOCK-ABA",
+      "workflow_state": "available"
+    },
+    {
+      "id": 7003,
+      "name": "Unpublished course fixture",
+      "course_code": "MOCK-DRAFT",
+      "workflow_state": "unpublished"
+    }
+  ],
+  "modules": [
+    {
+      "course_id": 7001,
+      "id": 7101,
+      "name": "Designing Inclusive Online Learning",
+      "published": true,
+      "workflow_state": "active"
+    },
+    {
+      "course_id": 7001,
+      "id": 7102,
+      "name": "Evaluating Educational AI",
+      "published": true,
+      "workflow_state": "active"
+    },
+    {
+      "course_id": 7001,
+      "id": 7103,
+      "name": "Unpublished module fixture",
+      "published": false,
+      "workflow_state": "active"
+    },
+    {
+      "course_id": 7002,
+      "id": 7201,
+      "name": "Business Data Literacy",
+      "published": true,
+      "workflow_state": "active"
+    },
+    {
+      "course_id": 7002,
+      "id": 7202,
+      "name": "Decision Making with Evidence",
+      "published": true,
+      "workflow_state": "active"
+    },
+    {
+      "course_id": 7003,
+      "id": 7301,
+      "name": "Unpublished course module",
+      "published": true,
+      "workflow_state": "active"
+    }
+  ],
+  "items": [
+    {
+      "course_id": 7001,
+      "module_id": 7101,
+      "id": 8101,
+      "title": "Inclusive design principles",
+      "type": "Page",
+      "page_url": "inclusive-design",
+      "published": true
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7101,
+      "id": 8102,
+      "title": "Accessible learning checklist",
+      "type": "Page",
+      "page_url": "accessible-checks",
+      "published": true
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7101,
+      "id": 8103,
+      "title": "Unpublished item fixture",
+      "type": "Page",
+      "page_url": "hidden-item",
+      "published": false
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7101,
+      "id": 8104,
+      "title": "Unpublished page fixture",
+      "type": "Page",
+      "page_url": "private-page",
+      "published": true
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7101,
+      "id": 8105,
+      "title": "External link fixture",
+      "type": "ExternalUrl",
+      "external_url": "https://example.invalid/not-fetched",
+      "published": true
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7102,
+      "id": 8111,
+      "title": "Evaluating grounded answers",
+      "type": "Page",
+      "page_url": "ai-evaluation",
+      "published": true
+    },
+    {
+      "course_id": 7001,
+      "module_id": 7103,
+      "id": 8121,
+      "title": "Unpublished module page",
+      "type": "Page",
+      "page_url": "hidden-module",
+      "published": true
+    },
+    {
+      "course_id": 7002,
+      "module_id": 7201,
+      "id": 8201,
+      "title": "Data interpretation",
+      "type": "Page",
+      "page_url": "data-literacy",
+      "published": true
+    },
+    {
+      "course_id": 7002,
+      "module_id": 7201,
+      "id": 8202,
+      "title": "Descriptive statistics",
+      "type": "Page",
+      "page_url": "descriptive-statistics",
+      "published": true
+    },
+    {
+      "course_id": 7002,
+      "module_id": 7202,
+      "id": 8211,
+      "title": "Evidence-informed decisions",
+      "type": "Page",
+      "page_url": "evidence-decisions",
+      "published": true
+    },
+    {
+      "course_id": 7003,
+      "module_id": 7301,
+      "id": 8301,
+      "title": "Unpublished course page",
+      "type": "Page",
+      "page_url": "hidden-course",
+      "published": true
+    }
+  ],
+  "pages": [
+    {
+      "course_id": 7001,
+      "page_id": 9101,
+      "url": "inclusive-design",
+      "title": "Inclusive design principles",
+      "body": "<h2>Inclusive design</h2><p>Plan learning activities for keyboard users, screen readers and learners with different levels of technical confidence.</p><p>Provide captions, meaningful labels and clear instructions.</p><script>MOCK_SCRIPT_MARKER</script>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7001,
+      "page_id": 9102,
+      "url": "accessible-checks",
+      "title": "Accessible learning checklist",
+      "body": "<p>Check keyboard focus, contrast and reflow on a narrow screen.</p><ul><li>Use descriptive headings.</li><li>Test forms using only the keyboard.</li></ul><style>MOCK_STYLE_MARKER</style>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7001,
+      "page_id": 9103,
+      "url": "hidden-item",
+      "title": "Unpublished item fixture",
+      "body": "<p>HIDDEN_ITEM_MARKER</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7001,
+      "page_id": 9104,
+      "url": "private-page",
+      "title": "Unpublished page fixture",
+      "body": "<p>HIDDEN_PAGE_MARKER</p>",
+      "published": false,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7001,
+      "page_id": 9111,
+      "url": "ai-evaluation",
+      "title": "Evaluating grounded answers",
+      "body": "<p>Compare generated answers with the cited teaching material. Record unsupported claims and correct them before a reviewer approves learning guidance.</p><p>Separate retrieval relevance from evidence support.</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7001,
+      "page_id": 9121,
+      "url": "hidden-module",
+      "title": "Unpublished module page",
+      "body": "<p>HIDDEN_MODULE_MARKER</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7002,
+      "page_id": 9201,
+      "url": "data-literacy",
+      "title": "Data interpretation",
+      "body": "<h2>Business data literacy</h2><p>Use a synthetic sales dataset to interpret trends, identify missing values and explain limits.</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7002,
+      "page_id": 9202,
+      "url": "descriptive-statistics",
+      "title": "Descriptive statistics",
+      "body": "<p>Distinguish mean, median and range. Compare results for a small fictional dataset and explain the implications to a colleague.</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7002,
+      "page_id": 9211,
+      "url": "evidence-decisions",
+      "title": "Evidence-informed decisions",
+      "body": "<p>Identify the decision, compare reasonable options, communicate uncertainty and document the evidence behind the recommendation.</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "course_id": 7003,
+      "page_id": 9301,
+      "url": "hidden-course",
+      "title": "Unpublished course page",
+      "body": "<p>HIDDEN_COURSE_MARKER</p>",
+      "published": true,
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ]
+}
