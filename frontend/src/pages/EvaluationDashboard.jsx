@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import snapshot from '../data/evaluationSnapshot.json'
 import { CUTOFFS, MODES, METRICS, percent, millis, label, filterCases, getRanking, getQualityCase } from '../lib/evaluationDashboard.js'
 import './evaluationDashboard.css'
@@ -28,7 +28,7 @@ function RetrievalPanel() {
     <div className="ed-section-head">
       <div><h2 id="ed-retrieval-heading">Retrieval benchmark</h2>
         <p>Compare real search rankings across {retrieval.cases.length} labelled queries and {retrieval.measured_requests} measured requests.</p></div>
-      <label className="ed-control">Ranking cutoff<select value={cutoff} onChange={e => setCutoff(Number(e.target.value))}>
+      <label className="ed-control">Ranking cutoff<select aria-label="Ranking cutoff" value={cutoff} onChange={e => setCutoff(Number(e.target.value))}>
         {CUTOFFS.map(k => <option key={k} value={k}>Top {k}</option>)}
       </select></label>
     </div>
@@ -49,10 +49,10 @@ function RetrievalPanel() {
     <h3 className="ed-subhead">Inspect ranked results</h3>
     <div className="ed-filters">
       <label className="ed-control ed-grow">Find a retrieval case<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Query, case ID or expected module" /></label>
-      <label className="ed-control">Case category<select value={category} onChange={e => setCategory(e.target.value)}>
+      <label className="ed-control">Case category<select aria-label="Case category" value={category} onChange={e => setCategory(e.target.value)}>
         <option value="all">All categories</option>{[...new Set(retrieval.cases.map(c => c.category))].map(c => <option key={c} value={c}>{label(c)}</option>)}
       </select></label>
-      <label className="ed-control">Search method<select value={mode} onChange={e => setMode(e.target.value)}>{MODES.map(m => <option key={m} value={m}>{modeName(m)}</option>)}</select></label>
+      <label className="ed-control">Search method<select aria-label="Search method" value={mode} onChange={e => setMode(e.target.value)}>{MODES.map(m => <option key={m} value={m}>{modeName(m)}</option>)}</select></label>
     </div>
     <p className="ed-count" role="status">{rows.length} of {retrieval.cases.length} retrieval cases</p>
     {!rows.length && <p className="ed-empty">No cases match your filters.</p>}
@@ -101,7 +101,7 @@ function QualityPanel() {
     <h3 className="ed-subhead">Inspect answers and source evidence</h3>
     <div className="ed-filters">
       <label className="ed-control ed-grow">Find a RAG case<input type="search" placeholder="Question or case ID" value={query} onChange={e => setQuery(e.target.value)} /></label>
-      <label className="ed-control">Observed response<select value={status} onChange={e => setStatus(e.target.value)}><option value="all">All responses</option>{Object.keys(rs.observed).filter(k => rs.observed[k] > 0).map(k => <option key={k} value={k}>{label(k)}</option>)}</select></label>
+      <label className="ed-control">Observed response<select aria-label="Observed response" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All responses</option>{Object.keys(rs.observed).filter(k => rs.observed[k] > 0).map(k => <option key={k} value={k}>{label(k)}</option>)}</select></label>
     </div>
     <p className="ed-count" role="status">{rows.length} of {rag.cases.length} RAG cases</p>
     {!rows.length && <p className="ed-empty">No cases match your filters.</p>}
@@ -135,6 +135,11 @@ function QualityPanel() {
 
 export default function EvaluationDashboard() {
   const [view, setView] = useState('retrieval')
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'AI Evaluation Lab | SkillTrackr'
+    return () => { document.title = previousTitle }
+  }, [])
   return <main className="evaluation-dashboard">
     <header className="ed-header">
       <div><h1>AI Evaluation Lab</h1><p>Inspect real local benchmarks, evidence quality and limitations across the educational catalogue.</p></div>
