@@ -1,0 +1,4796 @@
+{
+  "report_kind": "retrieval_evaluation",
+  "report_version": "1.0.0",
+  "run_id": "3d1cc3ae-1285-40e3-ad5f-84cd56766622",
+  "generated_at_utc": "2026-12-26T22:25:45.333683+00:00",
+  "dataset_id": "skilltrackr-educational-eval",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "daae9a8f760b776425fbadf405cd39f4ce563e182ceafb1a1d53e2fd5b2989e3",
+  "embedding_model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "provenance": {
+    "git_head_at_run": "4d4da88f37ec601efcc6b69b528c071d8ffa4f3a",
+    "source_sha256": {
+      "evaluation/retrieval_metrics.py": "9985241941b6657dd77a8f86a476f575f2d3dc39be618ebcae75d2068d55cd48",
+      "evaluation/run_retrieval.py": "ff5f925518bab4a98cdbe926797c4580960ce909fb576781369de5f10279903c",
+      "evaluation/validate_dataset.py": "a878e90f1e7cdff386acf9d2f14da16ef9c282351cf90af1657a625fc3807ed4",
+      "evaluation/scripts/export_catalogue.sql": "9c38e675c4607dc7a63dcae73497c5419e8dd8241241e6149cc2079a3776c650",
+      "evaluation/scripts/run_retrieval_evaluation.sh": "0a439ce39d1405d472021e6caf7a7d3865655ceaf1308bca8a2565a089cb182f",
+      "backend/src/services/moduleExplorer.ts": "9fcd528e940f29b0326c53c33653ba56c6197ad62deb07c37319f1a467a2f2d2",
+      "backend/src/routes/moduleExplorer.ts": "6e296b45b1929ca7471b956b3e4be95620657767d30ca12701c30e43fc02ca36",
+      "parsing/module_embeddings.py": "9abf099d140f80488a894e7292a030973906e50bfeaaccad4c2d7fef318b0cc0",
+      "parsing/module_embedding_server.py": "adc0dd0f910ec3069cb0a89ddab759a69648c05b496907bd83a234c6e9fb32f0",
+      "backend/src/sql/migrations/002_module_keyword_search.sql": "7812a6877a8f42104a728aac122ef5f84b42877e3f25b7019afd8ce00d8f1bd0",
+      "backend/src/sql/migrations/003_module_semantic_search.sql": "ceb96b4702aa98d920167061e926bb1e8d317679fd0b5453a560ee81c53b29ed",
+      "backend/src/sql/migrations/004_module_hybrid_search.sql": "ae4b332ded34c7602a69cb1d44a56fe72bc330ea951dadd080a66842c3046392"
+    },
+    "note": "HEAD may be the parent during pre-commit verification; source hashes identify the measured implementation."
+  },
+  "settings": {
+    "modes": [
+      "keyword",
+      "semantic",
+      "hybrid"
+    ],
+    "cutoffs": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "search_limit": 10,
+    "api": "http://127.0.0.1:4000/api/modules/search",
+    "scope": "frozen published synthetic/mock catalogue",
+    "averaging": "macro over positive cases; precision denominator is K",
+    "no_match_policy": "separate return rates and counts; excluded from positive metrics",
+    "timing": "warm sequential local HTTP round trip including embedding for semantic/hybrid"
+  },
+  "corpus": {
+    "modules": 15,
+    "documents": 30,
+    "chunks": 33,
+    "corpus_sha256": "0dc77b9be85aa66a86eab26f86a49a157b2857714880a333a47d952dcfafadc2"
+  },
+  "cases": [
+    {
+      "id": "RET-001",
+      "category": "exact",
+      "query": "relational database design SQL",
+      "relevant_module_codes": [
+        "ST101"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [
+            "ST101"
+          ],
+          "latency_ms": 3.798,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST109",
+            "ST102",
+            "ST110",
+            "ST112",
+            "ST111",
+            "ST115",
+            "ST114",
+            "ST106",
+            "ST113"
+          ],
+          "latency_ms": 90.698,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST109",
+            "ST102",
+            "ST110",
+            "ST112",
+            "ST111",
+            "ST115",
+            "ST114",
+            "ST106",
+            "ST113"
+          ],
+          "latency_ms": 58.856,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-002",
+      "category": "exact",
+      "query": "REST API",
+      "relevant_module_codes": [
+        "ST102",
+        "ST103"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST102",
+            "ST103",
+            "ST108",
+            "ST111",
+            "ST101",
+            "ST110",
+            "ST105",
+            "ST106",
+            "ST115",
+            "ST107"
+          ],
+          "latency_ms": 86.649,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST102",
+            "ST103",
+            "ST108",
+            "ST111",
+            "ST101",
+            "ST110",
+            "ST105",
+            "ST106",
+            "ST115",
+            "ST107"
+          ],
+          "latency_ms": 23.089,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST102",
+            "ST103"
+          ],
+          "latency_ms": 3.354,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-003",
+      "category": "paraphrase",
+      "query": "How do I stop one learner from seeing another learner’s private profile?",
+      "relevant_module_codes": [
+        "ST103"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST103",
+            "ST112",
+            "ST107",
+            "ST104",
+            "ST102",
+            "ST115",
+            "ST114",
+            "ST105",
+            "ST101",
+            "ST109"
+          ],
+          "latency_ms": 76.124,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 3.572,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST103",
+            "ST112",
+            "ST107",
+            "ST104",
+            "ST102",
+            "ST115",
+            "ST114",
+            "ST105",
+            "ST101",
+            "ST109"
+          ],
+          "latency_ms": 27.847,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-004",
+      "category": "exact",
+      "query": "accessible digital learning interfaces",
+      "relevant_module_codes": [
+        "ST104"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [
+            "ST104"
+          ],
+          "latency_ms": 2.677,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST104",
+            "ST115",
+            "ST102",
+            "ST106",
+            "ST107",
+            "ST103",
+            "ST112",
+            "ST114",
+            "ST101",
+            "ST111"
+          ],
+          "latency_ms": 43.274,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST104",
+            "ST115",
+            "ST102",
+            "ST106",
+            "ST107",
+            "ST103",
+            "ST112",
+            "ST114",
+            "ST101",
+            "ST111"
+          ],
+          "latency_ms": 25.87,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-005",
+      "category": "exact",
+      "query": "supervised classification",
+      "relevant_module_codes": [
+        "ST105"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST105",
+            "ST102",
+            "ST101",
+            "ST106",
+            "ST104",
+            "ST107",
+            "ST109",
+            "ST112",
+            "ST110",
+            "ST108"
+          ],
+          "latency_ms": 51.172,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST105",
+            "ST102",
+            "ST101",
+            "ST106",
+            "ST104",
+            "ST107",
+            "ST109",
+            "ST112",
+            "ST110",
+            "ST108"
+          ],
+          "latency_ms": 23.702,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST105"
+          ],
+          "latency_ms": 3.469,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-006",
+      "category": "exact",
+      "query": "semantic search",
+      "relevant_module_codes": [
+        "ST106",
+        "ST108"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST106",
+            "ST108",
+            "ST101",
+            "ST102",
+            "ST104",
+            "ST109",
+            "ST111",
+            "ST112",
+            "ST105",
+            "ST113"
+          ],
+          "latency_ms": 38.72,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST106",
+            "ST108"
+          ],
+          "latency_ms": 3.271,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 2,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST108",
+            "ST106",
+            "ST101",
+            "ST102",
+            "ST104",
+            "ST109",
+            "ST111",
+            "ST112",
+            "ST105",
+            "ST113"
+          ],
+          "latency_ms": 21.905,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-007",
+      "category": "exact",
+      "query": "responsible AI in education",
+      "relevant_module_codes": [
+        "ST107",
+        "ST112"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [
+            "ST107"
+          ],
+          "latency_ms": 3.105,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST104",
+            "ST112",
+            "ST106",
+            "ST108",
+            "ST115",
+            "ST105",
+            "ST103",
+            "ST102",
+            "ST114"
+          ],
+          "latency_ms": 60.229,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST104",
+            "ST112",
+            "ST106",
+            "ST108",
+            "ST115",
+            "ST105",
+            "ST103",
+            "ST102",
+            "ST114"
+          ],
+          "latency_ms": 35.654,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-008",
+      "category": "paraphrase",
+      "query": "How can I measure whether search results and AI answers are supported?",
+      "relevant_module_codes": [
+        "ST108",
+        "ST106"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST108",
+            "ST107",
+            "ST106",
+            "ST104",
+            "ST105",
+            "ST102",
+            "ST115",
+            "ST113",
+            "ST101",
+            "ST110"
+          ],
+          "latency_ms": 46.215,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST108",
+            "ST107",
+            "ST106",
+            "ST104",
+            "ST105",
+            "ST102",
+            "ST115",
+            "ST113",
+            "ST101",
+            "ST110"
+          ],
+          "latency_ms": 27.107,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 3.187,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-009",
+      "category": "exact",
+      "query": "data cleaning Python",
+      "relevant_module_codes": [
+        "ST109"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST109",
+            "ST105",
+            "ST106",
+            "ST112",
+            "ST101",
+            "ST108",
+            "ST110",
+            "ST113",
+            "ST104",
+            "ST102"
+          ],
+          "latency_ms": 75.83,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST109"
+          ],
+          "latency_ms": 3.542,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST109",
+            "ST105",
+            "ST106",
+            "ST112",
+            "ST101",
+            "ST108",
+            "ST110",
+            "ST113",
+            "ST104",
+            "ST102"
+          ],
+          "latency_ms": 20.962,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-010",
+      "category": "exact",
+      "query": "business analytics dashboard",
+      "relevant_module_codes": [
+        "ST110"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [
+            "ST110"
+          ],
+          "latency_ms": 3.645,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST109",
+            "ST111",
+            "ST112",
+            "ST114",
+            "ST101",
+            "ST113",
+            "ST105",
+            "ST102",
+            "ST115"
+          ],
+          "latency_ms": 174.701,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST109",
+            "ST111",
+            "ST112",
+            "ST114",
+            "ST101",
+            "ST113",
+            "ST105",
+            "ST102",
+            "ST115"
+          ],
+          "latency_ms": 56.637,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-011",
+      "category": "paraphrase",
+      "query": "Allocate limited staff hours to tasks while respecting resource limits",
+      "relevant_module_codes": [
+        "ST111"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST111",
+            "ST104",
+            "ST112",
+            "ST107",
+            "ST110",
+            "ST115",
+            "ST102",
+            "ST114",
+            "ST103",
+            "ST109"
+          ],
+          "latency_ms": 107.257,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST111",
+            "ST104",
+            "ST112",
+            "ST107",
+            "ST110",
+            "ST115",
+            "ST102",
+            "ST114",
+            "ST103",
+            "ST109"
+          ],
+          "latency_ms": 25.448,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 3.02,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-012",
+      "category": "exact",
+      "query": "data minimisation retention",
+      "relevant_module_codes": [
+        "ST112"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST109",
+            "ST105",
+            "ST113",
+            "ST106",
+            "ST101",
+            "ST110",
+            "ST114",
+            "ST108",
+            "ST104"
+          ],
+          "latency_ms": 140.529,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST112"
+          ],
+          "latency_ms": 2.796,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST109",
+            "ST105",
+            "ST113",
+            "ST106",
+            "ST101",
+            "ST110",
+            "ST114",
+            "ST108",
+            "ST104"
+          ],
+          "latency_ms": 30.911,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-013",
+      "category": "exact",
+      "query": "digital marketing analytics",
+      "relevant_module_codes": [
+        "ST113"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [
+            "ST113"
+          ],
+          "latency_ms": 2.783,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST113",
+            "ST110",
+            "ST109",
+            "ST105",
+            "ST112",
+            "ST111",
+            "ST101",
+            "ST102",
+            "ST114",
+            "ST108"
+          ],
+          "latency_ms": 22.301,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST113",
+            "ST110",
+            "ST109",
+            "ST105",
+            "ST112",
+            "ST111",
+            "ST101",
+            "ST102",
+            "ST114",
+            "ST108"
+          ],
+          "latency_ms": 38.913,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-014",
+      "category": "paraphrase",
+      "query": "Compare building or buying a new learning support service",
+      "relevant_module_codes": [
+        "ST114"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST114",
+            "ST115",
+            "ST102",
+            "ST110",
+            "ST107",
+            "ST104",
+            "ST112",
+            "ST111",
+            "ST101",
+            "ST108"
+          ],
+          "latency_ms": 67.617,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST114",
+            "ST115",
+            "ST102",
+            "ST110",
+            "ST107",
+            "ST104",
+            "ST112",
+            "ST111",
+            "ST101",
+            "ST108"
+          ],
+          "latency_ms": 23.201,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST114"
+          ],
+          "latency_ms": 2.782,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-015",
+      "category": "paraphrase",
+      "query": "How do I separate ease of use from whether students actually learned something?",
+      "relevant_module_codes": [
+        "ST115"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST104",
+            "ST115",
+            "ST114",
+            "ST103",
+            "ST112",
+            "ST106",
+            "ST109",
+            "ST102",
+            "ST113"
+          ],
+          "latency_ms": 29.22,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 2.528,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST104",
+            "ST115",
+            "ST114",
+            "ST103",
+            "ST112",
+            "ST106",
+            "ST109",
+            "ST102",
+            "ST113"
+          ],
+          "latency_ms": 31.285,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 0.3333333333333333,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-016",
+      "category": "cross_topic",
+      "query": "accessible dashboard colour and keyboard navigation",
+      "relevant_module_codes": [
+        "ST104",
+        "ST110"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 2.692,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST104",
+            "ST103",
+            "ST111",
+            "ST114",
+            "ST107",
+            "ST112",
+            "ST115",
+            "ST101",
+            "ST102"
+          ],
+          "latency_ms": 25.339,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST104",
+            "ST103",
+            "ST111",
+            "ST114",
+            "ST107",
+            "ST112",
+            "ST115",
+            "ST101",
+            "ST102"
+          ],
+          "latency_ms": 20.808,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-017",
+      "category": "cross_topic",
+      "query": "AI guidance human review and checking answers against sources",
+      "relevant_module_codes": [
+        "ST107",
+        "ST108",
+        "ST106"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST108",
+            "ST104",
+            "ST106",
+            "ST105",
+            "ST112",
+            "ST115",
+            "ST101",
+            "ST113",
+            "ST102"
+          ],
+          "latency_ms": 24.381,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 3,
+              "precision": 0.6,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 3,
+              "precision": 0.3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST107",
+            "ST108",
+            "ST104",
+            "ST106",
+            "ST105",
+            "ST112",
+            "ST115",
+            "ST101",
+            "ST113",
+            "ST102"
+          ],
+          "latency_ms": 40.047,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 3,
+              "precision": 0.6,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 3,
+              "precision": 0.3,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 2.592,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-018",
+      "category": "cross_topic",
+      "query": "information retention and ownership access control",
+      "relevant_module_codes": [
+        "ST112",
+        "ST103"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST103",
+            "ST109",
+            "ST105",
+            "ST107",
+            "ST110",
+            "ST101",
+            "ST104",
+            "ST111",
+            "ST102"
+          ],
+          "latency_ms": 21.974,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 2.913,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST103",
+            "ST109",
+            "ST105",
+            "ST107",
+            "ST110",
+            "ST101",
+            "ST104",
+            "ST111",
+            "ST102"
+          ],
+          "latency_ms": 21.406,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 2,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-019",
+      "category": "paraphrase",
+      "query": "What can I learn about misleading charts and comparing month by month revenue?",
+      "relevant_module_codes": [
+        "ST110"
+      ],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 4.833,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST109",
+            "ST113",
+            "ST105",
+            "ST112",
+            "ST102",
+            "ST111",
+            "ST101",
+            "ST106",
+            "ST114"
+          ],
+          "latency_ms": 69.648,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST110",
+            "ST109",
+            "ST113",
+            "ST105",
+            "ST112",
+            "ST102",
+            "ST111",
+            "ST101",
+            "ST106",
+            "ST114"
+          ],
+          "latency_ms": 26.454,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-020",
+      "category": "code",
+      "query": "ST106",
+      "relevant_module_codes": [
+        "ST106"
+      ],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST102",
+            "ST114",
+            "ST104",
+            "ST105",
+            "ST115",
+            "ST103",
+            "ST113",
+            "ST109",
+            "ST112"
+          ],
+          "latency_ms": 74.514,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST106",
+            "ST101",
+            "ST102",
+            "ST114",
+            "ST104",
+            "ST105",
+            "ST115",
+            "ST103",
+            "ST113",
+            "ST109"
+          ],
+          "latency_ms": 21.352,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST106"
+          ],
+          "latency_ms": 4.109,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-021",
+      "category": "code",
+      "query": "ST115",
+      "relevant_module_codes": [
+        "ST115"
+      ],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST115",
+            "ST101",
+            "ST102",
+            "ST104",
+            "ST114",
+            "ST105",
+            "ST103",
+            "ST106",
+            "ST113",
+            "ST109"
+          ],
+          "latency_ms": 84.06,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [
+            "ST115"
+          ],
+          "latency_ms": 3.106,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 1,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST102",
+            "ST104",
+            "ST114",
+            "ST115",
+            "ST105",
+            "ST103",
+            "ST106",
+            "ST113",
+            "ST109"
+          ],
+          "latency_ms": 19.191,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "reciprocal_rank": 0,
+              "hit": 0,
+              "no_match_returned_any": null
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 1,
+              "precision": 0.2,
+              "recall": 1.0,
+              "reciprocal_rank": 0.2,
+              "hit": 1,
+              "no_match_returned_any": null
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 1,
+              "precision": 0.1,
+              "recall": 1.0,
+              "reciprocal_rank": 0.2,
+              "hit": 1,
+              "no_match_returned_any": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-022",
+      "category": "no_match",
+      "query": "What is the orbital period of Neptune around the Sun?",
+      "relevant_module_codes": [],
+      "methods": {
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 3.179,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST103",
+            "ST102",
+            "ST115",
+            "ST112",
+            "ST110",
+            "ST107",
+            "ST114",
+            "ST111",
+            "ST101",
+            "ST108"
+          ],
+          "latency_ms": 24.382,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST103",
+            "ST102",
+            "ST115",
+            "ST112",
+            "ST110",
+            "ST107",
+            "ST114",
+            "ST111",
+            "ST101",
+            "ST108"
+          ],
+          "latency_ms": 24.508,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-023",
+      "category": "no_match",
+      "query": "How do I repair a bicycle tyre puncture?",
+      "relevant_module_codes": [],
+      "methods": {
+        "semantic": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST107",
+            "ST102",
+            "ST108",
+            "ST104",
+            "ST105",
+            "ST115",
+            "ST112",
+            "ST114",
+            "ST110"
+          ],
+          "latency_ms": 337.163,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        },
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST101",
+            "ST107",
+            "ST102",
+            "ST108",
+            "ST104",
+            "ST105",
+            "ST115",
+            "ST112",
+            "ST114",
+            "ST110"
+          ],
+          "latency_ms": 24.751,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 3.112,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RET-024",
+      "category": "no_match",
+      "query": "How much does the fictional university charge for a visa application?",
+      "relevant_module_codes": [],
+      "methods": {
+        "hybrid": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST115",
+            "ST114",
+            "ST102",
+            "ST107",
+            "ST111",
+            "ST113",
+            "ST103",
+            "ST108",
+            "ST104"
+          ],
+          "latency_ms": 25.069,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        },
+        "keyword": {
+          "ranked_module_codes": [],
+          "latency_ms": 2.679,
+          "metrics": {
+            "1": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "3": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "5": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            },
+            "10": {
+              "retrieved": 0,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 0
+            }
+          }
+        },
+        "semantic": {
+          "ranked_module_codes": [
+            "ST112",
+            "ST115",
+            "ST114",
+            "ST102",
+            "ST107",
+            "ST111",
+            "ST113",
+            "ST103",
+            "ST108",
+            "ST104"
+          ],
+          "latency_ms": 25.372,
+          "metrics": {
+            "1": {
+              "retrieved": 1,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "3": {
+              "retrieved": 3,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "5": {
+              "retrieved": 5,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            },
+            "10": {
+              "retrieved": 10,
+              "relevant_found": 0,
+              "precision": null,
+              "recall": null,
+              "reciprocal_rank": null,
+              "hit": null,
+              "no_match_returned_any": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "keyword": {
+      "cutoffs": {
+        "1": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.619048,
+          "recall": 0.547619,
+          "mrr": 0.619048,
+          "hit_rate": 0.619048,
+          "no_match_return_rate": 0.0,
+          "mean_no_match_results": 0.0
+        },
+        "3": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.238095,
+          "recall": 0.595238,
+          "mrr": 0.619048,
+          "hit_rate": 0.619048,
+          "no_match_return_rate": 0.0,
+          "mean_no_match_results": 0.0
+        },
+        "5": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.142857,
+          "recall": 0.595238,
+          "mrr": 0.619048,
+          "hit_rate": 0.619048,
+          "no_match_return_rate": 0.0,
+          "mean_no_match_results": 0.0
+        },
+        "10": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.071429,
+          "recall": 0.595238,
+          "mrr": 0.619048,
+          "hit_rate": 0.619048,
+          "no_match_return_rate": 0.0,
+          "mean_no_match_results": 0.0
+        }
+      },
+      "latency_ms": {
+        "count": 24,
+        "mean": 3.198,
+        "median": 3.109,
+        "p95_nearest_rank": 4.109
+      }
+    },
+    "semantic": {
+      "cutoffs": {
+        "1": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.857143,
+          "recall": 0.68254,
+          "mrr": 0.857143,
+          "hit_rate": 0.857143,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 1.0
+        },
+        "3": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.412698,
+          "recall": 0.888889,
+          "mrr": 0.873016,
+          "hit_rate": 0.904762,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 3.0
+        },
+        "5": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.266667,
+          "recall": 0.952381,
+          "mrr": 0.88254,
+          "hit_rate": 0.952381,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 5.0
+        },
+        "10": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.133333,
+          "recall": 0.952381,
+          "mrr": 0.88254,
+          "hit_rate": 0.952381,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 10.0
+        }
+      },
+      "latency_ms": {
+        "count": 24,
+        "mean": 62.684,
+        "median": 37.279,
+        "p95_nearest_rank": 174.701
+      }
+    },
+    "hybrid": {
+      "cutoffs": {
+        "1": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.952381,
+          "recall": 0.777778,
+          "mrr": 0.952381,
+          "hit_rate": 0.952381,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 1.0
+        },
+        "3": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.444444,
+          "recall": 0.984127,
+          "mrr": 0.968254,
+          "hit_rate": 1.0,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 3.0
+        },
+        "5": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.27619,
+          "recall": 1.0,
+          "mrr": 0.968254,
+          "hit_rate": 1.0,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 5.0
+        },
+        "10": {
+          "positive_cases": 21,
+          "no_match_cases": 3,
+          "precision": 0.138095,
+          "recall": 1.0,
+          "mrr": 0.968254,
+          "hit_rate": 1.0,
+          "no_match_return_rate": 1.0,
+          "mean_no_match_results": 10.0
+        }
+      },
+      "latency_ms": {
+        "count": 24,
+        "mean": 41.163,
+        "median": 26.78,
+        "p95_nearest_rank": 84.06
+      }
+    }
+  },
+  "by_category": {
+    "code": {
+      "keyword": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.333333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.1,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 2,
+          "mean": 3.607,
+          "median": 3.607,
+          "p95_nearest_rank": 4.109
+        }
+      },
+      "semantic": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.1,
+            "recall": 0.5,
+            "mrr": 0.1,
+            "hit_rate": 0.5,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.05,
+            "recall": 0.5,
+            "mrr": 0.1,
+            "hit_rate": 0.5,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 2,
+          "mean": 46.852,
+          "median": 46.852,
+          "p95_nearest_rank": 74.514
+        }
+      },
+      "hybrid": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.333333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 2,
+            "no_match_cases": 0,
+            "precision": 0.1,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 2,
+          "mean": 52.706,
+          "median": 52.706,
+          "p95_nearest_rank": 84.06
+        }
+      }
+    },
+    "cross_topic": {
+      "keyword": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 2.732,
+          "median": 2.692,
+          "p95_nearest_rank": 2.913
+        }
+      },
+      "semantic": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 0.444444,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.666667,
+            "recall": 0.888889,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.466667,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.233333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 23.709,
+          "median": 24.381,
+          "p95_nearest_rank": 25.339
+        }
+      },
+      "hybrid": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 0.444444,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.666667,
+            "recall": 0.888889,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.466667,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 3,
+            "no_match_cases": 0,
+            "precision": 0.233333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 27.61,
+          "median": 21.974,
+          "p95_nearest_rank": 40.047
+        }
+      }
+    },
+    "exact": {
+      "keyword": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 0.85,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.4,
+            "recall": 0.95,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.24,
+            "recall": 0.95,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.12,
+            "recall": 0.95,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 10,
+          "mean": 3.244,
+          "median": 3.312,
+          "p95_nearest_rank": 3.798
+        }
+      },
+      "semantic": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 0.85,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.433333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.26,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.13,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 10,
+          "mean": 60.28,
+          "median": 47.223,
+          "p95_nearest_rank": 174.701
+        }
+      },
+      "hybrid": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 1.0,
+            "recall": 0.85,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.433333,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.26,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 10,
+            "no_match_cases": 0,
+            "precision": 0.13,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 10,
+          "mean": 51.78,
+          "median": 38.816,
+          "p95_nearest_rank": 140.529
+        }
+      }
+    },
+    "no_match": {
+      "keyword": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 0.0,
+            "mean_no_match_results": 0.0
+          },
+          "3": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 0.0,
+            "mean_no_match_results": 0.0
+          },
+          "5": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 0.0,
+            "mean_no_match_results": 0.0
+          },
+          "10": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 0.0,
+            "mean_no_match_results": 0.0
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 2.99,
+          "median": 3.112,
+          "p95_nearest_rank": 3.179
+        }
+      },
+      "semantic": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 1.0
+          },
+          "3": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 3.0
+          },
+          "5": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 5.0
+          },
+          "10": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 10.0
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 128.972,
+          "median": 25.372,
+          "p95_nearest_rank": 337.163
+        }
+      },
+      "hybrid": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 1.0
+          },
+          "3": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 3.0
+          },
+          "5": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 5.0
+          },
+          "10": {
+            "positive_cases": 0,
+            "no_match_cases": 3,
+            "precision": null,
+            "recall": null,
+            "mrr": null,
+            "hit_rate": null,
+            "no_match_return_rate": 1.0,
+            "mean_no_match_results": 10.0
+          }
+        },
+        "latency_ms": {
+          "count": 3,
+          "mean": 24.776,
+          "median": 24.751,
+          "p95_nearest_rank": 25.069
+        }
+      }
+    },
+    "paraphrase": {
+      "keyword": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.166667,
+            "recall": 0.166667,
+            "mrr": 0.166667,
+            "hit_rate": 0.166667,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.055556,
+            "recall": 0.166667,
+            "mrr": 0.166667,
+            "hit_rate": 0.166667,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.033333,
+            "recall": 0.166667,
+            "mrr": 0.166667,
+            "hit_rate": 0.166667,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.016667,
+            "recall": 0.166667,
+            "mrr": 0.166667,
+            "hit_rate": 0.166667,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 6,
+          "mean": 3.32,
+          "median": 3.103,
+          "p95_nearest_rank": 4.833
+        }
+      },
+      "semantic": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.833333,
+            "recall": 0.75,
+            "mrr": 0.833333,
+            "hit_rate": 0.833333,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.388889,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.233333,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.116667,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 6,
+          "mean": 58.312,
+          "median": 56.916,
+          "p95_nearest_rank": 107.257
+        }
+      },
+      "hybrid": {
+        "cutoffs": {
+          "1": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.833333,
+            "recall": 0.75,
+            "mrr": 0.833333,
+            "hit_rate": 0.833333,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "3": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.388889,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "5": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.233333,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          },
+          "10": {
+            "positive_cases": 6,
+            "no_match_cases": 0,
+            "precision": 0.116667,
+            "recall": 1.0,
+            "mrr": 0.888889,
+            "hit_rate": 1.0,
+            "no_match_return_rate": null,
+            "mean_no_match_results": null
+          }
+        },
+        "latency_ms": {
+          "count": 6,
+          "mean": 34.592,
+          "median": 26.78,
+          "p95_nearest_rank": 76.124
+        }
+      }
+    }
+  },
+  "measured_requests": 72,
+  "warmup_requests": 3
+}
