@@ -18,6 +18,7 @@ import pathsRoutes from './routes/paths';
 import moduleExplorerRoutes from './routes/moduleExplorer';
 import ragAssistantRoutes from './routes/ragAssistant';
 import reviewQueueRoutes from './routes/reviewQueue';
+import canvasStageRoutes from './routes/canvasStage';
 
 const app = express();
 const PORT = 4000;
@@ -41,6 +42,7 @@ app.use('/api/paths', pathsRoutes);
 app.use('/api/modules', moduleExplorerRoutes);
 app.use('/api/rag', ragAssistantRoutes);
 app.use('/api/review', reviewQueueRoutes);
+app.use('/api/canvas', canvasStageRoutes);
 
 // Initialize DB tables on boot
 initDb().then(() => {
