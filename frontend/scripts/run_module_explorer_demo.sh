@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Local-only demo. --rag-acceptance exercises the real RAG UI in Chromium.
+# Local-only demo, including the integrated educational portfolio.
 set -euo pipefail
 mode="${1:-}"
 case "$mode" in
-  ""|--verify|--acceptance|--rag|--rag-verify|--rag-acceptance) ;;
-  *) echo "Usage: $0 [--verify|--acceptance|--rag|--rag-verify|--rag-acceptance]" >&2; exit 1 ;;
+  ""|--verify|--acceptance|--rag|--rag-verify|--rag-acceptance|--portfolio|--portfolio-acceptance) ;;
+  *) echo "Usage: $0 [--verify|--acceptance|--rag|--rag-verify|--rag-acceptance|--portfolio|--portfolio-acceptance]" >&2; exit 1 ;;
 esac
 rag=0
-if [[ "$mode" == "--rag" || "$mode" == "--rag-verify" || "$mode" == "--rag-acceptance" ]]; then rag=1; fi
+case "$mode" in --rag|--rag-verify|--rag-acceptance|--portfolio|--portfolio-acceptance) rag=1 ;; esac
 cd "$(git rev-parse --show-toplevel)"
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 [[ -x "$model_python" ]] || { echo "Embedding virtual environment is missing" >&2; exit 1; }
@@ -18,10 +18,20 @@ if [[ "$mode" == "--rag-verify" ]]; then
   (cd frontend && node --test tests/ragAssistant.test.js && npm run build)
 fi
 
-if [[ "$mode" == "--rag-acceptance" ]]; then
+if [[ "$mode" == "--rag-acceptance" || "$mode" == "--portfolio-acceptance" ]]; then
   tool_home="$HOME/.cache/skilltrackr-browser-tests"
   if [[ ! -d "$tool_home/node_modules/playwright" || ! -d "$tool_home/browsers" ]]; then
     echo "Browser tooling missing. Run: bash frontend/scripts/install_module_browser_tests.sh" >&2
+    exit 1
+  fi
+fi
+
+if [[ "$mode" == "--portfolio-acceptance" ]]; then
+  (cd frontend && VITE_MODULE_API_URL=/api npm run build)
+fi
+if [[ "$mode" == "--portfolio" || "$mode" == "--portfolio-acceptance" ]]; then
+  if [[ -n "${JWT_SECRET:-}" && "${#JWT_SECRET}" -lt 32 ]]; then
+    echo "Unset the weak JWT_SECRET or use a strong random secret for the reviewer workflow." >&2
     exit 1
   fi
 fi
@@ -57,37 +67,47 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-docker compose up -d --wait db
-"$model_python" -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
-embedding_pid=$!
-if [[ "$rag" -eq 1 ]]; then
-  bash ops/scripts/run_local_llm.sh > "$logs/llm.log" 2>&1 &
-  llm_pid=$!
-fi
-MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
-backend_pid=$!
-(
-  cd frontend
-  export VITE_MODULE_API_URL=/api MODULE_API_PROXY_TARGET=http://127.0.0.1:4000
-  exec ./node_modules/.bin/vite --host 0.0.0.0 --port 5173 --strictPort
-) > "$logs/frontend.log" 2>&1 &
-frontend_pid=$!
-
 ready() {
   local url="$1" pid="$2"
-  for i in $(seq 1 90); do
+  for i in $(seq 1 180); do
     kill -0 "$pid" 2>/dev/null || return 1
     if curl --silent --fail --max-time 2 "$url" > /dev/null; then return 0; fi
     sleep 1
   done
   return 1
 }
+docker compose up -d --wait db
+"$model_python" -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
+embedding_pid=$!
+echo "Waiting for embedding service..."
+ready "http://127.0.0.1:8002/health" "$embedding_pid"
+if [[ "$rag" -eq 1 ]]; then
+  bash ops/scripts/run_local_llm.sh > "$logs/llm.log" 2>&1 &
+  llm_pid=$!
+  echo "Waiting for local LLM..."
+  ready "http://127.0.0.1:8010/health" "$llm_pid"
+fi
+MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
+backend_pid=$!
+(
+  cd frontend
+  export VITE_MODULE_API_URL=/api MODULE_API_PROXY_TARGET=http://127.0.0.1:4000
+  if [[ "$mode" == "--portfolio-acceptance" ]]; then
+    exec ./node_modules/.bin/vite preview --host 127.0.0.1 --port 5173 --strictPort
+  fi
+  exec ./node_modules/.bin/vite --host 0.0.0.0 --port 5173 --strictPort
+) > "$logs/frontend.log" 2>&1 &
+frontend_pid=$!
+
 ready "http://127.0.0.1:8002/health" "$embedding_pid"
 if [[ "$rag" -eq 1 ]]; then ready "http://127.0.0.1:8010/health" "$llm_pid"; fi
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 ready "http://127.0.0.1:5173/api/modules?limit=1" "$frontend_pid"
 
-if [[ "$mode" == "--rag-acceptance" ]]; then
+if [[ "$mode" == "--portfolio-acceptance" ]]; then
+  node frontend/tests/portfolio.browser.cjs
+  echo "ST-006-01: integrated five-module portfolio acceptance passed"
+elif [[ "$mode" == "--rag-acceptance" ]]; then
   node frontend/tests/ragAssistant.browser.cjs online
   kill "$llm_pid"
   wait "$llm_pid" 2>/dev/null || true
@@ -122,6 +142,7 @@ elif [[ "$mode" == "--verify" || "$mode" == "--acceptance" ]]; then
 else
   route="/modules"
   if [[ "$rag" -eq 1 ]]; then route="/assistant"; fi
+  if [[ "$mode" == "--portfolio" ]]; then route="/"; fi
   echo "Local demo ready: http://localhost:5173$route"
   if [[ -n "${CODESPACE_NAME:-}" && -n "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}" ]]; then
     echo "Codespace: https://${CODESPACE_NAME}-5173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}$route"
