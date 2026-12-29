@@ -132,7 +132,7 @@ fi
 if [[ "$mode" == "--portfolio-acceptance" ]]; then
   node frontend/tests/portfolio.browser.cjs
   echo "ST-006-01: integrated five-module portfolio acceptance passed"
-  "$model_python" -B frontend/scripts/verify_legacy_portfolio.py
+  "$model_python" -B frontend/scripts/verify_legacy_portfolio.py --browser
 elif [[ "$mode" == "--rag-acceptance" ]]; then
   node frontend/tests/ragAssistant.browser.cjs online
   kill "$llm_pid"

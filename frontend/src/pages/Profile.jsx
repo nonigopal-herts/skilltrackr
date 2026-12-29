@@ -97,6 +97,7 @@ export default function Profile({ api }){
 */
 
 import React, { useEffect, useState } from 'react'
+import { CareerPage, CareerNotice } from '../components/CareerUI.jsx'
 
 export default function Profile({ api }) {
   const token = localStorage.getItem('token')
@@ -209,89 +210,58 @@ export default function Profile({ api }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-6 space-y-4">
-      <h1 className="text-xl font-semibold">Profile</h1>
-
-      {/* messages */}
-      {success && <div role="status" className="rounded border border-green-200 bg-green-50 text-green-800 px-3 py-2 text-sm">{success}</div>}
-      {error && <div role="alert" className="rounded border border-red-200 bg-red-50 text-red-800 px-3 py-2 text-sm">{error}</div>}
-
-      {imgSrc && (
-        <img
-          src={imgSrc}
-          alt="profile"
-          className="w-24 h-24 rounded-full object-cover"
-        />
-      )}
-
-      <div className="space-y-2">
-        <label className="block">Name</label>
-        <input className="border p-2 w-full" value={name} onChange={e => setName(e.target.value)} />
-      </div>
-
-      <div className="space-y-2">
-        <label className="block">Profile picture</label>
-        <input type="file" accept="image/*" onChange={uploadPic} />
-        <p className="text-xs text-slate-500">Max 5MB. JPG/PNG recommended.</p>
-      </div>
-
-      <div className="space-y-2">
-        <label className="block">Target role</label>
-        <select className="border p-2 w-full" value={target_role} onChange={e => setTargetRole(e.target.value)}>
-          <option>frontend developer</option>
-          <option>backend developer</option>
-          <option>data analyst</option>
-          <option>devops engineer</option>
-        </select>
-      </div>
-
-      <div className="space-y-2">
-        <label className="block">Interests (comma separated)</label>
-        <input className="border p-2 w-full" value={interests} onChange={e => setInterests(e.target.value)} />
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label className="block">Hours/week</label>
-          <input type="number" className="border p-2 w-full" value={learning_time_per_week} onChange={e => setLTPW(e.target.value)} />
-        </div>
-        <div>
-          <label className="block">Budget preference</label>
-          <select className="border p-2 w-full" value={budget_pref} onChange={e => setBudgetPref(e.target.value)}>
-            <option value="any">Any</option>
-            <option value="free">Free</option>
-            <option value="paid">Paid</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <label className="block">Preferred language</label>
-        <input className="border p-2 w-full" value={preferred_language} onChange={e => setLang(e.target.value)} />
-      </div>
-
-      <button
-        className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
-        onClick={save}
-        disabled={saving}
-      >
-        {saving ? 'Saving...' : 'Save Profile'}
-      </button>
-
-      <div role="status" aria-live="polite">
-        {saveSuccess && (
-          <div className="rounded border border-green-200 bg-green-50 text-green-800 p-3">
-            {saveSuccess}
+    <CareerPage title="Profile" width="medium" intro="Update your learning goals and preferences to personalize course recommendations.">
+      <section className="career-panel" aria-label="Profile details">
+        <h2>Personal details</h2>
+        {success && <CareerNotice>{success}</CareerNotice>}
+        {error && <CareerNotice kind="error">{error}</CareerNotice>}
+        <div className="career-account-picture">
+          {imgSrc && <img src={imgSrc} alt="Profile picture" className="career-avatar" />}
+          <div className="career-field">
+            <label htmlFor="profile-picture">Profile picture</label>
+            <input id="profile-picture" type="file" accept="image/*" onChange={uploadPic} aria-describedby="profile-picture-help" />
+            <p id="profile-picture-help" className="career-small">Max 5MB. JPG/PNG recommended.</p>
           </div>
-        )}
-      </div>
-
-      {saveError && (
-        <div role="alert" className="rounded border border-red-200 bg-red-50 text-red-800 p-3">
-          {saveError}
         </div>
-      )}
-    </div>
+        <div className="career-field">
+          <label htmlFor="profile-name">Name</label>
+          <input id="profile-name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />
+        </div>
+      </section>
+      <section className="career-panel" aria-label="Learning preferences">
+        <h2>Learning preferences</h2>
+        <div className="career-field-grid">
+          <div className="career-field">
+            <label htmlFor="profile-role">Target role</label>
+            <select id="profile-role" value={target_role} onChange={e => setTargetRole(e.target.value)}>
+              <option>frontend developer</option><option>backend developer</option><option>data analyst</option><option>devops engineer</option>
+            </select>
+          </div>
+          <div className="career-field">
+            <label htmlFor="profile-interests">Interests (comma separated)</label>
+            <input id="profile-interests" value={interests} onChange={e => setInterests(e.target.value)} />
+          </div>
+          <div className="career-field">
+            <label htmlFor="profile-hours">Hours/week</label>
+            <input id="profile-hours" type="number" value={learning_time_per_week} onChange={e => setLTPW(e.target.value)} />
+          </div>
+          <div className="career-field">
+            <label htmlFor="profile-budget">Budget preference</label>
+            <select id="profile-budget" value={budget_pref} onChange={e => setBudgetPref(e.target.value)}>
+              <option value="any">Any</option><option value="free">Free</option><option value="paid">Paid</option>
+            </select>
+          </div>
+          <div className="career-field">
+            <label htmlFor="profile-language">Preferred language</label>
+            <input id="profile-language" value={preferred_language} onChange={e => setLang(e.target.value)} />
+          </div>
+        </div>
+        <div className="career-actions">
+          <button className="career-button career-primary" onClick={save} disabled={saving}>{saving ? 'Saving...' : 'Save Profile'}</button>
+        </div>
+        {saveSuccess && <CareerNotice>{saveSuccess}</CareerNotice>}
+        {saveError && <CareerNotice kind="error">{saveError}</CareerNotice>}
+      </section>
+    </CareerPage>
   )
 }
-

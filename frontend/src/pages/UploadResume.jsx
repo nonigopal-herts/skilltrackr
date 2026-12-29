@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react'
+import { CareerPage, CareerNotice } from '../components/CareerUI.jsx'
+import { Link } from 'react-router-dom'
 
 export default function UploadResume({ api }) {
   const token = localStorage.getItem('token')
@@ -73,36 +75,46 @@ export default function UploadResume({ api }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6 space-y-4">
-      <h1 className="text-xl font-semibold">Upload resume (PDF/DOCX)</h1>
-      <label className="block" htmlFor="resume-file">Choose a PDF or DOCX (up to 10 MB)</label>
-      <input id="resume-file" type="file" accept=".pdf,.docx" disabled={Boolean(busy)}
-        onChange={e => { setFile(e.target.files?.[0] || null); setExtracted([]); setMessage(''); setError('') }} />
-      <button className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50" onClick={upload} disabled={!file || Boolean(busy)}>
-        {busy === 'upload' ? 'Parsing…' : 'Upload & Parse'}
-      </button>
-      {message && <div role="status" className="rounded border border-green-200 bg-green-50 text-green-800 p-3">{message}</div>}
-      {error && <div role="alert" className="rounded border border-red-200 bg-red-50 text-red-800 p-3">{error}</div>}
-      {extracted.length > 0 && <div>
-        <h2 className="text-lg font-semibold mt-4">Extracted skills</h2>
-        <div className="space-y-2">
-          {extracted.map(e => (
-            <div key={e.name} className="flex flex-wrap items-center gap-3 border p-2 rounded bg-white">
-              <label className="flex items-center gap-2"><input type="checkbox" checked={Boolean(selected[e.name])} disabled={Boolean(busy)}
-                onChange={ev => setSelected(old => ({ ...old, [e.name]: ev.target.checked }))} /><span className="font-medium">{e.name}</span></label>
-              <div className="text-sm text-gray-500">Match score (heuristic) {e.confidence}</div>
-              <select aria-label={`Level for ${e.name}`} className="ml-auto border p-1" value={levels[e.name] || 'beginner'}
-                disabled={Boolean(busy)} onChange={ev => setLevels(old => ({ ...old, [e.name]: ev.target.value }))}>
-                <option>beginner</option><option>intermediate</option><option>advanced</option>
-              </select>
-            </div>
-          ))}
+    <CareerPage title="Upload resume (PDF/DOCX)" width="medium" intro="Extract recognized skills from your CV, then review and select the skills to save.">
+      <section className="career-panel" aria-label="Upload CV">
+        <div className="career-field">
+          <label htmlFor="resume-file">Choose a PDF or DOCX (up to 10 MB)</label>
+          <input id="resume-file" type="file" accept=".pdf,.docx" disabled={Boolean(busy)}
+            onChange={e => { setFile(e.target.files?.[0] || null); setExtracted([]); setMessage(''); setError('') }} />
         </div>
-        <button className="mt-3 bg-emerald-600 text-white px-4 py-2 rounded disabled:opacity-50" onClick={saveSelected}
-          disabled={Boolean(busy) || !extracted.some(e => selected[e.name]) || skills.length === 0}>
-          {busy === 'save' ? 'Saving…' : 'Save Selected'}
-        </button>
-      </div>}
-    </div>
+        <div className="career-actions">
+          <button className="career-button career-primary" onClick={upload} disabled={!file || Boolean(busy)}>
+            {busy === 'upload' ? 'Parsing…' : 'Upload & Parse'}
+          </button>
+        </div>
+        {message && <CareerNotice>{message}</CareerNotice>}
+        {error && <CareerNotice kind="error">{error}</CareerNotice>}
+      </section>
+      {extracted.length > 0 && (
+        <section className="career-panel" aria-label="Extracted skills">
+          <h2>Extracted skills</h2>
+          <ul className="career-skill-list">
+            {extracted.map(e => (
+              <li key={e.name} className="career-skill-row">
+                <label className="career-check"><input type="checkbox" checked={Boolean(selected[e.name])} disabled={Boolean(busy)}
+                  onChange={ev => setSelected(old => ({ ...old, [e.name]: ev.target.checked }))} /><span>{e.name}</span></label>
+                <p className="career-small">Match score (heuristic) {e.confidence}</p>
+                <select aria-label={`Level for ${e.name}`} value={levels[e.name] || 'beginner'}
+                  disabled={Boolean(busy)} onChange={ev => setLevels(old => ({ ...old, [e.name]: ev.target.value }))}>
+                  <option>beginner</option><option>intermediate</option><option>advanced</option>
+                </select>
+              </li>
+            ))}
+          </ul>
+          <div className="career-actions">
+            <button className="career-button career-primary" onClick={saveSelected}
+              disabled={Boolean(busy) || !extracted.some(e => selected[e.name]) || skills.length === 0}>
+              {busy === 'save' ? 'Saving…' : 'Save Selected'}
+            </button>
+            {message.startsWith('Skills saved.') && <Link to="/recommendations" className="career-button career-outline">View recommendations</Link>}
+          </div>
+        </section>
+      )}
+    </CareerPage>
   )
 }

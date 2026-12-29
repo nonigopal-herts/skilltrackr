@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -124,9 +125,24 @@ def run():
     print("Personalized recommendations, skill gaps, save/hide/completed and price-filtered learning path: PASS")
 
 
+def verify_career_browser():
+    # Reuse the existing synthetic account: the same finally block cleans it and
+    # all associated uploads. Never use an actual user profile for UI testing.
+    with tempfile.TemporaryDirectory() as temp:
+        cv = Path(temp) / "career-style.docx"
+        doc = Document()
+        doc.add_paragraph("React JavaScript Python PostgreSQL")
+        doc.save(cv)
+        env = dict(os.environ, ST_CAREER_TEST_EMAIL=EMAIL,
+                   ST_CAREER_TEST_PASSWORD=PASSWORD, ST_CAREER_TEST_CV=str(cv))
+        subprocess.run(["node", "frontend/tests/careerStyle.browser.cjs"], env=env, check=True)
+
+
 if __name__ == "__main__":
     try:
         run()
+        if "--browser" in sys.argv:
+            verify_career_browser()
     finally:
         cleanup()
     print("ST-010-01: real original portfolio API acceptance passed")

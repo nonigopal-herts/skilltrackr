@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { CareerPage, CareerNotice } from '../components/CareerUI.jsx'
 
 export default function Register({ api }){
   const [email,setEmail]=useState('')
@@ -20,14 +22,22 @@ export default function Register({ api }){
   }
 
   return (
-    <div className="max-w-md mx-auto p-6">
-      <h1 className="text-xl font-semibold mb-4">Register</h1>
-      {error && <div className="text-red-600">{error}</div>}
-      <form onSubmit={submit} className="space-y-3">
-        <input className="border p-2 w-full" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>
-        <input className="border p-2 w-full" placeholder="Password" type="password" value={password} onChange={e=>setPassword(e.target.value)}/>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded">Create account</button>
-      </form>
-    </div>
+    <CareerPage title="Register" width="narrow" intro="Create an account to set learning goals and build a personalized path.">
+      <section className="career-panel" aria-label="Register form">
+        {error && <CareerNotice kind="error">{error}</CareerNotice>}
+        <form onSubmit={submit} className="career-stack">
+          <div className="career-field">
+            <label htmlFor="auth-email">Email</label>
+            <input id="auth-email" type="email" autoComplete="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>
+          </div>
+          <div className="career-field">
+            <label htmlFor="auth-password">Password</label>
+            <input id="auth-password" type="password" autoComplete="new-password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>
+          </div>
+          <button className="career-button career-primary">Create account</button>
+        </form>
+        <p className="career-auth-footer">Already registered? <Link className="career-link" to="/login">Log in</Link></p>
+      </section>
+    </CareerPage>
   )
 }

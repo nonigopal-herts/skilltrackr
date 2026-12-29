@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { CareerPage, CareerNotice } from '../components/CareerUI.jsx'
 
 export default function Login({ api }){
   const [email,setEmail]=useState('')
@@ -20,14 +22,22 @@ export default function Login({ api }){
   }
 
   return (
-    <div className="max-w-md mx-auto p-6">
-      <h1 className="text-xl font-semibold mb-4">Login</h1>
-      {error && <div className="text-red-600">{error}</div>}
-      <form onSubmit={submit} className="space-y-3">
-        <input className="border p-2 w-full" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>
-        <input className="border p-2 w-full" placeholder="Password" type="password" value={password} onChange={e=>setPassword(e.target.value)}/>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded">Login</button>
-      </form>
-    </div>
+    <CareerPage title="Login" width="narrow" intro="Sign in to your profile, saved skills and personalized learning resources.">
+      <section className="career-panel" aria-label="Login form">
+        {error && <CareerNotice kind="error">{error}</CareerNotice>}
+        <form onSubmit={submit} className="career-stack">
+          <div className="career-field">
+            <label htmlFor="auth-email">Email</label>
+            <input id="auth-email" type="email" autoComplete="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>
+          </div>
+          <div className="career-field">
+            <label htmlFor="auth-password">Password</label>
+            <input id="auth-password" type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>
+          </div>
+          <button className="career-button career-primary">Login</button>
+        </form>
+        <p className="career-auth-footer">New to SkillTrackr? <Link className="career-link" to="/register">Create an account</Link></p>
+      </section>
+    </CareerPage>
   )
 }

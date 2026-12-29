@@ -229,6 +229,7 @@ export default function Recommendations({ api }) {
 */
 
 import React, { useEffect, useState } from "react";
+import { CareerPage, CareerNotice, CourseCard, SkillTags } from "../components/CareerUI.jsx";
 
 /**
  * Recommendations page
@@ -297,148 +298,53 @@ export default function Recommendations({ api }) {
   }, [api, token]);
 
   if (!token) {
-    return (
-      <div className="mx-auto max-w-4xl p-6">
-        <h1 className="text-2xl font-bold">Recommendations</h1>
-        <p className="mt-2 text-slate-600">Please log in to view your recommendations.</p>
-      </div>
-    );
+    return <CareerPage title="Recommendations" width="medium"><div className="career-empty">Please log in to view your recommendations.</div></CareerPage>;
   }
 
   const skillGaps = Array.isArray(data.skill_gaps) ? data.skill_gaps : [];
   const showGap = skillGaps.length > 0;
 
   return (
-    <div className="mx-auto max-w-6xl p-6">
-      <div className="mb-3">
-        <h1 className="text-2xl font-bold">Your Recommendations</h1>
-        <p className="text-slate-600">
-          Personalized picks based on your profile and skills.
-        </p>
-
-        {/* Skill gap line (from backend) */}
-        <div className="mt-2">
-          {showGap ? (
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-slate-700 font-medium">Skill gap:</span>
-              {skillGaps.slice(0, 8).map((s, i) => (
-                <span
-                  key={i}
-                  className="rounded-full border px-2 py-0.5 text-xs text-slate-700 bg-white"
-                  title="Missing skills inferred from recommended courses"
-                >
-                  {String(s).charAt(0).toUpperCase() + String(s).slice(1)}
-                </span>
-              ))}
+    <CareerPage title="Your Recommendations" intro="Personalized picks based on your profile and skills.">
+      {actionMessage && <CareerNotice>{actionMessage}</CareerNotice>}
+      {actionError && <CareerNotice kind="error">{actionError}</CareerNotice>}
+      {loading && <CareerNotice>Loading…</CareerNotice>}
+      {error && <CareerNotice kind="error">{error}</CareerNotice>}
+      {!loading && !error && (
+        <>
+          <section className="career-panel" aria-label="Skill gaps">
+            <h2>Skill gaps</h2>
+            {showGap ? <SkillTags skills={skillGaps.slice(0,8).map(s => String(s).charAt(0).toUpperCase() + String(s).slice(1))} /> :
+              <p className="career-description">We couldn’t infer major gaps from your current profile. Upload a CV for finer results.</p>}
+          </section>
+          <section aria-label="Recommended courses">
+            <div className="career-results-header">
+              <h2>Recommended resources</h2>
+              <p role="status">{data.items.length} recommendations</p>
             </div>
-          ) : (
-            <div className="text-sm text-slate-500">
-              We couldn’t infer major gaps from your current profile. Upload a CV for finer results.
-            </div>
-          )}
-        </div>
-
-        {/* (Optional) Debug line to verify weighting/diversity */}
-        {/* <div className="mt-2 text-xs text-slate-500">
-          Weights: {JSON.stringify(data.weights)} • MMR λ: {data.mmr_lambda}
-        </div> */}
-      </div>
-
-      {actionMessage && <div role="status" className="p-3 rounded bg-green-50 text-green-800">{actionMessage}</div>}
-      {actionError && <div role="alert" className="p-3 rounded bg-red-50 text-red-800">{actionError}</div>}
-      {loading && <div className="text-slate-600">Loading…</div>}
-      {error && (
-        <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-red-800">
-          {error}
-        </div>
+            {data.items.length === 0 ? <div className="career-empty">No recommendations yet. Try uploading a CV or adding interests on your profile.</div> : (
+              <ul className="career-course-grid">
+                {data.items.map(c => {
+                  const explanations = Array.isArray(c.explanations) ? c.explanations : (data.explanations?.[c.id] || []);
+                  return (
+                    <CourseCard key={c.id} course={c}>
+                      {explanations.length > 0 && <div className="career-why">
+                        <strong>Why this</strong>
+                        <ul>{explanations.map((e,i) => <li key={i}>{e}</li>)}</ul>
+                      </div>}
+                      <div className="career-actions">
+                        <button disabled={actionBusy || c.is_saved} className="career-button career-outline" onClick={() => doAction(c.id, "save")}>{c.is_saved ? "Saved" : "Save"}</button>
+                        <button disabled={actionBusy} className="career-button career-outline" onClick={() => doAction(c.id, "hide")}>Hide</button>
+                        <button disabled={actionBusy} className="career-button career-outline" onClick={() => doAction(c.id, "completed")}>Completed</button>
+                      </div>
+                    </CourseCard>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </>
       )}
-
-      {!loading && !error && data.items.length === 0 && (
-        <div className="text-slate-600">
-          No recommendations yet. Try uploading a CV or adding interests on your profile.
-        </div>
-      )}
-
-      {!loading && !error && data.items.length > 0 && (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((c) => {
-            const explanations = Array.isArray(c.explanations)
-              ? c.explanations
-              : (data.explanations?.[c.id] || []);
-            return (
-              <li key={c.id} className="rounded-2xl border bg-white p-5 shadow-sm">
-                <div className="text-xs uppercase tracking-wide text-slate-500">
-                  {c.provider || "Provider"}{c.catalogue_meta?.resource_type && <> · {c.catalogue_meta.resource_type.replaceAll("_", " ")}</>}
-                </div>
-                <h3 className="mt-1 text-lg font-semibold">{c.title || "Untitled course"}</h3>
-                <p className="mt-2 text-sm text-slate-600 line-clamp-3">
-                  {c.description || "No description provided."}
-                </p>
-
-                <div className="mt-3 text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
-                  {c.level && <span>Level: <b>{c.level}</b></span>}
-                  <span>Duration: <b>{c.duration_hours != null ? `≈ ${c.duration_hours}h` : "Not reported"}</b></span>
-                  {typeof c.price !== "undefined" && (
-                    <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Check provider"}</b></span>
-                  )}
-                  {c.rating != null && (
-                    <span>Rating: <b>{c.rating}</b></span>
-                  )}
-                  {c.category && <span>Category: <b>{c.category}</b></span>}
-                </div>
-
-                {c.catalogue_meta?.access_note && <p className="mt-2 text-xs text-slate-600">{c.catalogue_meta.access_note}</p>}
-                {c.catalogue_meta?.duration_note && <p className="mt-1 text-xs text-slate-600">{c.catalogue_meta.duration_note}</p>}
-                {c.catalogue_meta?.source_checked_on && <p className="mt-1 text-xs text-slate-600">Source checked: {c.catalogue_meta.source_checked_on}</p>}
-                {/* skills chips */}
-                {Array.isArray(c.skills) && c.skills.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {c.skills.slice(0, 8).map((s, i) => (
-                      <span key={i} className="rounded-full border px-2 py-0.5 text-xs text-slate-700">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* WHY THIS */}
-                {explanations.length > 0 && (
-                  <div className="mt-4 rounded-lg border bg-white p-3">
-                    <div className="text-sm font-semibold text-slate-900">Why this</div>
-                    <ul className="mt-1 list-disc pl-5 text-sm text-slate-700">
-                      {explanations.map((e, i) => <li key={i}>{e}</li>)}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {c.url && (
-                    <a
-                      href={c.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-xl bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800"
-                    >
-                      View course
-                    </a>
-                  )}
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button disabled={actionBusy || c.is_saved} className="rounded border px-3 py-1.5 disabled:opacity-50" onClick={() => doAction(c.id, "save")}>{c.is_saved ? "Saved" : "Save"}</button>
-                  <button disabled={actionBusy} className="rounded border px-3 py-1.5" onClick={() => doAction(c.id, "hide")}>Hide</button>
-                  <button disabled={actionBusy} className="rounded border px-3 py-1.5" onClick={() => doAction(c.id, "completed")}>Completed</button>
-                </div>
-
-                {/* (Optional) utility score for QA */}
-                {/* {typeof c.utility !== "undefined" && (
-                  <div className="mt-2 text-xs text-slate-500">Utility: {c.utility}</div>
-                )} */}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+    </CareerPage>
   );
 }
