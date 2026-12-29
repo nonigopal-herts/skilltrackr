@@ -20,7 +20,9 @@ The result is a concrete, end-to-end example of **applied NLP + vector retrieval
 ---
 
 ## High-Level Architecture
-![Architecture](./img/skilltrackr-system-design.png "System Architecture")
+![Original MSc project architecture: React, Express, FastAPI, PostgreSQL and hybrid recommendations](./img/skilltrackr-dissertation-architecture.svg)
+
+[View full-size architecture](./img/skilltrackr-dissertation-architecture.svg) · [Historical diagram](./img/skilltrackr-system-design.png)
 
 
 ### Frontend

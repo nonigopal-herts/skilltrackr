@@ -20,27 +20,9 @@ The extension demonstrates how a learning technology team could make module info
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    UI["React / Vite — five educational tools"]
-    API["TypeScript / Express REST API"]
-    DB[("PostgreSQL 16 + pgvector")]
-    EMB["Python / MiniLM — 384-dimensional embeddings"]
-    LLM["llama.cpp — local Qwen2.5 1.5B"]
-    CAN["Local Canvas REST mock"]
-    SYNC["Paginated ingestion and revision tracking"]
-    EVAL["Python evaluation scripts"]
-    REPORT["Frozen JSON reports"]
-    UI --> API
-    API --> DB
-    API --> EMB
-    API --> LLM
-    CAN --> SYNC --> DB
-    EVAL --> API
-    EVAL --> REPORT
-    REPORT -->|"Build-time snapshots"| UI
-    REPORT -->|"Validated import"| DB
-```
+![SkillTrackr architecture: React and Express, PostgreSQL and local AI models, Canvas mock ingestion, evaluation reports and human review](./img/skilltrackr-portfolio-architecture.svg)
+
+[View full-size architecture](./img/skilltrackr-portfolio-architecture.svg). The PostgreSQL blocks represent the same database with distinct data scopes.
 
 The original dissertation's résumé parsing and recommendation features are preserved separately. The new educational catalogue contains 15 synthetic modules, 30 source documents and 33 embedded chunks.
 
