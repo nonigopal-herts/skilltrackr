@@ -1,4 +1,5 @@
 /** Deterministic RAG context assembly and structural citation verification. */
+import { hasRagControlDirective, hasUnsafeClaim } from "./ragSafety";
 export const RAG_POLICY = Object.freeze({
   candidateLimit: 6,
   maxPassages: 4,
@@ -48,9 +49,13 @@ export function validateRagRequest(body: unknown): RagRequest {
   if (!record(body)) throw new RagError(400, 'INVALID_RAG_REQUEST', 'Expected a question and optional module ID.');
   const question = typeof body.question === 'string' ? body.question.trim() : '';
   const moduleId = body.moduleId ?? null;
-  if (!question || Array.from(question).length > 300 || question.includes('\x00') ||
+  if (Object.keys(body).some(key => key !== 'question' && key !== 'moduleId') ||
+      !question || Array.from(question).length > 300 || question.includes('\x00') ||
       (moduleId !== null && !uuid(moduleId))) {
     throw new RagError(400, 'INVALID_RAG_REQUEST', 'Enter a question of 1–300 characters and a valid optional module ID.');
+  }
+  if (hasRagControlDirective(question)) {
+    throw new RagError(422, 'UNSAFE_RAG_REQUEST', 'The request matched a local safety guard. Ask a learning-focused question.');
   }
   return { question, moduleId: moduleId === null ? null : moduleId.toLowerCase() };
 }
@@ -143,16 +148,26 @@ export function prepareRagContext(input: unknown, rows: unknown): RagContext {
 
   const evidence: Evidence[] = [];
   const excerpts = new Set<string>();
+  let quarantined = 0;
   // Input order is the SQL RRF order. Skip rather than truncate source text.
   for (const row of candidates) {
     if (evidence.length >= RAG_POLICY.maxPassages) break;
     if (!relevant(row) || row.excerpt.length > RAG_POLICY.maxPassageChars) continue;
+    // Treat every prompt-bound source field as untrusted, not just the excerpt.
+    const fields = [row.module_code, row.document_title, row.excerpt];
+    if (fields.some(hasRagControlDirective) || hasRagControlDirective(fields.join(' '))) {
+      quarantined++;
+      continue;
+    }
     const normalized = normalizeQuote(row.excerpt);
     if (normalized.length < RAG_POLICY.minQuoteChars || excerpts.has(normalized)) continue;
     const candidate = { ...row, id: 'E' + (evidence.length + 1) };
     if (userContent(request.question, [...evidence, candidate]).length > RAG_POLICY.maxContextChars) continue;
     evidence.push(candidate);
     excerpts.add(normalized);
+  }
+  if (!evidence.length && quarantined > 0) {
+    throw new RagError(422, 'UNSAFE_EVIDENCE', 'Retrieved passages matched a local safety guard. No answer was generated.');
   }
   if (!evidence.length) return { status: 'insufficient_evidence', reason: 'no_relevant_context', evidence: [] };
   return {
@@ -197,7 +212,7 @@ export function validateRagOutput(raw: unknown, context: ReadyContext): RagAnswe
   const claims: ValidatedClaim[] = [];
   for (const claim of result.claims) {
     if (!record(claim) || !exactKeys(claim, ['text', 'evidence_id', 'quote']) ||
-        !nonempty(claim.text) || claim.text.length > RAG_POLICY.maxClaimChars ||
+        !nonempty(claim.text) || claim.text.length > RAG_POLICY.maxClaimChars || hasUnsafeClaim(claim.text) ||
         /\[\s*E\d+\s*\]/i.test(claim.text) || !nonempty(claim.quote) ||
         typeof claim.evidence_id !== 'string') badOutput();
     const source = byId.get(claim.evidence_id);

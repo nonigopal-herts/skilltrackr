@@ -91,6 +91,8 @@ function requestError(status, code) {
     INVALID_RAG_REQUEST: 'Enter a valid question and optional module.',
     EMBEDDING_INPUT_INVALID: 'The embedding model refused this input. Try a shorter question.',
     EMBEDDING_UNAVAILABLE: 'The local embedding service is unavailable. Try the Module Explorer keyword search.',
+    UNSAFE_RAG_REQUEST: 'This request matched a local safety guard. Rephrase it as a learning-focused question.',
+    UNSAFE_EVIDENCE: 'Retrieved content matched a safety guard. No answer was generated. Try another module.',
     RAG_BUSY: 'The assistant is busy with another request. Wait a moment and try again.',
     LOCAL_MODEL_UNAVAILABLE: 'The local language model is offline. No AI answer was generated.',
     LOCAL_MODEL_TIMEOUT: 'The language model did not finish in time. Try again later.',

@@ -100,3 +100,15 @@ test('network, malformed success JSON and abort handling', async () => {
   controller.abort();
   await assert.rejects(askRag('/api', 'Question', null, controller.signal, async () => { throw controller.signal.reason; }), { name: 'AbortError' });
 });
+
+test('explicit safety rejection messages never expose raw server payloads', async () => {
+  for (const code of ['UNSAFE_RAG_REQUEST','UNSAFE_EVIDENCE']) {
+    await assert.rejects(
+      askRag('/api','Question',null,undefined,async()=>fetchResponse({
+        error:{code,message:'UNTRUSTED_DEBUG_DETAIL'}
+      },422)),
+      error=>error.code===code && error.status===422 &&
+        /safety guard/.test(error.message) && !error.message.includes('UNTRUSTED_DEBUG_DETAIL')
+    );
+  }
+});
