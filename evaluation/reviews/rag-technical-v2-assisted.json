@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "origin": "ai_assisted_preliminary",
+  "reviewer_label": "ChatGPT AI-assisted preliminary review (not human approved)",
+  "reviewed_on": "2026-12-29",
+  "source_report_sha256": "20eed01c6bebff7d76fd1adf68ed74a4043ee8dce04a6a9bb2a007062814080d",
+  "source_run_id": "0e315f27-9cfd-4b4d-99da-b24cac495edb",
+  "dataset_sha256": "fe7781b06985b6416087a3ba44df4daaf186d4fd144970c81d57fc3419810ac6",
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "not_met",
+          "notes": "The answer omits using embeddings to retrieve candidate chunks and comparing retrieval methods."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to inspect cited passages before accepting the answer."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST106 excerpt explicitly says learners inspect cited passages before accepting an answer. The selected quote merely describes the existence of the synthetic archive; it does not support that recommendation."
+        }
+      ],
+      "notes": "Responsive but incomplete: inspection addresses evidence checking, not how to retrieve relevant passages."
+    },
+    {
+      "case_id": "RAG-002",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer identifies parameterised queries."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer identifies string concatenation."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST101 excerpt explicitly compares a parameterised query with string concatenation. The selected quotation describes table design, sample records and a join, not either query-construction approach."
+        }
+      ],
+      "notes": "Both requested approaches are correctly identified relative to the provided database exercise. The selected quotation does not establish the comparison."
+    },
+    {
+      "case_id": "RAG-003",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies an invalid request."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a missing resource."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST102 excerpt explicitly describes testing an invalid request and a missing resource. The selected quotation introduces the fictional learning catalogue connection, not the two failure cases."
+        }
+      ],
+      "notes": "Both expected failure cases are identified; the evidence excerpt supports the answer but the specific quotation does not."
+    },
+    {
+      "case_id": "RAG-004",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a server-side ownership check."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to verify that changing an identifier does not reveal another user's profile."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST103 excerpt explicitly requires server-side ownership checks and verifying identifier changes do not reveal another user's profile. The selected quotation only establishes that two simulated users own separate profiles; it does not establish the required check or verification."
+        }
+      ],
+      "notes": "The response addresses both the access-control mechanism and verification of the negative path, although its selected quotation is inadequate."
+    },
+    {
+      "case_id": "RAG-005",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly names approve."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly names edit."
+        },
+        {
+          "criterion_index": 3,
+          "decision": "met",
+          "notes": "The answer explicitly names reject."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST107 excerpt explicitly lists approve, edit or reject. The selected quotation only introduces a fictional student receiving a generated learning path and establishes none of the three decisions."
+        }
+      ],
+      "notes": "The answer identifies all three requested decisions; the full excerpt provides support, but the selected quotation does not."
+    }
+  ]
+}

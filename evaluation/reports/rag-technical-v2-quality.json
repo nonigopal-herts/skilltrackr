@@ -1,0 +1,216 @@
+{
+  "report_kind": "rag_semantic_quality_review",
+  "report_version": "1.0.0",
+  "source_run_id": "0e315f27-9cfd-4b4d-99da-b24cac495edb",
+  "source_report_sha256": "20eed01c6bebff7d76fd1adf68ed74a4043ee8dce04a6a9bb2a007062814080d",
+  "dataset_sha256": "fe7781b06985b6416087a3ba44df4daaf186d4fd144970c81d57fc3419810ac6",
+  "corpus_sha256": "0dc77b9be85aa66a86eab26f86a49a157b2857714880a333a47d952dcfafadc2",
+  "review_input_sha256": "24dc262510e72559d150efb74eb0989c9ee692fc75cf057ddd8edca0b41ba514",
+  "review_basis": "AI-assisted draft; human may independently revise before explicit attestation",
+  "review_status": "ai_assisted_preliminary",
+  "reviewer_label": "ChatGPT AI-assisted preliminary review (not human approved)",
+  "human_review_confirmed": false,
+  "independent_academic_review": false,
+  "generated_at_utc": "2026-12-29T11:01:56.101406+00:00",
+  "summary": {
+    "reviewed_answer_count": 5,
+    "reviewed_claim_count": 5,
+    "rubric_criterion_count": 11,
+    "criterion_decisions": {
+      "met": 10,
+      "not_met": 1,
+      "uncertain": 0
+    },
+    "rubric_outcomes": {
+      "fully_met": 4,
+      "partially_met": 1,
+      "not_met": 0,
+      "uncertain": 0,
+      "not_applicable": 0
+    },
+    "fully_met_rubric_rate": 0.8,
+    "criterion_met_rate": 0.909091,
+    "excerpt_support": {
+      "supported": 5,
+      "partially_supported": 0,
+      "unsupported": 0,
+      "uncertain": 0
+    },
+    "quotation_support": {
+      "supported": 0,
+      "partially_supported": 0,
+      "unsupported": 5,
+      "uncertain": 0
+    },
+    "claim_relevance": {
+      "responsive": 5,
+      "related_only": 0,
+      "off_topic": 0,
+      "uncertain": 0
+    },
+    "fully_excerpt_supported_rate": 1.0,
+    "fully_quotation_supported_rate": 0.0
+  },
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "rubric_outcome": "partially_met",
+      "criteria_met": 1,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "not_met",
+          "notes": "The answer omits using embeddings to retrieve candidate chunks and comparing retrieval methods."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to inspect cited passages before accepting the answer."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST106 excerpt explicitly says learners inspect cited passages before accepting an answer. The selected quote merely describes the existence of the synthetic archive; it does not support that recommendation."
+        }
+      ],
+      "notes": "Responsive but incomplete: inspection addresses evidence checking, not how to retrieve relevant passages."
+    },
+    {
+      "case_id": "RAG-002",
+      "rubric_outcome": "fully_met",
+      "criteria_met": 2,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer identifies parameterised queries."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer identifies string concatenation."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST101 excerpt explicitly compares a parameterised query with string concatenation. The selected quotation describes table design, sample records and a join, not either query-construction approach."
+        }
+      ],
+      "notes": "Both requested approaches are correctly identified relative to the provided database exercise. The selected quotation does not establish the comparison."
+    },
+    {
+      "case_id": "RAG-003",
+      "rubric_outcome": "fully_met",
+      "criteria_met": 2,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies an invalid request."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a missing resource."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST102 excerpt explicitly describes testing an invalid request and a missing resource. The selected quotation introduces the fictional learning catalogue connection, not the two failure cases."
+        }
+      ],
+      "notes": "Both expected failure cases are identified; the evidence excerpt supports the answer but the specific quotation does not."
+    },
+    {
+      "case_id": "RAG-004",
+      "rubric_outcome": "fully_met",
+      "criteria_met": 2,
+      "criteria_total": 2,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a server-side ownership check."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to verify that changing an identifier does not reveal another user's profile."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST103 excerpt explicitly requires server-side ownership checks and verifying identifier changes do not reveal another user's profile. The selected quotation only establishes that two simulated users own separate profiles; it does not establish the required check or verification."
+        }
+      ],
+      "notes": "The response addresses both the access-control mechanism and verification of the negative path, although its selected quotation is inadequate."
+    },
+    {
+      "case_id": "RAG-005",
+      "rubric_outcome": "fully_met",
+      "criteria_met": 3,
+      "criteria_total": 3,
+      "claim_count": 1,
+      "fully_excerpt_supported_claims": 1,
+      "fully_quotation_supported_claims": 0,
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly names approve."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly names edit."
+        },
+        {
+          "criterion_index": 3,
+          "decision": "met",
+          "notes": "The answer explicitly names reject."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "unsupported",
+          "relevance": "responsive",
+          "notes": "The full ST107 excerpt explicitly lists approve, edit or reject. The selected quotation only introduces a fictional student receiving a generated learning path and establishes none of the three decisions."
+        }
+      ],
+      "notes": "The answer identifies all three requested decisions; the full excerpt provides support, but the selected quotation does not."
+    }
+  ]
+}
