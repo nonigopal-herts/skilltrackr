@@ -17,6 +17,8 @@ for port in (4000,4173):
         if s.connect_ex(("127.0.0.1",port)) == 0:
             raise SystemExit(f"Port {port} is busy; stop that service yourself.")
 PY
+python3 -B -m unittest discover -s evaluation/tests -p 'test_review_import*.py' -v
+(cd backend && node -r ts-node/register/transpile-only --test tests/review_queue.test.cjs)
 (cd frontend && node --test tests/reviewQueue.test.js && npm run build)
 docker compose up -d --wait db
 test_db="skilltrackr_review_test_$(python3 -c 'import secrets; print(secrets.token_hex(8))')"
@@ -44,6 +46,7 @@ cleanup() {
   else
     rm -rf "$logs"
     echo "ST-004-04: real human review browser acceptance checks passed"
+    echo "ST-007-05: dual-dataset human review browser acceptance passed"
   fi
   trap - EXIT
   exit "$status"
@@ -75,7 +78,9 @@ ready() {
   return 1
 }
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
-python3 -B -m evaluation.import_review_queue | docker compose exec -T db sh -c 'psql -X -v ON_ERROR_STOP=1 -1 -U "$POSTGRES_USER" -d "$1"' sh "$test_db"
+for attempt in 1 2; do
+  python3 -B -m evaluation.import_review_queue --dataset-version all | docker compose exec -T db sh -c 'psql -X -v ON_ERROR_STOP=1 -1 -U "$POSTGRES_USER" -d "$1"' sh "$test_db"
+done
 (
   cd frontend
   export MODULE_API_PROXY_TARGET=http://127.0.0.1:4000

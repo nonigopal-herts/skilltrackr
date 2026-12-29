@@ -1,10 +1,20 @@
 """Emit safe SQL to import only the real saved synthetic RAG evaluation answers."""
+import argparse
 import base64
 import json
 import sys
 
 from .review_rag import DEFAULT_REPORT, DEFAULT_REVIEW, DEFAULT_DATASET, validate_review, sha_file
 from .validate_dataset import require
+
+INPUTS = {
+    "1.0.0": (DEFAULT_REPORT, DEFAULT_REVIEW, DEFAULT_DATASET),
+    "2.0.0": (
+        DEFAULT_REPORT.parent / "rag-technical-v2.json",
+        DEFAULT_REVIEW.parent / "rag-technical-v2-assisted.json",
+        DEFAULT_DATASET.parent / "skilltrackr-technical-v2.json",
+    ),
+}
 
 
 def make_records(report, review, dataset, report_sha, dataset_sha):
@@ -55,13 +65,27 @@ SELECT count(*) AS verified_review_items FROM review_import_payload;
 """
 
 
+def load_records(version):
+    paths = INPUTS[version]
+    before = [sha_file(p) for p in paths]
+    report, review, dataset = (json.loads(p.read_text(encoding="utf-8")) for p in paths)
+    require(dataset["version"] == version, "Selected dataset version mismatch")
+    records = make_records(report, review, dataset, before[0], before[2])
+    require(before == [sha_file(p) for p in paths], "Source changed during import")
+    return records
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset-version", choices=[*INPUTS, "all"], default="1.0.0")
+    args = parser.parse_args()
     try:
-        paths = (DEFAULT_REPORT, DEFAULT_REVIEW, DEFAULT_DATASET)
-        before = [sha_file(p) for p in paths]
-        records = make_records(*(json.loads(p.read_text(encoding="utf-8")) for p in paths),
-                               before[0], before[2])
-        require(before == [sha_file(p) for p in paths], "Source changed during import")
+        versions = list(INPUTS) if args.dataset_version == "all" else [args.dataset_version]
+        # Build and validate both sets before emitting any SQL; one transaction
+        # imports both, preserving every already-recorded decision.
+        records = [record for version in versions for record in load_records(version)]
+        require(len({(r["source_run_id"], r["source_case_id"]) for r in records}) == len(records),
+                "Duplicate run/case identities")
         print(emit_sql(records))
     except (ValueError, KeyError, TypeError, OSError) as exc:
         print(f"Review import refused: {exc}", file=sys.stderr)

@@ -10,7 +10,8 @@ const {chromium}=require(path.join(toolHome,'node_modules/playwright'))
 const {Pool}=require(path.join(__dirname,'../../backend/node_modules/pg'))
 const origin='http://127.0.0.1:4173'
 const artifacts=path.join(toolHome,'artifacts','human-review')
-const report=JSON.parse(fs.readFileSync(path.join(__dirname,'../../evaluation/reports/rag-v1.json'),'utf8'))
+const report=JSON.parse(fs.readFileSync(path.join(__dirname,'../../evaluation/reports/rag-technical-v2.json'),'utf8'))
+const historical=JSON.parse(fs.readFileSync(path.join(__dirname,'../../evaluation/reports/rag-v1.json'),'utf8'))
 const email='review-fixture-'+randomUUID()+'@example.invalid'
 const password=randomBytes(24).toString('hex')
 const norm=value=>value.trim().replace(/\s+/g,' ')
@@ -20,7 +21,8 @@ const confirm=page=>page.getByRole('checkbox',{name:/I personally inspected/})
 const submit=page=>page.getByRole('button',{name:'Record final decision',exact:true})
 const radio=(page,label)=>page.getByRole('radio',{name:new RegExp('^'+label)})
 const filtered=page=>page.getByLabel('Review status',{exact:true})
-const sourceCase=id=>report.cases.find(c=>c.case_id===id)
+const datasetPicker=page=>page.getByLabel('Evaluation dataset',{exact:true})
+const sourceCase=(id,sourceReport=report)=>sourceReport.cases.find(c=>c.case_id===id)
 
 async function textContains(loc,text) {
   assert.ok(norm(await loc.innerText()).includes(norm(text)), 'Expected: '+text)
@@ -29,9 +31,9 @@ async function noOverflow(page,label) {
   const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)}))
   assert.ok(size.scroll<=size.width+2,label+': '+JSON.stringify(size))
 }
-async function chooseItem(page,id) {
-  await itemButton(page,id).click()
-  await page.getByRole('heading',{name:sourceCase(id).question,exact:true}).waitFor()
+async function chooseItem(page,id,sourceReport=report) {
+  await itemButton(page,id).filter({hasText:sourceCase(id,sourceReport).question}).click()
+  await page.getByRole('heading',{name:sourceCase(id,sourceReport).question,exact:true}).waitFor()
 }
 async function authForm(page,register=false) {
   if(register)await page.getByRole('button',{name:'Create a demo account',exact:true}).click()
@@ -39,8 +41,8 @@ async function authForm(page,register=false) {
   await page.getByLabel('Password',{exact:true}).fill(password)
   await page.getByRole('button',{name:register?'Create demo account':'Sign in',exact:true}).click()
 }
-async function inspectOriginal(page,id) {
-  const source=sourceCase(id)
+async function inspectOriginal(page,id,sourceReport=report) {
+  const source=sourceCase(id,sourceReport)
   const detail=page.locator('.hr-detail')
   await textContains(detail,source.reference_answer)
   for(const criterion of source.rubric) await textContains(detail,criterion)
@@ -95,7 +97,7 @@ async function desktop(browser,pool) {
   page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/review/items/')&&r.url().endsWith('/decision'))posts++})
   try {
     await page.goto(origin+'/',{waitUntil:'domcontentloaded'})
-    await page.getByRole('link',{name:'Human Review',exact:true}).click()
+    await page.locator('nav').getByRole('link',{name:'Human Review',exact:true}).click()
     await page.getByRole('heading',{name:'Reviewer sign in',exact:true}).waitFor()
     await page.waitForFunction(()=>document.title==='Human Review | SkillTrackr')
     await noOverflow(page,'Desktop sign-in')
@@ -111,6 +113,27 @@ async function desktop(browser,pool) {
     await page.getByRole('heading',{name:'Review queue',exact:true}).waitFor()
     await chooseItem(page,'RAG-002')
     await inspectOriginal(page,'RAG-002')
+    assert.equal(await datasetPicker(page).inputValue(),'technical')
+    assert.equal(await page.locator('.hr-item').count(),5)
+    await rationale(page).fill('Unsaved technical review draft')
+    const provenance=page.locator('details.hr-cite').filter({has:page.getByText('Evaluation provenance',{exact:true})})
+    await provenance.locator('summary').click()
+    await textContains(provenance,report.dataset_sha256)
+    await textContains(provenance,report.run_id)
+    await datasetPicker(page).selectOption('historical')
+    await chooseItem(page,'RAG-002',historical)
+    await inspectOriginal(page,'RAG-002',historical)
+    assert.equal(await rationale(page).inputValue(),'')
+    assert.equal(await page.locator('.hr-item').count(),5)
+    await provenance.locator('summary').click()
+    await textContains(provenance,historical.dataset_sha256)
+    await textContains(provenance,historical.run_id)
+    await datasetPicker(page).selectOption('technical')
+    await chooseItem(page,'RAG-002')
+    await inspectOriginal(page,'RAG-002')
+    assert.equal(await rationale(page).inputValue(),'')
+    assert.equal(await filtered(page).inputValue(),'pending')
+    console.log('Default technical queue, version-specific evidence, distinct provenance and unsaved-draft reset: PASS')
     await noOverflow(page,'Desktop evidence')
     await page.screenshot({path:path.join(artifacts,'desktop-pending.png')})
     console.log('Real account registration, access denied, explicit grant, queue and source inspection: PASS')
@@ -171,6 +194,14 @@ async function desktop(browser,pool) {
     await textContains(stale.locator('.hr-success'),'already decided')
     await stale.close()
     console.log('Real stale-tab conflict refused and existing final record displayed: PASS')
+    await datasetPicker(page).selectOption('historical')
+    await chooseItem(page,'RAG-002',historical)
+    assert.equal(await page.locator('.hr-item').count(),5)
+    await radio(page,'Approve').waitFor()
+    await datasetPicker(page).selectOption('technical')
+    await chooseItem(page,'RAG-004')
+    assert.equal(await page.locator('.hr-item').count(),1)
+    console.log('Technical decisions do not alter historical queue states: PASS')
 
     await pool.query('UPDATE rag_reviewers SET is_active=false WHERE user_id=$1',[user.id])
     await page.getByRole('button',{name:'Refresh queue',exact:true}).click()
@@ -201,6 +232,10 @@ async function mobile(browser) {
     await page.screenshot({path:path.join(artifacts,'mobile-editor.png')})
     await page.setViewportSize({width:320,height:720})
     await noOverflow(page,'320px editor and provenance')
+    await datasetPicker(page).selectOption('historical')
+    await chooseItem(page,'RAG-004',historical)
+    await inspectOriginal(page,'RAG-004',historical)
+    await noOverflow(page,'320px historical dataset')
     console.log('Mobile login, real evidence, edit controls and 393px/320px reflow: PASS')
     assert.deepEqual(problems,[])
   }finally{await context.close()}
@@ -213,18 +248,24 @@ async function mobile(browser) {
   let browser
   try {
     assert.equal((await pool.query('SELECT current_database() AS name')).rows[0].name,name)
-    assert.equal((await pool.query("SELECT count(*)::int AS n FROM rag_review_queue WHERE status='pending'")).rows[0].n,5)
+    assert.equal((await pool.query("SELECT count(*)::int AS n FROM rag_review_queue WHERE status='pending'")).rows[0].n,10)
+    for(const saved of [report,historical]){
+      assert.equal((await pool.query("SELECT count(*)::int AS n FROM rag_review_queue WHERE status='pending' AND source_run_id=$1 AND dataset_sha256=$2",[saved.run_id,saved.dataset_sha256])).rows[0].n,5)
+    }
     fs.mkdirSync(artifacts,{recursive:true})
     browser=await chromium.launch({headless:true})
     const reviewer=await desktop(browser,pool)
     await mobile(browser)
-    const {rows}=await pool.query('SELECT source_case_id,status,original_claims,original_citations,reviewed_claims,reviewer_id FROM rag_review_queue ORDER BY source_case_id')
-    assert.equal(rows.length,5)
+    const {rows}=await pool.query('SELECT source_run_id,source_case_id,dataset_sha256,status,original_claims,original_citations,reviewed_claims,reviewer_id FROM rag_review_queue ORDER BY source_run_id,source_case_id')
+    assert.equal(rows.length,10)
     const expected={ 'RAG-001':'rejected','RAG-002':'approved','RAG-003':'rejected','RAG-004':'pending','RAG-005':'edited' }
     for(const row of rows){
-      assert.equal(row.status,expected[row.source_case_id])
-      assert.deepEqual(row.original_claims,sourceCase(row.source_case_id).claims)
-      assert.deepEqual(row.original_citations,sourceCase(row.source_case_id).citations)
+      const saved=row.source_run_id===report.run_id?report:historical
+      assert.equal(row.source_run_id,saved.run_id)
+      assert.equal(row.dataset_sha256,saved.dataset_sha256)
+      assert.equal(row.status,saved===report?expected[row.source_case_id]:'pending')
+      assert.deepEqual(row.original_claims,sourceCase(row.source_case_id,saved).claims)
+      assert.deepEqual(row.original_citations,sourceCase(row.source_case_id,saved).citations)
       if(row.status!=='pending')assert.equal(row.reviewer_id,reviewer)
       if(row.status==='rejected'||row.status==='pending')assert.equal(row.reviewed_claims,null)
       if(row.status==='approved')assert.deepEqual(row.reviewed_claims,row.original_claims)

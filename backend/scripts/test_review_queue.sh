@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 [[ -x backend/node_modules/.bin/ts-node ]] || { echo "Install existing backend dependencies first." >&2; exit 1; }
-python3 -B -m unittest discover -s evaluation/tests -p test_review_import.py -v
+python3 -B -m unittest discover -s evaluation/tests -p 'test_review_import*.py' -v
 (cd backend && node -r ts-node/register/transpile-only --test tests/review_queue.test.cjs)
 docker compose up -d --wait db
 bash evaluation/scripts/import_review_queue.sh

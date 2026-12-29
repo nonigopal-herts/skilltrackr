@@ -43,7 +43,7 @@ export function createReviewRouter(db: ReviewDb, getSecret: () => string | undef
     res.json({reviewer_id: res.locals.reviewerId, role: 'reviewer'});
   });
   router.get('/items', async (req, res) => {
-    try { res.json(await service.list(req.query.status)); } catch (err) { fail(res, err); }
+    try { res.json(await service.list(req.query.status, req.query.dataset)); } catch (err) { fail(res, err); }
   });
   router.get('/items/:id', async (req, res) => {
     try { res.json(await service.detail(req.params.id)); } catch (err) { fail(res, err); }

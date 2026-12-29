@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { REVIEW_STATES, stateLabel, reviewRequest, authenticateReviewAccount, makeReviewDecision } from '../lib/reviewQueue.js'
+import { REVIEW_STATES, REVIEW_DATASETS, reviewListPath, stateLabel, reviewRequest, authenticateReviewAccount, makeReviewDecision } from '../lib/reviewQueue.js'
 import './reviewDashboard.css'
 
 const dateLabel = value => value ? new Date(value).toLocaleString('en-GB') : 'Not recorded'
@@ -125,9 +125,16 @@ export default function ReviewDashboard() {
   const [token]=useState(()=>localStorage.getItem('token'))
   const [access,setAccess]=useState(token?'checking':'signed-out'), [accessError,setAccessError]=useState('')
   const [retry,setRetry]=useState(0),[revision,setRevision]=useState(0)
+  const [dataset,setDataset]=useState('technical'), datasetEpoch=useRef(0)
   const [filter,setFilter]=useState('pending'),[items,setItems]=useState([]),[selected,setSelected]=useState(null),[detail,setDetail]=useState(null)
   const [listStatus,setListStatus]=useState('loading'),[detailStatus,setDetailStatus]=useState('idle'),[notice,setNotice]=useState('')
   const [listError,setListError]=useState(''),[detailError,setDetailError]=useState('')
+  function changeDataset(next) {
+    if(next===dataset)return
+    datasetEpoch.current++
+    setDataset(next);setFilter('pending');setItems([]);setSelected(null);setDetail(null)
+    setListStatus('loading');setDetailStatus('idle');setNotice('');setListError('');setDetailError('')
+  }
   function deny(error) {
     if (error.status===401||error.status===403) {
       setAccess(error.status===401?'expired':'forbidden');setAccessError(error.message);setItems([]);setDetail(null);setSelected(null)
@@ -150,36 +157,42 @@ export default function ReviewDashboard() {
   },[token,retry])
   useEffect(()=>{
     if(access!=='granted')return
-    const controller=new AbortController();setListStatus('loading');setItems([]);setListError('')
-    reviewRequest('/items?status='+encodeURIComponent(filter),token,{signal:controller.signal}).then(data=>{
-      if(controller.signal.aborted)return
+    const controller=new AbortController(), epoch=datasetEpoch.current;setListStatus('loading');setItems([]);setListError('')
+    reviewRequest(reviewListPath(filter,dataset),token,{signal:controller.signal}).then(data=>{
+      if(controller.signal.aborted||epoch!==datasetEpoch.current)return
+      if(!Array.isArray(data.items)||data.items.some(i=>i.dataset_sha256!==REVIEW_DATASETS[dataset].hash))throw new Error('Review queue dataset mismatch.')
       setItems(data.items);setListStatus('ready')
       setSelected(old=>data.items.some(i=>i.id===old)?old:(data.items[0]?.id||null))
     }).catch(e=>{
-      if(controller.signal.aborted)return
+      if(controller.signal.aborted||epoch!==datasetEpoch.current)return
       if(!deny(e)){setListStatus('error');setListError(e.message);setSelected(null);setDetail(null)}
     })
     return ()=>controller.abort()
-  },[access,filter,revision,token])
+  },[access,filter,dataset,revision,token])
   useEffect(()=>{
     setDetail(null);setDetailError('')
     if(access!=='granted'||!selected){setDetailStatus('idle');return}
-    const controller=new AbortController();setDetailStatus('loading')
+    const controller=new AbortController(), epoch=datasetEpoch.current;setDetailStatus('loading')
     reviewRequest('/items/'+encodeURIComponent(selected),token,{signal:controller.signal}).then(data=>{
-      if(!controller.signal.aborted){setDetail(data);setDetailStatus('ready')}
+      if(controller.signal.aborted||epoch!==datasetEpoch.current)return
+      if(data.id!==selected||data.dataset_sha256!==REVIEW_DATASETS[dataset].hash)throw new Error('Review item dataset mismatch.')
+      setDetail(data);setDetailStatus('ready')
     }).catch(e=>{
-      if(controller.signal.aborted)return
+      if(controller.signal.aborted||epoch!==datasetEpoch.current)return
       if(!deny(e)){setDetailStatus('error');setDetailError(e.message)}
     })
     return ()=>controller.abort()
-  },[access,selected,revision,token])
+  },[access,selected,dataset,revision,token])
   async function record(payload) {
+    const epoch=datasetEpoch.current
     try {
       const result=await reviewRequest('/items/'+encodeURIComponent(detail.id)+'/decision',token,{method:'POST',body:payload})
+      if(epoch!==datasetEpoch.current)return
       setNotice(detail.source_case_id+' decision recorded: '+stateLabel(result.decision)+'. Original AI answer preserved.')
       setFilter('all');setSelected(detail.id);setRevision(n=>n+1)
     }catch(e){
       if(deny(e))return
+      if(epoch!==datasetEpoch.current)return
       if(e.status===409){setNotice('This item was already decided. Latest record loaded.');setFilter('all');setSelected(detail.id);setRevision(n=>n+1);return}
       throw e
     }
@@ -197,10 +210,12 @@ export default function ReviewDashboard() {
         <div className="hr-layout">
           <section className="hr-card hr-list" aria-labelledby="hr-queue-title">
             <h2 id="hr-queue-title">Review queue</h2>
+            <label className="hr-field">Evaluation dataset<select aria-label="Evaluation dataset" value={dataset} onChange={e=>changeDataset(e.target.value)}>{Object.entries(REVIEW_DATASETS).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}</select></label>
+            <p className="hr-small">Each dataset has its own frozen answers and independent review decisions. No decision is carried across versions.</p>
             <label className="hr-field">Review status<select aria-label="Review status" value={filter} onChange={e=>{setFilter(e.target.value);setItems([]);setListStatus('loading');setSelected(null);setDetail(null);setNotice('')}}>{REVIEW_STATES.map(s=><option key={s} value={s}>{stateLabel(s)}</option>)}</select></label>
             {listStatus==='loading'?<p role="status">Loading review items…</p>:listStatus==='error'?<p role="alert" className="hr-error">{listError}</p>:
               <><p className="hr-small" role="status">{items.length} review item{items.length!==1?'s':''}</p>
-                {items.length===0?<p>No review items match this status.</p>:<ul>{items.map(item=><li key={item.id}><button className="hr-item" aria-pressed={selected===item.id} onClick={()=>{if(selected!==item.id){setSelected(item.id);setDetail(null);setNotice('')}}}><span className="hr-small">{item.source_case_id} · {stateLabel(item.status)}</span><strong>{item.question}</strong></button></li>)}</ul>}
+                {items.length===0?<p>No review items match this dataset and status.</p>:<ul>{items.map(item=><li key={item.id}><button className="hr-item" aria-pressed={selected===item.id} onClick={()=>{if(selected!==item.id){setSelected(item.id);setDetail(null);setNotice('')}}}><span className="hr-small">{item.source_case_id} · {stateLabel(item.status)}</span><strong>{item.question}</strong></button></li>)}</ul>}
               </>}
           </section>
           {detailStatus==='loading'?<section className="hr-card"><p role="status">Loading answer and evidence…</p></section>:

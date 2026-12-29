@@ -51,11 +51,15 @@ export function createReviewQueue(db: ReviewDb) {
     const {rows} = await db('SELECT r.user_id FROM rag_reviewers r JOIN users u ON u.id=r.user_id WHERE r.user_id=$1::uuid AND r.is_active', [userId]);
     return rows.length === 1;
   }
-  async function list(rawStatus: unknown) {
+  async function list(rawStatus: unknown, rawDataset?: unknown) {
     const status = rawStatus === undefined ? 'all' : rawStatus;
     if (typeof status !== 'string' || (status !== 'all' && !statuses.includes(status))) return invalid('Unknown review status.');
+    const dataset = rawDataset === undefined ? null : rawDataset;
+    if (dataset !== null && (typeof dataset !== 'string' || !/^[a-f0-9]{64}$/.test(dataset))) {
+      return invalid('Invalid dataset SHA-256 filter.');
+    }
     // A bounded local synthetic queue, not an unbounded production listing.
-    const {rows} = await db('SELECT id, source_case_id, source_run_id, question, status, created_at, decided_at FROM rag_review_queue WHERE ($1::text = \'all\' OR status=$1) ORDER BY source_case_id, created_at DESC, id LIMIT 100', [status]);
+    const {rows} = await db('SELECT id, source_case_id, source_run_id, dataset_sha256, question, status, created_at, decided_at FROM rag_review_queue WHERE ($1::text = \'all\' OR status=$1) AND ($2::text IS NULL OR dataset_sha256=$2) ORDER BY source_case_id, created_at DESC, id LIMIT 100', [status, dataset]);
     return {items: rows, limit: 100};
   }
   async function detail(id: unknown) {

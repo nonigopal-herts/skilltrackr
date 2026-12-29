@@ -2,6 +2,14 @@ export class ReviewClientError extends Error {
   constructor(status, message) { super(message); this.status = status }
 }
 export const REVIEW_STATES = ['all', 'pending', 'approved', 'edited', 'rejected']
+export const REVIEW_DATASETS = Object.freeze({
+  technical: Object.freeze({label:'Technical questions · v2.0.0',hash:'fe7781b06985b6416087a3ba44df4daaf186d4fd144970c81d57fc3419810ac6'}),
+  historical: Object.freeze({label:'Original benchmark · v1.0.0',hash:'daae9a8f760b776425fbadf405cd39f4ce563e182ceafb1a1d53e2fd5b2989e3'})
+})
+export function reviewListPath(status, dataset) {
+  if (!REVIEW_STATES.includes(status) || !Object.hasOwn(REVIEW_DATASETS,dataset)) throw new Error('Invalid review filter.')
+  return '/items?' + new URLSearchParams({status,dataset:REVIEW_DATASETS[dataset].hash}).toString()
+}
 export const stateLabel = state => ({all:'All decisions',pending:'Pending',approved:'Approved',edited:'Edited',rejected:'Rejected'}[state] || 'Unknown')
 const bounded = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit
 

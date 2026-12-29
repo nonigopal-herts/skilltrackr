@@ -80,7 +80,18 @@ const {createReviewRouter} = require('../src/routes/reviewQueue');
     assert.equal(pending.status,'pending');
     assert.equal(pending.reviewed_claims,null);
     assert.deepEqual(pending.original_claims,answer.claims);
+    const technical = JSON.parse(readFileSync(path.join(__dirname,'../../evaluation/reports/rag-technical-v2.json'),'utf8'));
+    const v1 = await request(root+'/items?status=all&dataset='+saved.dataset_sha256,token);
+    const v2 = await request(root+'/items?status=all&dataset='+technical.dataset_sha256,token);
+    assert.equal(v1.status,200); assert.equal(v2.status,200);
+    assert.ok(v1.body.items.length>=5 && v1.body.items.every(item=>item.dataset_sha256===saved.dataset_sha256));
+    assert.equal(v2.body.items.length,5);
+    assert.ok(v2.body.items.every(item=>item.dataset_sha256===technical.dataset_sha256 && item.source_run_id===technical.run_id));
+    assert.equal((await request(root+'/items?dataset=invalid',token)).status,400);
+    assert.equal((await request(root+'/items?dataset='+saved.dataset_sha256+'&dataset='+technical.dataset_sha256,token)).status,400);
+    assert.equal((await request(root+'/items?dataset='+technical.dataset_sha256,ordinaryToken)).status,403);
     console.log('Real pending queue, status filter, original answer and missing-item validation: PASS');
+    console.log('Dataset hash isolation, malformed/repeated filter and unauthorized access refusal: PASS');
 
     assert.equal((await request(decisionPath(ids[0]),ordinaryToken,'POST',{decision:'approved',rationale:'test'})).status,403);
     assert.equal((await request(decisionPath(ids[0]),token,'POST',{decision:'approved',rationale:'test',reviewer_id:ordinary})).status,400);

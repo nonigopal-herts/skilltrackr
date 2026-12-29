@@ -26,7 +26,7 @@ test('status, identifier and inputs are bound or rejected', async () => {
   await assert.rejects(service.detail('bad'), {status:400});
   assert.equal(calls.length,0);
   await service.list('pending');
-  assert.deepEqual(calls[0][1],['pending']);
+  assert.deepEqual(calls[0][1],['pending',null]);
   await service.decide(id,id,{decision:'approved',rationale:"It's supported"});
   assert.equal(calls[1][1][3],"It's supported");
   assert.ok(!calls[1][0].includes("It's supported"));
@@ -36,4 +36,18 @@ test('database conflicts, evidence constraints and missing item are mapped', asy
     const service = createReviewQueue(async () => {throw Object.assign(new Error('DB detail'),{code});});
     await assert.rejects(service.decide(id,id,{decision:'approved',rationale:'ok'}), {status});
   }
+});
+
+test('dataset hash is a bound filter and malformed or repeated filters are refused', async () => {
+  const calls = [];
+  const service = createReviewQueue(async (sql, args) => {calls.push([sql,args]); return {rows:[]};});
+  const digest = 'a'.repeat(64);
+  for (const value of ["' OR 1=1", "", "A".repeat(64), [digest,digest], {hash:digest}]) {
+    await assert.rejects(service.list('all',value), {status:400});
+  }
+  assert.equal(calls.length,0);
+  await service.list('pending',digest);
+  assert.deepEqual(calls[0][1],['pending',digest]);
+  assert.ok(calls[0][0].includes('dataset_sha256=$2'));
+  assert.ok(!calls[0][0].includes(digest));
 });
