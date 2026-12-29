@@ -27,9 +27,10 @@ router.get("/", async (req, res) => {
         const level = (req.query.level as string) || "";
         const provider = (req.query.provider as string) || "";
         const skill = (req.query.skill as string) || "";
-        const price = req.query.price !== undefined && String(req.query.price) !== ""
-            ? Number(req.query.price)
-            : undefined;
+        const price = String(req.query.price || "").toLowerCase();
+        if (price && price !== "free" && price !== "paid") {
+            return res.status(400).json({ error: "Price must be free or paid" });
+        }
 
         const offset = (page - 1) * limit;
 
@@ -40,10 +41,10 @@ router.get("/", async (req, res) => {
         if (q) {
             // search across text columns + skills
             // skills assumed to be text[]; we unnest and ILIKE any element
-            params.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`);
-            const baseIdx = params.length - 4; // title -> baseIdx, provider -> baseIdx+1, category -> baseIdx+2, description -> baseIdx+3, skills -> last
+            params.push(`%${q}%`);
+            const i = params.length;
             whereParts.push(
-                `(title ILIKE $${baseIdx} OR provider ILIKE $${baseIdx + 1} OR description ILIKE $${baseIdx + 3} OR EXISTS (SELECT 1 FROM unnest(skills) s WHERE s ILIKE $${baseIdx + 4}))`
+                `(title ILIKE $${i} OR provider ILIKE $${i} OR description ILIKE $${i} OR EXISTS (SELECT 1 FROM unnest(skills) s WHERE s ILIKE $${i}))`
             );
         }
         if (level) {
@@ -54,7 +55,7 @@ router.get("/", async (req, res) => {
             params.push(provider);
             whereParts.push(`provider = $${params.length}`);
         }
-        if (typeof price === "number" && !Number.isNaN(price)) {
+        if (price) {
             params.push(price);
             whereParts.push(`price = $${params.length}`);
         }
@@ -72,11 +73,11 @@ router.get("/", async (req, res) => {
                 case "rating":
                     return "ORDER BY rating DESC NULLS LAST, last_synced_at DESC NULLS LAST";
                 case "price_asc":
-                    return "ORDER BY price NULLS LAST, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY CASE price WHEN 'free' THEN 0 WHEN 'paid' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST";
                 case "price_desc":
-                    return "ORDER BY price DESC NULLS LAST, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY CASE price WHEN 'paid' THEN 0 WHEN 'free' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST";
                 case "popular":
-                    return "ORDER BY enrollments DESC NULLS LAST, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY num_ratings DESC NULLS LAST, last_synced_at DESC NULLS LAST";
                 case "new":
                 default:
                     return "ORDER BY last_synced_at DESC NULLS LAST, id DESC";

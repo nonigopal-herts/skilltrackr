@@ -46,8 +46,6 @@ function parseCSV(content: string): string[][] {
 }
 
 async function seedSkills() {
-  const count = await query(`SELECT COUNT(*) FROM skills`);
-  if (Number(count.rows[0].count) > 0) { console.log('Skills already present'); return; }
   const csvPath = path.join(process.cwd(), 'seeds', 'skills.csv');
   const content = fs.readFileSync(csvPath, 'utf-8');
   const rows = parseCSV(content);
@@ -61,7 +59,7 @@ async function seedSkills() {
     if (!name) continue;
     await query(`INSERT INTO skills(name, synonyms) VALUES ($1,$2) ON CONFLICT (name) DO NOTHING`, [name, synonyms]);
   }
-  console.log('Seeded skills');
+  console.log('Checked skill catalogue');
 }
 
 async function seedCourses() {
@@ -104,19 +102,26 @@ async function embedCourses() {
     LEFT JOIN course_embeddings e ON e.course_id=c.id
     WHERE e.course_id IS NULL`);
   if (r.rows.length === 0) return console.log('No courses to embed');
-  const texts = r.rows.map((c: any) => `${c.title} ${c.description || ''} Skills: ${(c.skills || []).join(' ')}`);
   const parsingUrl = process.env.PARSING_URL || 'http://parsing:8001';
-  const resp = await fetch(`${parsingUrl}/embed`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texts }) });
-  if (!resp.ok) {
-    const t = await resp.text();
-    throw new Error('Embed error: ' + t);
-  }
-  const data = await resp.json();
-  for (let i = 0; i < r.rows.length; i++) {
-    const id = r.rows[i].id;
-    const vec = data.vectors[i];
-    const vecStr = '[' + vec.join(',') + ']';
-    await query(`INSERT INTO course_embeddings(course_id, embedding) VALUES ($1, $2::vector)`, [id, vecStr]);
+  for (let offset = 0; offset < r.rows.length; offset += 16) {
+    const batch = r.rows.slice(offset, offset + 16);
+    const texts = batch.map((c: any) => `${c.title} ${c.description || ''} Skills: ${(c.skills || []).join(' ')}`);
+    const resp = await fetch(`${parsingUrl}/embed`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ texts }), signal: AbortSignal.timeout(120_000)
+    });
+    if (!resp.ok) throw new Error('Course embedding unavailable: HTTP ' + resp.status);
+    const data = await resp.json();
+    if (!Array.isArray(data.vectors) || data.vectors.length !== batch.length)
+      throw new Error('Incorrect course embedding count');
+    for (let i = 0; i < batch.length; i++) {
+      const vec = data.vectors[i];
+      if (!Array.isArray(vec) || vec.length !== 384 || !vec.every((v: any) => typeof v === 'number' && Number.isFinite(v)))
+        throw new Error('Invalid course vector');
+      const vecStr = '[' + vec.join(',') + ']';
+      await query(`INSERT INTO course_embeddings(course_id, embedding) VALUES ($1, $2::vector)
+        ON CONFLICT (course_id) DO NOTHING`, [batch[i].id, vecStr]);
+    }
   }
   console.log('Embedded courses:', r.rows.length);
 }

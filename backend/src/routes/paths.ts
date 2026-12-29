@@ -48,11 +48,10 @@ async function getUserCtx(userId: string): Promise<UserCtx> {
         [userId]
     );
     const prof = p.rows[0] || {};
-    let resumeSkills: string[] = [];
-    try {
-        const rs = await query(`SELECT skill FROM resume_skills WHERE user_id=$1`, [userId]);
-        resumeSkills = rs.rows.map((r: any) => r.skill).filter(Boolean);
-    } catch { }
+    const rs = await query(
+        `SELECT s.name AS skill FROM user_skills us JOIN skills s ON s.id=us.skill_id WHERE us.user_id=$1`, [userId]
+    );
+    const resumeSkills = rs.rows.map((r: any) => r.skill).filter(Boolean);
     return {
         budget_pref: prof.budget_pref || "any",
         learning_time_per_week: prof.learning_time_per_week || undefined,
@@ -95,6 +94,7 @@ function buildPlan(
         let bestNew: string[] = [];
 
         for (const c of candidates) {
+            if (typeof maxHours === "number" && cumHours + Number(c.duration_hours) > maxHours) continue;
             const { gain, newSkills, ratio } = scoreCourse(c);
             if (gain <= 0) continue;
             if (ratio > bestRatio) {
@@ -221,11 +221,11 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
        WHERE skills IS NOT NULL
        LIMIT 1000`
         );
-        let candidates = r.rows;
+        let candidates = r.rows.filter((c: any) => Number(c.duration_hours) > 0);
 
         // Filter by price preference
-        if (pricePref === "free") candidates = candidates.filter((c) => Number(c.price || 0) === 0);
-        if (pricePref === "paid") candidates = candidates.filter((c) => Number(c.price || 0) > 0);
+        if (pricePref === "free") candidates = candidates.filter((c) => c.price === "free");
+        if (pricePref === "paid") candidates = candidates.filter((c) => c.price === "paid");
 
         // If infer_from === 'gaps' and no explicit target_skills:
         // Set targets to "skills frequently present in candidate courses but NOT in user.skills".

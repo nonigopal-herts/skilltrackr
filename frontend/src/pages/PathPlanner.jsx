@@ -185,7 +185,7 @@ export default function PathPlanner({ api }) {
                                         {step.course.provider} {step.course.url && (
                                             <>• <a href={step.course.url} target="_blank" rel="noreferrer" className="underline">View</a></>
                                         )}
-                                        {typeof step.course.price !== "undefined" && <> • {step.course.price === 0 ? "Free" : `Price: ${step.course.price}`}</>}
+                                        {typeof step.course.price !== "undefined" && <> • {step.course.price === "free" ? "Free" : step.course.price === "paid" ? "Paid" : "Price unknown"}</>}
                                         {typeof step.course.rating !== "undefined" && <> • Rating: {step.course.rating}</>}
                                     </div>
 

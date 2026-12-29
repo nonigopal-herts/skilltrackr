@@ -250,6 +250,30 @@ export default function Recommendations({ api }) {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionMessage, setActionMessage] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [actionBusy, setActionBusy] = useState(false);
+
+  async function doAction(courseId, action) {
+    if (actionBusy) return;
+    setActionBusy(true); setActionMessage(""); setActionError("");
+    try {
+      const resp = await fetch(`${api}/courses/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ course_id: courseId, action })
+      });
+      if (!resp.ok) throw new Error("Unable to save course action");
+      setData(old => ({...old, items: action === "save"
+        ? old.items.map(item => item.id === courseId ? {...item, is_saved: true} : item)
+        : old.items.filter(item => item.id !== courseId)}));
+      setActionMessage(action === "save" ? "Course saved." : action === "hide" ? "Course hidden." : "Course marked completed.");
+    } catch (e) {
+      setActionError(e.message || "Course action failed");
+    } finally {
+      setActionBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (!token) return;
@@ -320,6 +344,8 @@ export default function Recommendations({ api }) {
         </div> */}
       </div>
 
+      {actionMessage && <div role="status" className="p-3 rounded bg-green-50 text-green-800">{actionMessage}</div>}
+      {actionError && <div role="alert" className="p-3 rounded bg-red-50 text-red-800">{actionError}</div>}
       {loading && <div className="text-slate-600">Loading…</div>}
       {error && (
         <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-red-800">
@@ -355,7 +381,7 @@ export default function Recommendations({ api }) {
                     <span>Duration: <b>{c.duration_hours}h</b></span>
                   )}
                   {typeof c.price !== "undefined" && (
-                    <span>Price: <b>{c.price === 0 ? "Free" : c.price}</b></span>
+                    <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Unknown"}</b></span>
                   )}
                   {typeof c.rating !== "undefined" && (
                     <span>Rating: <b>{c.rating}</b></span>
@@ -384,7 +410,7 @@ export default function Recommendations({ api }) {
                   </div>
                 )}
 
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {c.url && (
                     <a
                       href={c.url}
@@ -395,6 +421,12 @@ export default function Recommendations({ api }) {
                       View course
                     </a>
                   )}
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button disabled={actionBusy || c.is_saved} className="rounded border px-3 py-1.5 disabled:opacity-50" onClick={() => doAction(c.id, "save")}>{c.is_saved ? "Saved" : "Save"}</button>
+                  <button disabled={actionBusy} className="rounded border px-3 py-1.5" onClick={() => doAction(c.id, "hide")}>Hide</button>
+                  <button disabled={actionBusy} className="rounded border px-3 py-1.5" onClick={() => doAction(c.id, "completed")}>Completed</button>
                 </div>
 
                 {/* (Optional) utility score for QA */}

@@ -21,12 +21,16 @@ router.get('/', async (req, res) => {
 
 router.post('/feedback', requireAuth, async (req: AuthRequest, res) => {
   const { course_id, action } = req.body;
-  if (!course_id || !action) return res.status(400).json({ error: 'course_id and action required' });
+  if (typeof course_id !== 'string' || !['save','hide','completed'].includes(action)) return res.status(400).json({ error: 'Invalid course action' });
+  try {
   await query(`
     INSERT INTO user_course_actions(user_id, course_id, action) VALUES ($1,$2,$3)
     ON CONFLICT (user_id, course_id, action) DO NOTHING
   `, [req.user!.id, course_id, action]);
   res.json({ ok: true });
+  } catch {
+    res.status(400).json({ error: 'Unable to record course action' });
+  }
 });
 
 export default router;

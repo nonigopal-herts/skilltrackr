@@ -60,10 +60,11 @@ The comparison isolates a quotation-selection improvement; it is not a claim tha
 From the **prepared** development Codespace, with the database, dependencies, local models and synthetic data already initialized:
 
 ```bash
+bash parsing/install_legacy_dependencies.sh  # once, shared embedding environment
 bash frontend/scripts/run_module_explorer_demo.sh --portfolio
 ```
 
-Open the root URL on privately forwarded port 5173. Keep other service ports private. For the integration smoke test:
+The full launcher starts the original résumé/course workflow and the five educational tools. The original catalogue is initialized if empty; existing course data and vectors are retained. CV parsing uses the original skill/synonym CSV with bounded deterministic phrase matching in the shared local worker (the historical standalone spaCy parser remains in the repository). Only the existing local MiniLM instance is loaded. Open the root URL on privately forwarded port 5173. Keep other service ports private. For the integration smoke test:
 
 ```bash
 bash frontend/scripts/run_module_explorer_demo.sh --portfolio-acceptance
@@ -80,7 +81,7 @@ See the [demo guide](docs/PORTFOLIO_DEMO.md) for the setup references, a five-to
 - Automated Python, Node, SQL and real browser tests, including keyboard access, focus, and 393px/320px mobile reflow.
 - Frozen benchmark datasets/reports with hashes, model and run provenance, and documented limitations.
 
-See the [integration verification](docs/commits/ST-007-06/README.md) and [quotation comparison implementation](docs/commits/ST-008-04/README.md). The last full portfolio smoke test preceded the quotation refinement; later focused evaluation and safety checks passed.
+See the [integration verification](docs/commits/ST-007-06/README.md) and [quotation comparison implementation](docs/commits/ST-008-04/README.md). The five-module integration passed again after quotation refinement. The new full-project acceptance workflow additionally exercises the original APIs with synthetic fixtures; its latest Codespace result needs verification.
 
 ## Limits and next steps
 

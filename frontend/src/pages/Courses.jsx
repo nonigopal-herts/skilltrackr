@@ -80,12 +80,13 @@ export default function Courses({ api }) {
                     <p className="text-slate-600">Browse courses without signing in.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                    {/* <input
+                    <input
+                        aria-label="Search courses"
                         value={q}
                         onChange={(e) => setParam("q", e.target.value)}
                         placeholder="Search title, provider, skills…"
                         className="w-64 rounded-xl border px-3 py-2"
-                    /> */}
+                    />
                     <select value={sort} onChange={(e) => setParam("sort", e.target.value)} className="rounded-xl border px-3 py-2">
                         <option value="new">Newest</option>
                         <option value="rating">Top rated</option>
@@ -113,13 +114,11 @@ export default function Courses({ api }) {
                     placeholder="Provider (e.g., Coursera)"
                     className="w-56 rounded-xl border px-3 py-2"
                 />
-                <input
-                    value={price}
-                    onChange={(e) => setParam("price", e.target.value)}
-                    placeholder="Price (exact)"
-                    className="w-36 rounded-xl border px-3 py-2"
-                    inputMode="numeric"
-                />
+                <select aria-label="Price" value={price} onChange={(e) => setParam("price", e.target.value)} className="w-36 rounded-xl border px-3 py-2">
+                    <option value="">All prices</option>
+                    <option value="free">Free</option>
+                    <option value="paid">Paid</option>
+                </select>
                 <input
                     value={skill}
                     onChange={(e) => setParam("skill", e.target.value)}
@@ -156,7 +155,7 @@ export default function Courses({ api }) {
                                             <span>Duration: <b>{c.duration_hours}h</b></span>
                                         )}
                                         {typeof c.price !== "undefined" && (
-                                            <span>Price: <b>{c.price === 0 ? "Free" : c.price}</b></span>
+                                            <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Unknown"}</b></span>
                                         )}
                                         {typeof c.rating !== "undefined" && <span>Rating: <b>{c.rating}</b></span>}
 

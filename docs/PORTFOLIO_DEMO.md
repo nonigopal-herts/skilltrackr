@@ -7,10 +7,11 @@ This guide is for a technical reviewer or interview demonstration. It describes 
 Use the branch `develop/skilltrackr-v2` in a private Codespace. The verified development environment used two CPU cores and approximately 8 GiB of memory. The launcher needs existing Node/frontend dependencies, Docker Compose, PostgreSQL 16 with pgvector, Python's embedding environment, the local LLM and the prepared catalogue, embeddings, review queue and Canvas staging records.
 
 ```bash
+bash parsing/install_legacy_dependencies.sh  # once
 bash frontend/scripts/run_module_explorer_demo.sh --portfolio
 ```
 
-Wait for embedding and LLM readiness; open privately forwarded port 5173 at the root URL. Do not publicly forward the database, API, embedding or model ports. Stop the launcher with Ctrl+C before launching acceptance tests. If a port is busy, stop the existing service deliberately rather than killing unrelated processes.
+The shared 8002 worker also exposes the original CV parsing and batch embedding contracts in portfolio mode. It uses the existing skill aliases and PDF/DOCX packages in the same Python environment, with deterministic phrase matching instead of loading the historical spaCy model. The original course/skill catalogue is checked and only missing course embeddings are filled. Existing user data and educational reports are not rewritten. Wait for embedding and LLM readiness; open privately forwarded port 5173 at the root URL. Do not publicly forward the database, API, embedding or model ports. Stop the launcher with Ctrl+C before launching acceptance tests. If a port is busy, stop the existing service deliberately rather than killing unrelated processes.
 
 ### Setup references for a fresh environment
 

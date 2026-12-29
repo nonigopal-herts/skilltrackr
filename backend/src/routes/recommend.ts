@@ -814,16 +814,11 @@ async function getUserCtx(userId: string): Promise<UserCtx> {
     [userId]
   );
   const prof = p.rows[0] || {};
-  let resumeSkills: string[] = [];
-  try {
-    const rs = await query(
-      `SELECT skill FROM resume_skills WHERE user_id=$1`,
-      [userId]
-    );
-    resumeSkills = rs.rows.map((r: any) => r.skill).filter(Boolean);
-  } catch {
-    // optional table — ignore if missing
-  }
+  const rs = await query(
+    `SELECT s.name AS skill FROM user_skills us JOIN skills s ON s.id=us.skill_id
+     WHERE us.user_id=$1 ORDER BY s.name`, [userId]
+  );
+  const resumeSkills = rs.rows.map((r: any) => r.skill).filter(Boolean);
   return {
     target_role: prof.target_role || undefined,
     interests: Array.isArray(prof.interests) ? prof.interests : [],
@@ -861,9 +856,9 @@ function buildExplanations(user: UserCtx, course: any): string[] {
   }
 
   if (typeof course.price !== "undefined" && user.budget_pref) {
-    if (user.budget_pref === "free" && Number(course.price) === 0) {
+    if (user.budget_pref === "free" && course.price === "free") {
       bullets.push("Budget-friendly: Free course");
-    } else if (user.budget_pref === "paid" && Number(course.price) > 0) {
+    } else if (user.budget_pref === "paid" && course.price === "paid") {
       bullets.push("Paid option as you prefer");
     } else if (user.budget_pref === "any") {
       bullets.push("Good value for your goals");
@@ -907,11 +902,7 @@ function durationUtility(course: any): number {
   return clamp(1 / (1 + h / 60), 0, 1);
 }
 function priceUtility(course: any): number {
-  const p = Number(course.price);
-  if (Number.isNaN(p)) return 0.6;
-  if (p <= 0) return 1;
-  const cap = 500;
-  return clamp(1 - p / cap, 0, 1);
+  return course.price === "free" ? 1 : course.price === "paid" ? 0.6 : 0.5;
 }
 function computeMAUT(user: UserCtx, course: any, w: Weights): number {
   const sumW = w.w_relevance + w.w_rating + w.w_duration + w.w_price || 1;
@@ -919,7 +910,7 @@ function computeMAUT(user: UserCtx, course: any, w: Weights): number {
     (w.w_relevance * relevanceUtility(user, course) +
       w.w_rating * ratingUtility(course) +
       w.w_duration * durationUtility(course) +
-      w.w_price * priceUtility(course)) / sumW,
+      w.w_price * (user.budget_pref === "paid" ? (course.price === "paid" ? 1 : 0.6) : priceUtility(course))) / sumW,
     0,
     1
   );
@@ -1024,22 +1015,33 @@ router.get("/", requireAuth, async (req: AuthRequest, res) => {
     const user = await getUserCtx(userId);
 
     const r = await query(
-      `SELECT id, title, provider, description, level, duration_hours, price, url, rating, language, skills
-       FROM courses
-       WHERE (title IS NOT NULL)
-       LIMIT 500`
+      `SELECT c.id, c.title, c.provider, c.description, c.level, c.duration_hours, c.price, c.url,
+              c.rating, c.language, c.skills, e.embedding::text AS embedding,
+              EXISTS (SELECT 1 FROM user_course_actions a WHERE a.user_id=$1 AND a.course_id=c.id AND a.action='save') AS is_saved
+       FROM courses c LEFT JOIN course_embeddings e ON e.course_id=c.id
+       WHERE c.title IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM user_course_actions a WHERE a.user_id=$1 AND a.course_id=c.id AND a.action IN ('hide','completed'))
+       ORDER BY c.id LIMIT 500`, [userId]
     );
-    const candidates = r.rows;
+    const candidates = r.rows.filter((c: any) => user.budget_pref === "free" ? c.price === "free" :
+      user.budget_pref === "paid" ? c.price === "paid" : true);
     if (!candidates.length) return res.json({ items: [], explanations: {}, skill_gaps: [] });
 
     const utilMap: Record<string, number> = {};
     candidates.forEach((c) => { utilMap[String(c.id)] = computeMAUT(user, c, weights); });
 
-    const vectors = buildTfidfVectors(candidates);
+    const stored: Record<string, Vector> = {};
+    for (const c of candidates) {
+      try {
+        const v = JSON.parse(c.embedding || "null");
+        if (Array.isArray(v) && v.length === 384 && v.every((n: any) => typeof n === "number" && Number.isFinite(n))) stored[String(c.id)] = v;
+      } catch { /* historical courses may lack embeddings */ }
+    }
+    const vectors = Object.keys(stored).length === candidates.length ? stored : buildTfidfVectors(candidates);
     const mmrSelected = mmrSelect(candidates, limit, mmr_lambda, utilMap, vectors);
 
     const items = mmrSelected.map((c) => ({
-      ...c,
+      ...Object.fromEntries(Object.entries(c).filter(([key]) => key !== "embedding")),
       explanations: buildExplanations(user, c),
       utility: Number(utilMap[String(c.id)].toFixed(4)),
     }));

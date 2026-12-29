@@ -118,9 +118,8 @@ router.post('/picture', requireAuth, upload.single('picture'), async (req: AuthR
     const file = req.file;
     if (!file) return res.status(400).json({ error: 'No file' });
 
-    // Build absolute URL to the static file
-    const base = process.env.PUBLIC_BASE_URL || `${req.protocol}://${req.get('host')}`;
-    const url = `${base}/static/profile_pics/${file.filename}`;
+    // Persist a same-origin path; the browser uses the Vite proxy.
+    const url = `/static/profile_pics/${file.filename}`;
 
     const result = await query(
       `UPDATE profiles SET picture_url=$2 WHERE user_id=$1 RETURNING *`,

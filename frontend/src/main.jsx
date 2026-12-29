@@ -17,7 +17,7 @@ import CanvasDashboard from './pages/CanvasDashboard.jsx'
 import PortfolioHome from './pages/PortfolioHome.jsx'
 
 
-const api = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const api = import.meta.env.VITE_API_URL || '/api';
 const moduleApi = import.meta.env.VITE_MODULE_API_URL || '/api';
 
 function Nav() {

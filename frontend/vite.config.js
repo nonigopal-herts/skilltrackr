@@ -3,27 +3,10 @@ import react from '@vitejs/plugin-react'
 
 // Keep the existing API configuration; educational demo and review authentication APIs use this proxy.
 // Native Codespace backend is on loopback, avoiding browser localhost/CORS issues.
+const target = process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000'
 const moduleProxy = {
-  '/api/modules': {
-    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
-    changeOrigin: true
-  },
-  '/api/canvas': {
-    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
-    changeOrigin: true
-  },
-  '/api/review': {
-    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
-    changeOrigin: true
-  },
-  '/api/auth': {
-    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
-    changeOrigin: true
-  },
-  '/api/rag': {
-    target: process.env.MODULE_API_PROXY_TARGET || 'http://127.0.0.1:4000',
-    changeOrigin: true
-  }
+  '/api': { target, changeOrigin: true },
+  '/static/profile_pics': { target, changeOrigin: true }
 }
 
 const codespaceHost = process.env.CODESPACE_NAME && process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN

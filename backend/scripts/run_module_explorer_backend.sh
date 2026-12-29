@@ -16,4 +16,7 @@ export JWT_SECRET="${JWT_SECRET:-$(python3 -c 'import secrets; print(secrets.tok
 export CORS_ORIGINS="${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}"
 mkdir -p "$UPLOAD_DIR" "$PROFILE_PIC_DIR"
 cd backend
+if [[ "${1:-}" == "--seed-legacy" ]]; then
+  exec ./node_modules/.bin/ts-node --transpile-only src/seed.ts
+fi
 exec ./node_modules/.bin/ts-node --transpile-only src/server.ts

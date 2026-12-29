@@ -9,10 +9,20 @@ esac
 rag=0
 case "$mode" in --rag|--rag-verify|--rag-acceptance|--portfolio|--portfolio-acceptance) rag=1 ;; esac
 cd "$(git rev-parse --show-toplevel)"
+legacy=0
+case "$mode" in --portfolio|--portfolio-acceptance) legacy=1 ;; esac
+if [[ "$legacy" -eq 1 ]]; then
+  export UPLOAD_DIR="${UPLOAD_DIR:-$HOME/.local/share/skilltrackr/uploads}"
+  export PARSING_URL=http://127.0.0.1:8002
+  mkdir -p "$UPLOAD_DIR"
+fi
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 [[ -x "$model_python" ]] || { echo "Embedding virtual environment is missing" >&2; exit 1; }
 [[ -x backend/node_modules/.bin/ts-node ]] || { echo "Install backend dependencies first" >&2; exit 1; }
 [[ -x frontend/node_modules/.bin/vite ]] || { echo "Install frontend dependencies first" >&2; exit 1; }
+if [[ "$legacy" -eq 1 ]]; then
+  "$model_python" -c 'import fitz, docx' || { echo "Run bash parsing/install_legacy_dependencies.sh first." >&2; exit 1; }
+fi
 
 if [[ "$mode" == "--rag-verify" ]]; then
   (cd frontend && node --test tests/ragAssistant.test.js && npm run build)
@@ -27,7 +37,7 @@ if [[ "$mode" == "--rag-acceptance" || "$mode" == "--portfolio-acceptance" ]]; t
 fi
 
 if [[ "$mode" == "--portfolio-acceptance" ]]; then
-  (cd frontend && VITE_MODULE_API_URL=/api npm run build)
+  (cd frontend && VITE_API_URL=/api VITE_MODULE_API_URL=/api npm run build)
 fi
 if [[ "$mode" == "--portfolio" || "$mode" == "--portfolio-acceptance" ]]; then
   if [[ -n "${JWT_SECRET:-}" && "${#JWT_SECRET}" -lt 32 ]]; then
@@ -77,7 +87,9 @@ ready() {
   return 1
 }
 docker compose up -d --wait db
-"$model_python" -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
+embedding_args=()
+if [[ "$legacy" -eq 1 ]]; then embedding_args+=(--legacy); fi
+"$model_python" -B -m parsing.module_embedding_server "${embedding_args[@]}" > "$logs/embedding.log" 2>&1 &
 embedding_pid=$!
 echo "Waiting for embedding service..."
 ready "http://127.0.0.1:8002/health" "$embedding_pid"
@@ -91,7 +103,7 @@ MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explo
 backend_pid=$!
 (
   cd frontend
-  export VITE_MODULE_API_URL=/api MODULE_API_PROXY_TARGET=http://127.0.0.1:4000
+  export VITE_API_URL=/api VITE_MODULE_API_URL=/api MODULE_API_PROXY_TARGET=http://127.0.0.1:4000
   if [[ "$mode" == "--portfolio-acceptance" ]]; then
     exec ./node_modules/.bin/vite preview --host 127.0.0.1 --port 5173 --strictPort
   fi
@@ -103,10 +115,15 @@ ready "http://127.0.0.1:8002/health" "$embedding_pid"
 if [[ "$rag" -eq 1 ]]; then ready "http://127.0.0.1:8010/health" "$llm_pid"; fi
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 ready "http://127.0.0.1:5173/api/modules?limit=1" "$frontend_pid"
+if [[ "$legacy" -eq 1 ]]; then
+  echo "Checking original course and skill catalogue..."
+  bash backend/scripts/run_module_explorer_backend.sh --seed-legacy
+fi
 
 if [[ "$mode" == "--portfolio-acceptance" ]]; then
   node frontend/tests/portfolio.browser.cjs
   echo "ST-006-01: integrated five-module portfolio acceptance passed"
+  "$model_python" -B frontend/scripts/verify_legacy_portfolio.py
 elif [[ "$mode" == "--rag-acceptance" ]]; then
   node frontend/tests/ragAssistant.browser.cjs online
   kill "$llm_pid"

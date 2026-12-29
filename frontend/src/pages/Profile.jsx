@@ -111,6 +111,9 @@ export default function Profile({ api }) {
   // NEW: success / error messages
   const [success, setSuccess] = useState('')
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [saveSuccess, setSaveSuccess] = useState('')
+  const [saveError, setSaveError] = useState('')
 
   // Helper: get API origin (strip trailing /api)
   const apiOrigin = React.useMemo(() => {
@@ -121,9 +124,13 @@ export default function Profile({ api }) {
   // Helper: build image src even if backend stored a relative path
   const imgSrc = React.useMemo(() => {
     if (!profile?.picture_url) return ''
-    if (/^https?:\/\//i.test(profile.picture_url)) return profile.picture_url
-    // relative in DB -> prefix with API origin
-    return `${apiOrigin}${profile.picture_url}`
+    try {
+      const url = new URL(profile.picture_url, window.location.origin)
+      if (!url.pathname.startsWith('/static/profile_pics/')) return ''
+      return `${apiOrigin}${url.pathname}`
+    } catch {
+      return ''
+    }
   }, [profile?.picture_url, apiOrigin])
 
   useEffect(() => {
@@ -147,8 +154,10 @@ export default function Profile({ api }) {
   }, [])
 
   async function save() {
-    setSuccess('')
-    setError('')
+    if (saving) return
+    setSaving(true)
+    setSaveSuccess('')
+    setSaveError('')
     try {
       const resp = await fetch(`${api}/profile`, {
         method: 'PUT',
@@ -163,11 +172,11 @@ export default function Profile({ api }) {
       if (!resp.ok) throw new Error('Failed to save profile')
       const data = await resp.json()
       setProfile(data)
-      setSuccess('Profile saved successfully')
-      // auto-clear after 3s
-      setTimeout(() => setSuccess(''), 3000)
+      setSaveSuccess('Profile updated successfully.')
     } catch (e) {
-      setError(e.message || 'Save failed')
+      setSaveError(e.message || 'Profile update failed.')
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -191,7 +200,6 @@ export default function Profile({ api }) {
       const data = await resp.json()
       setProfile(data)
       setSuccess('Profile picture updated')
-      setTimeout(() => setSuccess(''), 3000)
     } catch (e) {
       setError(e.message || 'Upload failed')
     } finally {
@@ -205,8 +213,8 @@ export default function Profile({ api }) {
       <h1 className="text-xl font-semibold">Profile</h1>
 
       {/* messages */}
-      {success && <div className="rounded border border-green-200 bg-green-50 text-green-800 px-3 py-2 text-sm">{success}</div>}
-      {error && <div className="rounded border border-red-200 bg-red-50 text-red-800 px-3 py-2 text-sm">{error}</div>}
+      {success && <div role="status" className="rounded border border-green-200 bg-green-50 text-green-800 px-3 py-2 text-sm">{success}</div>}
+      {error && <div role="alert" className="rounded border border-red-200 bg-red-50 text-red-800 px-3 py-2 text-sm">{error}</div>}
 
       {imgSrc && (
         <img
@@ -262,7 +270,27 @@ export default function Profile({ api }) {
         <input className="border p-2 w-full" value={preferred_language} onChange={e => setLang(e.target.value)} />
       </div>
 
-      <button className="bg-blue-600 text-white px-4 py-2 rounded" onClick={save}>Save</button>
+      <button
+        className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+        onClick={save}
+        disabled={saving}
+      >
+        {saving ? 'Saving...' : 'Save Profile'}
+      </button>
+
+      <div role="status" aria-live="polite">
+        {saveSuccess && (
+          <div className="rounded border border-green-200 bg-green-50 text-green-800 p-3">
+            {saveSuccess}
+          </div>
+        )}
+      </div>
+
+      {saveError && (
+        <div role="alert" className="rounded border border-red-200 bg-red-50 text-red-800 p-3">
+          {saveError}
+        </div>
+      )}
     </div>
   )
 }
