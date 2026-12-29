@@ -76,3 +76,7 @@
 .ed-sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
 @media(max-width:850px) {.ed-stats {grid-template-columns:repeat(2,minmax(0,1fr));} .ed-comparison {grid-template-columns:1fr;}}
 @media(max-width:520px) {.ed-stats,.ed-quality-bars,.ed-facts {grid-template-columns:1fr;} .ed-switch,.ed-filters {display:grid; grid-template-columns:1fr;} .ed-case summary {align-items:flex-start; flex-wrap:wrap;} .ed-case-title {flex-basis:100%;} .ed-case summary::after {margin-left:auto;} .ed-ranking li .ed-pill {margin-left:4px;} }
+
+.ed-dataset {display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;}
+.ed-dataset .ed-control {flex:0 1 300px; max-width:100%;}
+.ed-dataset .ed-note {flex:1 1 300px; margin:0;}

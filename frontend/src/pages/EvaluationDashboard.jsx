@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import snapshot from '../data/evaluationSnapshot.json'
+import historicalSnapshot from '../data/evaluationSnapshot.json'
+import technicalSnapshot from '../data/evaluationTechnicalSnapshot.json'
 import { CUTOFFS, MODES, METRICS, percent, millis, label, filterCases, getRanking, getQualityCase } from '../lib/evaluationDashboard.js'
 import './evaluationDashboard.css'
 
-const { retrieval, rag, quality, provenance } = snapshot
-const rs = rag.summary, qs = quality.summary
+const datasets = { technical: technicalSnapshot, historical: historicalSnapshot }
 const modeName = mode => ({ keyword: 'Keyword', semantic: 'Semantic', hybrid: 'Hybrid' }[mode])
 
 function Card({ label: title, value, detail, tone = '' }) {
@@ -18,7 +18,7 @@ function Bar({ value, name, tone = '' }) {
   </div>
 }
 
-function RetrievalPanel() {
+function RetrievalPanel({ retrieval }) {
   const [cutoff, setCutoff] = useState(5)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
@@ -73,7 +73,8 @@ function RetrievalPanel() {
   </section>
 }
 
-function QualityPanel() {
+function QualityPanel({ rag, quality }) {
+  const rs = rag.summary, qs = quality.summary
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('all')
   const rows = filterCases(rag.cases, query, status, 'observed_status')
@@ -135,6 +136,9 @@ function QualityPanel() {
 
 export default function EvaluationDashboard() {
   const [view, setView] = useState('retrieval')
+  const [dataset, setDataset] = useState('technical')
+  const { retrieval, rag, quality, provenance } = datasets[dataset]
+  const rs = rag.summary, qs = quality.summary
   useEffect(() => {
     const previousTitle = document.title
     document.title = 'AI Evaluation Lab | SkillTrackr'
@@ -145,6 +149,15 @@ export default function EvaluationDashboard() {
       <div><h1>AI Evaluation Lab</h1><p>Inspect real local benchmarks, evidence quality and limitations across the educational catalogue.</p></div>
       <span className="ed-pill">Saved evaluation · Synthetic data</span>
     </header>
+    <section className="ed-section ed-dataset" aria-label="Dataset selection">
+      <label className="ed-control">Evaluation dataset
+        <select aria-label="Evaluation dataset" value={dataset} onChange={e => setDataset(e.target.value)}>
+          <option value="technical">Technical questions · v2.0.0</option>
+          <option value="historical">Original benchmark · v1.0.0</option>
+        </select>
+      </label>
+      <p className="ed-note">Each version is a separate measured report set. The catalogue is unchanged, but the questions differ, so the scores are not a controlled before-and-after comparison.</p>
+    </section>
     <div className="ed-stats ed-overview">
       <Card label="Catalogue" value={provenance.corpus.modules + ' modules'} detail={provenance.corpus.documents + ' documents · ' + provenance.corpus.chunks + ' embedded chunks'} />
       <Card label="Hybrid Recall@5" value={percent(retrieval.summary.hybrid.cutoffs['5'].recall)} detail={retrieval.summary.hybrid.cutoffs['5'].positive_cases + ' positive test queries'} />
@@ -155,8 +168,8 @@ export default function EvaluationDashboard() {
       <label><input type="radio" name="evaluation-view" value="retrieval" checked={view === 'retrieval'} onChange={() => setView('retrieval')} />Retrieval benchmark</label>
       <label><input type="radio" name="evaluation-view" value="rag" checked={view === 'rag'} onChange={() => setView('rag')} />RAG &amp; semantic quality</label>
     </fieldset>
-    {view === 'retrieval' ? <RetrievalPanel /> : <QualityPanel />}
-    <details className="ed-section ed-provenance"><summary>Report provenance and limitations</summary>
+    {view === 'retrieval' ? <RetrievalPanel key={'retrieval-' + dataset} retrieval={retrieval} /> : <QualityPanel key={'rag-' + dataset} rag={rag} quality={quality} />}
+    <details key={'provenance-' + dataset} className="ed-section ed-provenance"><summary>Report provenance and limitations</summary>
       <p>This is a read-only snapshot of executed local evaluations, not a live monitor. Results are specific to a small synthetic test dataset; no actual student data or independent academic validation.</p>
       <dl><dt>Dataset</dt><dd>{provenance.dataset_id} v{provenance.dataset_version}</dd><dt>Dataset SHA-256</dt><dd className="ed-hash">{provenance.dataset_sha256}</dd><dt>Corpus SHA-256</dt><dd className="ed-hash">{provenance.corpus.corpus_sha256}</dd>
       {['retrieval', 'rag', 'quality'].map(key => <React.Fragment key={key}><dt>{label(key)} report</dt><dd className="ed-hash">{provenance[key].path}<br />{provenance[key].generated_at_utc}<br />Run: {provenance[key].run_id || provenance[key].source_run_id}<br />SHA-256: {provenance[key].sha256}</dd></React.Fragment>)}</dl>

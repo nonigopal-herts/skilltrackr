@@ -43,3 +43,26 @@ test('RAG status filter and review lookup preserve abstentions', () => {
   assert.equal(getQualityCase(data.quality.cases, 'RAG-008'), null)
   assert.equal(getQualityCase(data.quality.cases, 'RAG-005').criteria_met, 0)
 })
+
+const technical = JSON.parse(readFileSync(new URL('../src/data/evaluationTechnicalSnapshot.json', import.meta.url), 'utf8'))
+
+test('technical snapshot shows the measured v2 outcomes without changing v1', () => {
+  assert.equal(technical.provenance.dataset_version, '2.0.0')
+  assert.equal(data.provenance.dataset_version, '1.0.0')
+  assert.notEqual(technical.provenance.dataset_sha256, data.provenance.dataset_sha256)
+  assert.equal(technical.provenance.corpus.corpus_sha256, data.provenance.corpus.corpus_sha256)
+  assert.equal(technical.provenance.rag.path, 'evaluation/reports/rag-technical-v2.json')
+  assert.equal(technical.quality.summary.rubric_outcomes.fully_met, 4)
+  assert.equal(technical.quality.summary.quotation_support.supported, 0)
+  assert.equal(data.quality.summary.quotation_support.supported, 1)
+  assert.equal(technical.quality.human_review_confirmed, false)
+})
+
+test('technical query filter and actual source evidence', () => {
+  assert.equal(filterCases(technical.rag.cases, 'SQL').length, 2)
+  assert.equal(filterCases(technical.rag.cases, 'Rust', 'insufficient_evidence', 'observed_status').length, 1)
+  const sql = technical.rag.cases.find(c => c.case_id === 'RAG-002')
+  assert.ok(sql.claims[0].text.includes('parameterised queries'))
+  assert.equal(getQualityCase(technical.quality.cases, 'RAG-002').criteria_met, 2)
+  assert.equal(getQualityCase(technical.quality.cases, 'RAG-008'), null)
+})

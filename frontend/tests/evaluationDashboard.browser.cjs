@@ -6,7 +6,9 @@ const os = require('node:os')
 const toolHome = path.join(os.homedir(), '.cache', 'skilltrackr-browser-tests')
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(toolHome, 'browsers')
 const { chromium } = require(path.join(toolHome, 'node_modules/playwright'))
-const snapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationSnapshot.json'), 'utf8'))
+const historicalSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationSnapshot.json'), 'utf8'))
+const technicalSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationTechnicalSnapshot.json'), 'utf8'))
+const datasetPicker = page => page.getByLabel('Evaluation dataset', { exact: true })
 const origin = 'http://127.0.0.1:4173'
 const artifacts = path.join(toolHome, 'artifacts', 'evaluation-dashboard')
 const pct = value => Number.isFinite(value) ? (value * 100).toFixed(1) + '%' : 'Not applicable'
@@ -24,7 +26,7 @@ async function checkOverflow(page, name) {
     scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }))
   assert.ok(size.scrollWidth <= size.width + 2, name + ': ' + JSON.stringify(size))
 }
-async function checkMetrics(page, cutoff) {
+async function checkMetrics(page, cutoff, snapshot) {
   for (const [index, mode] of modes.entries()) {
     const card = page.locator('.ed-mode').nth(index)
     const expected = snapshot.retrieval.summary[mode].cutoffs[String(cutoff)]
@@ -48,7 +50,7 @@ async function openDetails(page, locator) {
   await page.keyboard.press('Enter')
   assert.equal(await locator.evaluate(el => el.open), true)
 }
-async function checkQuality(page) {
+async function checkQuality(page, snapshot) {
   await page.getByRole('heading', { name: 'RAG answer evaluation', exact: true }).waitFor()
   const stats = page.locator('.ed-section .ed-stats')
   const s = snapshot.rag.summary
@@ -71,7 +73,7 @@ async function checkQuality(page) {
   }
   assert.equal(await page.locator('details.ed-case').count(), snapshot.rag.cases.length)
 }
-async function checkAnswer(page, id) {
+async function checkAnswer(page, id, snapshot) {
   const expected = snapshot.rag.cases.find(c => c.case_id === id)
   const reviewed = snapshot.quality.cases.find(c => c.case_id === id)
   const details = row(page, id)
@@ -93,11 +95,13 @@ async function checkAnswer(page, id) {
 }
 
 async function desktop(page) {
+  const snapshot = technicalSnapshot
   await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
-  await page.getByRole('link', { name: 'AI Evaluation Lab', exact: true }).click()
+  await page.locator('nav').getByRole('link', { name: 'AI Evaluation Lab', exact: true }).click()
   await page.waitForURL(origin + '/evaluation')
   await page.getByRole('heading', { name: 'AI Evaluation Lab', exact: true }).waitFor()
   await page.waitForFunction(() => document.title === 'AI Evaluation Lab | SkillTrackr')
+  assert.equal(await datasetPicker(page).inputValue(), 'technical')
   assert.equal(await retrievalView(page).isChecked(), true)
   await checkOverflow(page, 'Desktop overview')
   await page.screenshot({ path: path.join(artifacts, 'desktop-overview.png') })
@@ -105,7 +109,7 @@ async function desktop(page) {
   assert.equal(await cutoff.inputValue(), '5')
   for (const k of [1, 3, 5, 10]) {
     await cutoff.selectOption(String(k))
-    await checkMetrics(page, k)
+    await checkMetrics(page, k, snapshot)
   }
   console.log('Desktop navigation, page title and all four cutoffs / three methods: PASS')
 
@@ -138,10 +142,10 @@ async function desktop(page) {
   await page.keyboard.press('ArrowRight')
   assert.ok(await ragView(page).isChecked())
   await assertFocus(page, ragView(page))
-  await checkQuality(page)
+  await checkQuality(page, snapshot)
   const ragSearch = page.getByRole('searchbox', { name: 'Find a RAG case', exact: true })
   await ragSearch.fill('RAG-005')
-  await checkAnswer(page, 'RAG-005')
+  await checkAnswer(page, 'RAG-005', snapshot)
   await checkOverflow(page, 'Desktop reviewed answer')
   await page.screenshot({ path: path.join(artifacts, 'desktop-quality.png') })
   await ragSearch.fill('')
@@ -164,18 +168,43 @@ async function desktop(page) {
     await checkText(provenance, snapshot.provenance[key].run_id || snapshot.provenance[key].source_run_id)
   }
   console.log('Saved report identities and provenance: PASS')
+
+  // Switching versions must replace every metric, case and provenance together,
+  // and reset filters and open details instead of carrying IDs across datasets.
+  await datasetPicker(page).selectOption('historical')
+  assert.equal(await status.inputValue(), 'all')
+  assert.equal(await ragSearch.inputValue(), '')
+  assert.equal(await page.locator('details.ed-case[open]').count(), 0)
+  await checkQuality(page, historicalSnapshot)
+  assert.equal(await provenance.evaluate(el => el.open), false)
+  await ragSearch.fill('RAG-005')
+  await checkAnswer(page, 'RAG-005', historicalSnapshot)
+  await openDetails(page, provenance)
+  await checkText(provenance, historicalSnapshot.provenance.dataset_sha256)
+  await checkText(provenance, historicalSnapshot.provenance.rag.path)
+  assert.ok(!(await provenance.innerText()).includes(snapshot.provenance.dataset_sha256))
+  await retrievalView(page).check()
+  await checkMetrics(page, 5, historicalSnapshot)
+  await search.fill('RET-001')
+  await openDetails(page, row(page, 'RET-001'))
+  await datasetPicker(page).selectOption('technical')
+  assert.equal(await search.inputValue(), '')
+  assert.equal(await page.locator('details.ed-case[open]').count(), 0)
+  await checkMetrics(page, 5, snapshot)
+  console.log('Dataset default, v1/v2 switching, exact metrics, source identities and state reset: PASS')
 }
 async function mobile(page) {
+  const snapshot = technicalSnapshot
   await page.goto(origin + '/evaluation', { waitUntil: 'domcontentloaded' })
   await page.getByRole('heading', { name: 'AI Evaluation Lab', exact: true }).waitFor()
   await checkOverflow(page, 'Mobile overview')
   await page.screenshot({ path: path.join(artifacts, 'mobile-overview.png') })
   await page.getByLabel('Ranking cutoff', { exact: true }).selectOption('1')
-  await checkMetrics(page, 1)
+  await checkMetrics(page, 1, snapshot)
   await ragView(page).check()
-  await checkQuality(page)
+  await checkQuality(page, snapshot)
   await page.getByRole('searchbox', { name: 'Find a RAG case', exact: true }).fill('RAG-001')
-  await checkAnswer(page, 'RAG-001')
+  await checkAnswer(page, 'RAG-001', snapshot)
   await checkOverflow(page, 'Mobile answer detail')
   await row(page, 'RAG-001').scrollIntoViewIfNeeded()
   await page.screenshot({ path: path.join(artifacts, 'mobile-answer.png') })
@@ -183,6 +212,9 @@ async function mobile(page) {
   await checkOverflow(page, 'Mobile hashes and provenance')
   await page.setViewportSize({ width: 320, height: 720 })
   await checkOverflow(page, '320px reflow')
+  await datasetPicker(page).selectOption('historical')
+  await checkQuality(page, historicalSnapshot)
+  await checkOverflow(page, '320px historical dataset reflow')
   console.log('Mobile 393px and 320px reflow with expanded evidence and hashes: PASS')
 }
 async function run(browser, name, options, check) {

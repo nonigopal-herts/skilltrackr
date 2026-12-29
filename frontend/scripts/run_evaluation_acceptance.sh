@@ -51,3 +51,4 @@ done
 [[ "$ready" -eq 1 ]] || { echo "Production preview failed to start." >&2; exit 1; }
 node frontend/tests/evaluationDashboard.browser.cjs
 echo "ST-003-06: real evaluation dashboard browser acceptance checks passed"
+echo "ST-007-04: dual-dataset evaluation dashboard browser acceptance passed"

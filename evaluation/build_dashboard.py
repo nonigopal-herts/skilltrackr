@@ -16,6 +16,16 @@ RAG = ROOT / "evaluation/reports/rag-v1.json"
 QUALITY = ROOT / "evaluation/reports/rag-v1-quality.json"
 REVIEW = ROOT / "evaluation/reviews/rag-v1-assisted.json"
 OUTPUT = ROOT / "frontend/src/data/evaluationSnapshot.json"
+TECHNICAL_OUTPUT = ROOT / "frontend/src/data/evaluationTechnicalSnapshot.json"
+V1_INPUTS = dict(dataset=DATASET, retrieval=RETRIEVAL, rag=RAG, quality=QUALITY, review=REVIEW)
+V2_INPUTS = {
+    "dataset": ROOT / "evaluation/datasets/skilltrackr-technical-v2.json",
+    "retrieval": ROOT / "evaluation/reports/retrieval-technical-v2.json",
+    "rag": ROOT / "evaluation/reports/rag-technical-v2.json",
+    "quality": ROOT / "evaluation/reports/rag-technical-v2-quality.json",
+    "review": ROOT / "evaluation/reviews/rag-technical-v2-assisted.json",
+}
+VERSIONS = {"1.0.0": (V1_INPUTS, OUTPUT), "2.0.0": (V2_INPUTS, TECHNICAL_OUTPUT)}
 
 
 def read(path):
@@ -31,6 +41,8 @@ def identity(report, kind, dataset, digest):
 
 def build_snapshot(dataset, retrieval, rag, quality, review, hashes):
     validate_dataset(dataset)
+    require(dataset["version"] in VERSIONS, "Unsupported dashboard dataset version")
+    paths, _ = VERSIONS[dataset["version"]]
     identity(retrieval, "retrieval_evaluation", dataset, hashes["dataset"])
     identity(rag, "rag_evaluation", dataset, hashes["dataset"])
     require(retrieval["corpus"]["corpus_sha256"] == rag["corpus"]["corpus_sha256"]
@@ -73,11 +85,11 @@ def build_snapshot(dataset, retrieval, rag, quality, review, hashes):
         "dataset_id": dataset["dataset_id"], "dataset_version": dataset["version"],
         "dataset_sha256": hashes["dataset"], "corpus": rag["corpus"],
         "retrieval": {"run_id": retrieval["run_id"], "generated_at_utc": retrieval["generated_at_utc"],
-                      "sha256": hashes["retrieval"], "path": "evaluation/reports/retrieval-v1.json"},
+                      "sha256": hashes["retrieval"], "path": paths["retrieval"].relative_to(ROOT).as_posix()},
         "rag": {"run_id": rag["run_id"], "generated_at_utc": rag["generated_at_utc"],
-                "sha256": hashes["rag"], "path": "evaluation/reports/rag-v1.json"},
+                "sha256": hashes["rag"], "path": paths["rag"].relative_to(ROOT).as_posix()},
         "quality": {"generated_at_utc": quality["generated_at_utc"], "sha256": hashes["quality"],
-                    "source_run_id": quality["source_run_id"], "path": "evaluation/reports/rag-v1-quality.json",
+                    "source_run_id": quality["source_run_id"], "path": paths["quality"].relative_to(ROOT).as_posix(),
                     "review_input_sha256": hashes["review"]},
         "embedding_model": retrieval["embedding_model"],
         "local_model": rag["configured_local_model"],
@@ -103,22 +115,25 @@ def build_snapshot(dataset, retrieval, rag, quality, review, hashes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check snapshot matches source, without writing")
+    parser.add_argument("--dataset-version", choices=VERSIONS, default="1.0.0",
+                        help="Select one frozen report set; v1 remains the CLI default")
     args = parser.parse_args()
-    paths = dict(dataset=DATASET, retrieval=RETRIEVAL, rag=RAG, quality=QUALITY, review=REVIEW)
+    paths, output = VERSIONS[args.dataset_version]
     try:
         hashes = {key: sha_file(path) for key, path in paths.items()}
         snapshot = build_snapshot(**{key: read(path) for key, path in paths.items()}, hashes=hashes)
+        require(snapshot["provenance"]["dataset_version"] == args.dataset_version, "Selected dataset version mismatch")
         require(hashes == {key: sha_file(path) for key, path in paths.items()}, "Source changed during export")
         content = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"), sort_keys=True, allow_nan=False) + "\n"
         if args.check:
-            require(OUTPUT.read_text(encoding="utf-8") == content, "Dashboard snapshot is stale; regenerate explicitly")
+            require(output.read_text(encoding="utf-8") == content, "Dashboard snapshot is stale; regenerate explicitly")
         else:
-            OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-            OUTPUT.write_text(content, encoding="utf-8")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(content, encoding="utf-8")
         print("Actual evaluation snapshot: 24 retrieval / 8 RAG cases; report identities and metrics verified"
               if len(snapshot["retrieval"]["cases"]) == 24 and len(snapshot["rag"]["cases"]) == 8
               else "Actual evaluation snapshot: report identities and metrics verified")
-        print("ST-003-05: dashboard snapshot " + ("matches real reports" if args.check else "generated"))
+        print("Dashboard v" + args.dataset_version + " snapshot " + ("matches real reports" if args.check else "generated"))
     except (ValueError, KeyError, TypeError, OSError) as error:
         print(f"Dashboard export refused: {error}", file=sys.stderr)
         return 1
