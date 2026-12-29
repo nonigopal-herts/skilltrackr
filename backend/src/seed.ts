@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 //import fetch from 'node-fetch';
 import { query } from './sql/db';
+import { seedVerifiedCatalogue } from './verifiedCatalogue';
 
 // Add these helpers near the top of seed.ts
 function toFloatOrNull(v: any): number | null {
@@ -128,8 +129,12 @@ async function embedCourses() {
 
 (async () => {
   await seedSkills();
-  await seedCourses();
-  await embedCourses();
+  if (process.env.VERIFIED_CATALOGUE === '1') {
+    await seedVerifiedCatalogue();
+  } else {
+    await seedCourses();
+    await embedCourses();
+  }
   console.log('Seeding done.');
   process.exit(0);
 })().catch(e => {

@@ -17,6 +17,7 @@ export CORS_ORIGINS="${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173
 mkdir -p "$UPLOAD_DIR" "$PROFILE_PIC_DIR"
 cd backend
 if [[ "${1:-}" == "--seed-legacy" ]]; then
+  export VERIFIED_CATALOGUE=1
   exec ./node_modules/.bin/ts-node --transpile-only src/seed.ts
 fi
 exec ./node_modules/.bin/ts-node --transpile-only src/server.ts

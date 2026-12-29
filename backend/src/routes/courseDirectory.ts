@@ -35,7 +35,7 @@ router.get("/", async (req, res) => {
         const offset = (page - 1) * limit;
 
         // WHERE builder
-        const whereParts: string[] = [];
+        const whereParts: string[] = ["catalogue_active"];
         const params: any[] = [];
 
         if (q) {
@@ -53,7 +53,7 @@ router.get("/", async (req, res) => {
         }
         if (provider) {
             params.push(provider);
-            whereParts.push(`provider = $${params.length}`);
+            whereParts.push(`LOWER(provider) = LOWER($${params.length})`);
         }
         if (price) {
             params.push(price);
@@ -71,13 +71,13 @@ router.get("/", async (req, res) => {
         const sortSQL = (() => {
             switch (sort) {
                 case "rating":
-                    return "ORDER BY rating DESC NULLS LAST, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY rating DESC NULLS LAST, last_synced_at DESC NULLS LAST, id DESC";
                 case "price_asc":
-                    return "ORDER BY CASE price WHEN 'free' THEN 0 WHEN 'paid' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY CASE price WHEN 'free' THEN 0 WHEN 'paid' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST, id DESC";
                 case "price_desc":
-                    return "ORDER BY CASE price WHEN 'paid' THEN 0 WHEN 'free' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY CASE price WHEN 'paid' THEN 0 WHEN 'free' THEN 1 ELSE 2 END, last_synced_at DESC NULLS LAST, id DESC";
                 case "popular":
-                    return "ORDER BY num_ratings DESC NULLS LAST, last_synced_at DESC NULLS LAST";
+                    return "ORDER BY num_ratings DESC NULLS LAST, last_synced_at DESC NULLS LAST, id DESC";
                 case "new":
                 default:
                     return "ORDER BY last_synced_at DESC NULLS LAST, id DESC";
@@ -92,7 +92,7 @@ router.get("/", async (req, res) => {
         // Page
         const itemsSql = `
       SELECT
-        id, title, provider, description, level, duration_hours, price, url, rating, skills, last_synced_at
+        id, title, provider, description, level, duration_hours, price, url, rating, num_ratings, skills, last_synced_at, catalogue_origin, verified_on, catalogue_meta
       FROM courses
       ${whereSQL}
       ${sortSQL}

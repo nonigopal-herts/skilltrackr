@@ -9,11 +9,11 @@ const router = Router();
 
 router.get('/', async (req, res) => {
   const { level, price, provider } = req.query as any;
-  const where: string[] = [];
+  const where: string[] = ["catalogue_active"];
   const params: any[] = [];
   if (level) { where.push(`level=$${params.length + 1}`); params.push(level); }
   if (price) { where.push(`price=$${params.length + 1}`); params.push(price); }
-  if (provider) { where.push(`provider=$${params.length + 1}`); params.push(provider); }
+  if (provider) { where.push(`LOWER(provider)=LOWER($${params.length + 1})`); params.push(provider); }
   const sql = `SELECT * FROM courses ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY rating DESC NULLS LAST LIMIT 200`;
   const r = await query(sql, params);
   res.json(r.rows);

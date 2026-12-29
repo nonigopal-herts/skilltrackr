@@ -861,7 +861,7 @@ function buildExplanations(user: UserCtx, course: any): string[] {
     } else if (user.budget_pref === "paid" && course.price === "paid") {
       bullets.push("Paid option as you prefer");
     } else if (user.budget_pref === "any") {
-      bullets.push("Good value for your goals");
+      if (course.price != null) bullets.push("Access category: " + course.price);
     }
   }
 
@@ -893,7 +893,8 @@ function relevanceUtility(user: UserCtx, course: any): number {
   return clamp(0.6 * overlapU + 0.25 * interestU + 0.15 * roleU, 0, 1);
 }
 function ratingUtility(course: any): number {
-  const r = Number(course.rating || 0);
+  if (course.rating == null) return 0.5; // Missing ratings are not zero-star ratings.
+  const r = Number(course.rating);
   return clamp(r / 5, 0, 1);
 }
 function durationUtility(course: any): number {
@@ -1016,10 +1017,10 @@ router.get("/", requireAuth, async (req: AuthRequest, res) => {
 
     const r = await query(
       `SELECT c.id, c.title, c.provider, c.description, c.level, c.duration_hours, c.price, c.url,
-              c.rating, c.language, c.skills, e.embedding::text AS embedding,
+              c.rating, c.language, c.skills, c.catalogue_origin, c.verified_on, c.catalogue_meta, e.embedding::text AS embedding,
               EXISTS (SELECT 1 FROM user_course_actions a WHERE a.user_id=$1 AND a.course_id=c.id AND a.action='save') AS is_saved
        FROM courses c LEFT JOIN course_embeddings e ON e.course_id=c.id
-       WHERE c.title IS NOT NULL
+       WHERE c.title IS NOT NULL AND c.catalogue_active
        AND NOT EXISTS (SELECT 1 FROM user_course_actions a WHERE a.user_id=$1 AND a.course_id=c.id AND a.action IN ('hide','completed'))
        ORDER BY c.id LIMIT 500`, [userId]
     );

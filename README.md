@@ -64,7 +64,7 @@ bash parsing/install_legacy_dependencies.sh  # once, shared embedding environmen
 bash frontend/scripts/run_module_explorer_demo.sh --portfolio
 ```
 
-The full launcher starts the original résumé/course workflow and the five educational tools. The original catalogue is initialized if empty; existing course data and vectors are retained. CV parsing uses the original skill/synonym CSV with bounded deterministic phrase matching in the shared local worker (the historical standalone spaCy parser remains in the repository). Only the existing local MiniLM instance is loaded. Open the root URL on privately forwarded port 5173. Keep other service ports private. For the integration smoke test:
+The full launcher starts the original résumé/course workflow and the five educational tools. The original course directory uses a source-checked snapshot of 150 real learning resources across seven providers. Historical course IDs, embeddings and feedback remain in the database but are excluded from active retrieval. See [catalogue scope and limitations](docs/commits/ST-010-02/README.md). CV parsing uses the original skill/synonym CSV with bounded deterministic phrase matching in the shared local worker (the historical standalone spaCy parser remains in the repository). Only the existing local MiniLM instance is loaded. Open the root URL on privately forwarded port 5173. Keep other service ports private. For the integration smoke test:
 
 ```bash
 bash frontend/scripts/run_module_explorer_demo.sh --portfolio-acceptance
@@ -85,6 +85,6 @@ See the [integration verification](docs/commits/ST-007-06/README.md) and [quotat
 
 ## Limits and next steps
 
-The Canvas adapter is tested against a local mock, not a live university instance or LTI 1.3 launch. The catalogue and evaluation examples are synthetic. The small, developer-labelled benchmark needs larger independent evaluation and genuine academic/learner feedback. The reviewer workflow is implemented, but it is not evidence of independent academic approval. Accessibility checks are not WCAG certification; security regressions are not a security audit. Institutional privacy, DART/DPIA and ICT approval, production authentication, operational monitoring and cloud deployment remain future work.
+The Canvas adapter is tested against a local mock, not a live university instance or LTI 1.3 launch. The educational module catalogue and evaluation examples are synthetic; the separate career-resource catalogue contains source-checked external links. The small, developer-labelled benchmark needs larger independent evaluation and genuine academic/learner feedback. The reviewer workflow is implemented, but it is not evidence of independent academic approval. Accessibility checks are not WCAG certification; security regressions are not a security audit. Institutional privacy, DART/DPIA and ICT approval, production authentication, operational monitoring and cloud deployment remain future work.
 
 The project demonstrates practical design and verification choices, not production readiness.

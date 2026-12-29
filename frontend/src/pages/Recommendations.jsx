@@ -368,7 +368,7 @@ export default function Recommendations({ api }) {
             return (
               <li key={c.id} className="rounded-2xl border bg-white p-5 shadow-sm">
                 <div className="text-xs uppercase tracking-wide text-slate-500">
-                  {c.provider || "Provider"}
+                  {c.provider || "Provider"}{c.catalogue_meta?.resource_type && <> · {c.catalogue_meta.resource_type.replaceAll("_", " ")}</>}
                 </div>
                 <h3 className="mt-1 text-lg font-semibold">{c.title || "Untitled course"}</h3>
                 <p className="mt-2 text-sm text-slate-600 line-clamp-3">
@@ -377,18 +377,19 @@ export default function Recommendations({ api }) {
 
                 <div className="mt-3 text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
                   {c.level && <span>Level: <b>{c.level}</b></span>}
-                  {typeof c.duration_hours !== "undefined" && (
-                    <span>Duration: <b>{c.duration_hours}h</b></span>
-                  )}
+                  <span>Duration: <b>{c.duration_hours != null ? `≈ ${c.duration_hours}h` : "Not reported"}</b></span>
                   {typeof c.price !== "undefined" && (
-                    <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Unknown"}</b></span>
+                    <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Check provider"}</b></span>
                   )}
-                  {typeof c.rating !== "undefined" && (
+                  {c.rating != null && (
                     <span>Rating: <b>{c.rating}</b></span>
                   )}
                   {c.category && <span>Category: <b>{c.category}</b></span>}
                 </div>
 
+                {c.catalogue_meta?.access_note && <p className="mt-2 text-xs text-slate-600">{c.catalogue_meta.access_note}</p>}
+                {c.catalogue_meta?.duration_note && <p className="mt-1 text-xs text-slate-600">{c.catalogue_meta.duration_note}</p>}
+                {c.catalogue_meta?.source_checked_on && <p className="mt-1 text-xs text-slate-600">Source checked: {c.catalogue_meta.source_checked_on}</p>}
                 {/* skills chips */}
                 {Array.isArray(c.skills) && c.skills.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2">

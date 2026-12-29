@@ -77,7 +77,7 @@ export default function Courses({ api }) {
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h1 className="text-3xl font-bold">Course Directory</h1>
-                    <p className="text-slate-600">Browse courses without signing in.</p>
+                    <p className="text-slate-600">Browse source-checked learning resources. Verify current access and prices on the provider website.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                     <input
@@ -88,11 +88,11 @@ export default function Courses({ api }) {
                         className="w-64 rounded-xl border px-3 py-2"
                     />
                     <select value={sort} onChange={(e) => setParam("sort", e.target.value)} className="rounded-xl border px-3 py-2">
-                        <option value="new">Newest</option>
-                        <option value="rating">Top rated</option>
-                        <option value="popular">Most popular</option>
-                        <option value="price_asc">Price: Low → High</option>
-                        <option value="price_desc">Price: High → Low</option>
+                        <option value="new">Recently added</option>
+                        <option value="rating">Top rated (where reported)</option>
+                        <option value="popular">Most reviewed (where reported)</option>
+                        <option value="price_asc">Free first</option>
+                        <option value="price_desc">Paid first</option>
                     </select>
                     <select value={String(limit)} onChange={(e) => setParam("limit", Number(e.target.value))} className="rounded-xl border px-3 py-2">
                         {[12, 24, 36, 48, 60, 100].map(n => <option key={n} value={n}>{n} / Page</option>)}
@@ -143,7 +143,7 @@ export default function Courses({ api }) {
                             {data.items.map((c) => (
                                 <li key={c.id} className="rounded-2xl border bg-white p-5 shadow-sm">
                                     <div className="text-xs uppercase tracking-wide text-slate-500">
-                                        {c.provider || c.platform || "Provider"}
+                                        {c.provider || c.platform || "Provider"}{c.catalogue_meta?.resource_type && <> · {c.catalogue_meta.resource_type.replaceAll("_", " ")}</>}
                                     </div>
                                     <h3 className="mt-1 text-lg font-semibold">{c.title || "Untitled course"}</h3>
                                     <p className="mt-2 text-sm text-slate-600 line-clamp-3">
@@ -151,16 +151,17 @@ export default function Courses({ api }) {
                                     </p>
                                     <div className="mt-3 text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
                                         {c.level && <span>Level: <b>{c.level}</b></span>}
-                                        {typeof c.duration_hours !== "undefined" && (
-                                            <span>Duration: <b>{c.duration_hours}h</b></span>
-                                        )}
+                                        <span>Duration: <b>{c.duration_hours != null ? `≈ ${c.duration_hours}h` : "Not reported"}</b></span>
                                         {typeof c.price !== "undefined" && (
-                                            <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Unknown"}</b></span>
+                                            <span>Price: <b>{c.price === "free" ? "Free" : c.price === "paid" ? "Paid" : "Check provider"}</b></span>
                                         )}
-                                        {typeof c.rating !== "undefined" && <span>Rating: <b>{c.rating}</b></span>}
+                                        {c.rating != null && <span>Rating: <b>{c.rating}/5</b>{c.num_ratings != null && ` (${c.num_ratings.toLocaleString()} reviews)`}</span>}
 
                                     </div>
 
+                                    {c.catalogue_meta?.access_note && <p className="mt-2 text-xs text-slate-600">{c.catalogue_meta.access_note}</p>}
+                                    {c.catalogue_meta?.duration_note && <p className="mt-1 text-xs text-slate-600">{c.catalogue_meta.duration_note}</p>}
+                                    {c.catalogue_meta?.source_checked_on && <p className="mt-1 text-xs text-slate-600">Source checked: {c.catalogue_meta.source_checked_on}</p>}
                                     {/* skills */}
                                     {Array.isArray(c.skills) && c.skills.length > 0 && (
                                         <div className="mt-3 flex flex-wrap gap-2">

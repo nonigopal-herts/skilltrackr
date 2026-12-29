@@ -173,6 +173,9 @@ function buildPlan(
                 price: c.price,
                 rating: c.rating,
                 skills: c.skills,
+                catalogue_origin: c.catalogue_origin,
+                verified_on: c.verified_on,
+                catalogue_meta: c.catalogue_meta,
             },
             new_skills: c._new_skills,
             cumulative_hours: c._cumulative_hours,
@@ -216,9 +219,9 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
         // Candidate courses
         // Use simple filters; you can tune WHERE for performance (e.g., text search over skills)
         const r = await query(
-            `SELECT id, title, provider, url, duration_hours, price, rating, skills
+            `SELECT id, title, provider, url, duration_hours, price, rating, skills, catalogue_origin, verified_on, catalogue_meta
        FROM courses
-       WHERE skills IS NOT NULL
+       WHERE skills IS NOT NULL AND catalogue_active
        LIMIT 1000`
         );
         let candidates = r.rows.filter((c: any) => Number(c.duration_hours) > 0);

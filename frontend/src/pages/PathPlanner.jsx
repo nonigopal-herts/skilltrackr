@@ -87,7 +87,7 @@ export default function PathPlanner({ api }) {
         <div className="mx-auto max-w-5xl p-6">
             <h1 className="text-2xl font-bold">Build your learning path</h1>
             <p className="text-slate-600">
-                We’ll pick an ordered sequence of courses that covers your target skills with minimal total hours.
+                We’ll suggest a sequence using estimated hours and curated skill tags. Resources without reported duration are excluded; free/paid filters exclude unknown access terms. Estimates are not guaranteed completion times.
             </p>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -176,7 +176,7 @@ export default function PathPlanner({ api }) {
                             {plan.plan.map((step, i) => (
                                 <li key={i} className="rounded-2xl border bg-white p-5 shadow-sm">
                                     <div className="text-xs uppercase tracking-wide text-slate-500">
-                                        Step {i + 1} • +{step.course.duration_hours}h (cumulative {step.cumulative_hours}h)
+                                        Step {i + 1} • ≈ {step.course.duration_hours}h (cumulative ≈ {step.cumulative_hours}h)
                                     </div>
                                     <div className="mt-1 text-lg font-semibold">
                                         {step.course.title}
@@ -186,9 +186,12 @@ export default function PathPlanner({ api }) {
                                             <>• <a href={step.course.url} target="_blank" rel="noreferrer" className="underline">View</a></>
                                         )}
                                         {typeof step.course.price !== "undefined" && <> • {step.course.price === "free" ? "Free" : step.course.price === "paid" ? "Paid" : "Price unknown"}</>}
-                                        {typeof step.course.rating !== "undefined" && <> • Rating: {step.course.rating}</>}
+                                        {step.course.rating != null && <> • Rating: {step.course.rating}</>}
                                     </div>
 
+                                    {step.course.catalogue_meta?.access_note && <p className="mt-2 text-xs text-slate-600">{step.course.catalogue_meta.access_note}</p>}
+                                    {step.course.catalogue_meta?.duration_note && <p className="mt-1 text-xs text-slate-600">{step.course.catalogue_meta.duration_note}</p>}
+                                    {step.course.catalogue_meta?.source_checked_on && <p className="mt-1 text-xs text-slate-600">Source checked: {step.course.catalogue_meta.source_checked_on}</p>}
                                     {/* Newly covered skills */}
                                     {Array.isArray(step.new_skills) && step.new_skills.length > 0 && (
                                         <div className="mt-3">

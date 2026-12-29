@@ -37,6 +37,7 @@ if [[ "$mode" == "--rag-acceptance" || "$mode" == "--portfolio-acceptance" ]]; t
 fi
 
 if [[ "$mode" == "--portfolio-acceptance" ]]; then
+  (cd backend && node --test tests/verified_catalogue.test.cjs)
   (cd frontend && VITE_API_URL=/api VITE_MODULE_API_URL=/api npm run build)
 fi
 if [[ "$mode" == "--portfolio" || "$mode" == "--portfolio-acceptance" ]]; then
@@ -116,8 +117,16 @@ if [[ "$rag" -eq 1 ]]; then ready "http://127.0.0.1:8010/health" "$llm_pid"; fi
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 ready "http://127.0.0.1:5173/api/modules?limit=1" "$frontend_pid"
 if [[ "$legacy" -eq 1 ]]; then
-  echo "Checking original course and skill catalogue..."
+  echo "Checking source-checked course and skill catalogue..."
+  if [[ "$mode" == "--portfolio-acceptance" ]]; then
+    "$model_python" -B frontend/scripts/verify_course_catalogue.py snapshot "$logs/catalogue-before.json"
+  fi
   bash backend/scripts/run_module_explorer_backend.sh --seed-legacy
+  if [[ "$mode" == "--portfolio-acceptance" ]]; then
+    "$model_python" -B frontend/scripts/verify_course_catalogue.py snapshot "$logs/catalogue-first.json"
+    bash backend/scripts/run_module_explorer_backend.sh --seed-legacy
+    "$model_python" -B frontend/scripts/verify_course_catalogue.py verify "$logs/catalogue-before.json" "$logs/catalogue-first.json"
+  fi
 fi
 
 if [[ "$mode" == "--portfolio-acceptance" ]]; then

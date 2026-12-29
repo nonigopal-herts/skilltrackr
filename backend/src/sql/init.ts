@@ -73,6 +73,16 @@ export async function initDb() {
   );`);
 
   await query(`
+    ALTER TABLE courses ADD COLUMN IF NOT EXISTS catalogue_origin TEXT NOT NULL DEFAULT 'legacy';
+    ALTER TABLE courses ADD COLUMN IF NOT EXISTS catalogue_active BOOLEAN NOT NULL DEFAULT true;
+    ALTER TABLE courses ADD COLUMN IF NOT EXISTS verified_on DATE;
+    ALTER TABLE courses ADD COLUMN IF NOT EXISTS catalogue_meta JSONB NOT NULL DEFAULT '{}'::jsonb;
+    ALTER TABLE courses ADD COLUMN IF NOT EXISTS catalogue_fingerprint TEXT;
+    CREATE UNIQUE INDEX IF NOT EXISTS verified_courses_url_key
+      ON courses(url) WHERE catalogue_origin='verified';
+  `);
+
+  await query(`
   CREATE TABLE IF NOT EXISTS course_embeddings (
     course_id UUID PRIMARY KEY REFERENCES courses(id) ON DELETE CASCADE,
     embedding vector(384)
