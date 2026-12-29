@@ -7,6 +7,11 @@ if [[ ! "$report_name" =~ ^retrieval-[a-zA-Z0-9._-]+\.json$ ]]; then
   echo "Use a retrieval-*.json basename, e.g. retrieval-run2.json." >&2
   exit 1
 fi
+dataset="${2:-evaluation/datasets/skilltrackr-v1.json}"
+[[ "$#" -le 2 && -f "$dataset" ]] || {
+  echo "Usage: $0 [report-name.json] [dataset-path.json]" >&2
+  exit 1
+}
 report="evaluation/reports/$report_name"
 if [[ -e "$report" ]]; then
   echo "Report already exists. Use another name: $0 retrieval-run2.json" >&2
@@ -45,13 +50,9 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-"$model_python" -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
-embedding_pid=$!
-MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
-backend_pid=$!
 ready() {
   local url="$1" pid="$2"
-  for i in $(seq 1 90); do
+  for i in $(seq 1 180); do
     kill -0 "$pid" 2>/dev/null || break
     if curl --silent --fail --max-time 2 "$url" > /dev/null; then return; fi
     sleep 1
@@ -59,15 +60,21 @@ ready() {
   echo "Service did not reach readiness: $url" >&2
   return 1
 }
+
+"$model_python" -u -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
+embedding_pid=$!
+echo "Waiting for embedding service..."
 ready "http://127.0.0.1:8002/health" "$embedding_pid"
+MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
+backend_pid=$!
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 
 snapshot() {
   docker compose exec -T db sh -c 'psql -X -qAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < evaluation/scripts/export_catalogue.sql
 }
 snapshot > "$logs/catalogue-before.json"
-python3 -B -m evaluation.validate_dataset --catalogue-stdin < "$logs/catalogue-before.json"
-python3 -B -m evaluation.run_retrieval --snapshot "$logs/catalogue-before.json" --output "$logs/report.json"
+python3 -B -m evaluation.validate_dataset --dataset "$dataset" --catalogue-stdin < "$logs/catalogue-before.json"
+python3 -B -m evaluation.run_retrieval --dataset "$dataset" --snapshot "$logs/catalogue-before.json" --output "$logs/report.json"
 snapshot > "$logs/catalogue-after.json"
 cmp -s "$logs/catalogue-before.json" "$logs/catalogue-after.json" || {
   echo "Catalogue changed during benchmarking. Report not published." >&2

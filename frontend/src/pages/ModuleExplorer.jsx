@@ -6,7 +6,7 @@ import {
 } from '../lib/moduleExplorer.js';
 import './moduleExplorer.css';
 
-const suggestions = ['semantic search', 'accessible learning interfaces', 'responsible AI in education'];
+const suggestions = ['parameterised SQL', 'REST API pagination', 'keyboard navigation', 'API access control', 'semantic search'];
 const browseRequest = { kind: 'catalogue' };
 
 function SourceLink({ url }) {
@@ -236,7 +236,7 @@ export default function ModuleExplorer({ api }) {
           <div className="me-input-row">
             <input id="module-query" ref={queryRef} type="search" value={query}
               onChange={event => { setQuery(event.target.value); setInputError(''); }}
-              placeholder="e.g. Find related passages by meaning" maxLength={300}
+              placeholder="e.g. REST API pagination" maxLength={300}
               aria-invalid={Boolean(inputError)} aria-describedby={inputError ? 'module-input-error' : undefined} />
             <button className="me-primary" type="submit" disabled={loading}>Search modules</button>
           </div>

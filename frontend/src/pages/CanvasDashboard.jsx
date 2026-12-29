@@ -86,8 +86,9 @@ export default function CanvasDashboard(){
     <div className="cv-layout">
       <section className="cv-card cv-list" aria-labelledby="cv-list-title"><h2 id="cv-list-title">Staged content</h2>
         <form onSubmit={e=>{e.preventDefault();changeSearch(query.trim(),status)}}>
-          <label>Search staged content<input aria-label="Search staged content" type="search" maxLength={150} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Course, module or page text"/></label>
+          <label>Search staged content<input aria-label="Search staged content" type="search" maxLength={150} value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. keyboard focus"/></label>
           <div className="cv-actions"><button className="cv-primary" type="submit">Search</button><button type="button" onClick={()=>{setQuery('');changeSearch('',status)}}>Clear search</button></div>
+          <div className="cv-actions" role="group" aria-label="Technical search examples"><span className="cv-small">Try:</span>{['keyboard focus','retrieval relevance','missing values'].map(example=><button key={example} type="button" onClick={()=>{setQuery(example);changeSearch(example,status)}}>{example}</button>)}</div>
         </form>
         <label>Staging status<select aria-label="Staging status" value={status} onChange={e=>changeSearch(applied,e.target.value)}><option value="present">Present</option><option value="retired">Retired</option><option value="all">All records</option></select></label>
         {listStatus==='loading'?<p role="status">Loading stage…</p>:listStatus==='error'?<p role="alert" className="cv-error">{listError}</p>:<>

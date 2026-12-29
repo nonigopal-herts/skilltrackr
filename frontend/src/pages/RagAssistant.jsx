@@ -6,7 +6,9 @@ import './ragAssistant.css';
 
 const examples = [
   'How can I find relevant passages and ground answers in cited evidence?',
-  'What is the orbital period of Neptune around the Sun?'
+  'Which two approaches to constructing SQL queries are compared in the database exercise?',
+  'Which two API failure cases should a developer test in the REST API exercise?',
+  'How does Rust ownership and borrowing prevent dangling references?'
 ];
 
 function Diagnostics({ result }) {
@@ -170,7 +172,7 @@ export default function RagAssistant({ api }) {
               {blockedScope && catalogue && <p className="rag-help" role="alert">Choose another module or the full catalogue before asking.</p>}
               <label htmlFor="rag-question">Your question</label>
               <textarea id="rag-question" ref={questionInput} value={question} rows={5}
-                placeholder="What would you like to understand?"
+                placeholder="e.g. Which two ways of constructing SQL queries are compared?"
                 disabled={pending} onChange={event => { setQuestion(event.target.value); setInputError(''); }}
                 aria-invalid={Boolean(inputError)} aria-describedby={'rag-question-help' + (inputError ? ' rag-input-error' : '')} />
               <p id="rag-question-help" className={'rag-help' + (count > MAX_QUESTION ? ' rag-invalid' : '')}>{count}/{MAX_QUESTION} characters</p>

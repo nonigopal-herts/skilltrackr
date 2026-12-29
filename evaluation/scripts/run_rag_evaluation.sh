@@ -7,6 +7,11 @@ if [[ ! "$report_name" =~ ^rag-[a-zA-Z0-9._-]+\.json$ ]]; then
   echo "Use a rag-*.json basename, e.g. rag-run2.json." >&2
   exit 1
 fi
+dataset="${2:-evaluation/datasets/skilltrackr-v1.json}"
+[[ "$#" -le 2 && -f "$dataset" ]] || {
+  echo "Usage: $0 [report-name.json] [dataset-path.json]" >&2
+  exit 1
+}
 report="evaluation/reports/$report_name"
 [[ ! -e "$report" ]] || { echo "Report already exists. Choose another filename." >&2; exit 1; }
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
@@ -42,15 +47,9 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-"$model_python" -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
-embedding_pid=$!
-bash ops/scripts/run_local_llm.sh > "$logs/llm.log" 2>&1 &
-llm_pid=$!
-MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
-backend_pid=$!
 ready() {
   local url="$1" pid="$2"
-  for i in $(seq 1 120); do
+  for i in $(seq 1 180); do
     kill -0 "$pid" 2>/dev/null || break
     if curl --silent --fail --max-time 2 "$url" >/dev/null; then return; fi
     sleep 1
@@ -58,8 +57,17 @@ ready() {
   echo "Service did not reach readiness: $url" >&2
   return 1
 }
+
+"$model_python" -u -B -m parsing.module_embedding_server > "$logs/embedding.log" 2>&1 &
+embedding_pid=$!
+echo "Waiting for embedding service..."
 ready "http://127.0.0.1:8002/health" "$embedding_pid"
+bash ops/scripts/run_local_llm.sh > "$logs/llm.log" 2>&1 &
+llm_pid=$!
+echo "Waiting for local LLM..."
 ready "http://127.0.0.1:8010/health" "$llm_pid"
+MODULE_EMBEDDING_URL=http://127.0.0.1:8002 bash backend/scripts/run_module_explorer_backend.sh > "$logs/backend.log" 2>&1 &
+backend_pid=$!
 ready "http://127.0.0.1:4000/api/modules?limit=1" "$backend_pid"
 
 snapshot() {
@@ -67,8 +75,8 @@ snapshot() {
 }
 snapshot evaluation/scripts/export_catalogue.sql > "$logs/catalogue-before.json"
 snapshot evaluation/scripts/export_rag_chunks.sql > "$logs/chunks-before.json"
-python3 -B -m evaluation.validate_dataset --catalogue-stdin < "$logs/catalogue-before.json"
-python3 -B -m evaluation.run_rag --snapshot "$logs/catalogue-before.json" --chunks "$logs/chunks-before.json" --output "$logs/report.json"
+python3 -B -m evaluation.validate_dataset --dataset "$dataset" --catalogue-stdin < "$logs/catalogue-before.json"
+python3 -B -m evaluation.run_rag --dataset "$dataset" --snapshot "$logs/catalogue-before.json" --chunks "$logs/chunks-before.json" --output "$logs/report.json"
 snapshot evaluation/scripts/export_catalogue.sql > "$logs/catalogue-after.json"
 snapshot evaluation/scripts/export_rag_chunks.sql > "$logs/chunks-after.json"
 cmp -s "$logs/catalogue-before.json" "$logs/catalogue-after.json" && cmp -s "$logs/chunks-before.json" "$logs/chunks-after.json" || {
