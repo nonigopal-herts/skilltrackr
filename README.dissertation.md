@@ -1,4 +1,6 @@
 # SkillTrackr 🚀
+
+> Historical MSc documentation: this page describes the original implementation. The retired course CSV files are no longer in the current portfolio branch. See [current setup](README.md) and [catalogue cleanup](docs/commits/ST-010-03/README.md).
 **Applied AI system for resume skill extraction and career/course recommendations using a hybrid TypeScript + Python architecture.**
 
 SkillTrackr is a full-stack applied AI project that analyses resumes (PDF/DOCX), extracts skills using NLP, and recommends relevant learning paths and career directions using **embedding-based retrieval** and structured rules.

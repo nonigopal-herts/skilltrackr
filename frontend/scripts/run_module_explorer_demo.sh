@@ -121,10 +121,10 @@ if [[ "$legacy" -eq 1 ]]; then
   if [[ "$mode" == "--portfolio-acceptance" ]]; then
     "$model_python" -B frontend/scripts/verify_course_catalogue.py snapshot "$logs/catalogue-before.json"
   fi
-  bash backend/scripts/run_module_explorer_backend.sh --seed-legacy
+  bash backend/scripts/run_module_explorer_backend.sh --seed-catalogue
   if [[ "$mode" == "--portfolio-acceptance" ]]; then
     "$model_python" -B frontend/scripts/verify_course_catalogue.py snapshot "$logs/catalogue-first.json"
-    bash backend/scripts/run_module_explorer_backend.sh --seed-legacy
+    bash backend/scripts/run_module_explorer_backend.sh --seed-catalogue
     "$model_python" -B frontend/scripts/verify_course_catalogue.py verify "$logs/catalogue-before.json" "$logs/catalogue-first.json"
   fi
 fi
