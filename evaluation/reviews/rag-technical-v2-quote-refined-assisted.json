@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "origin": "ai_assisted_preliminary",
+  "reviewer_label": "ChatGPT AI-assisted preliminary re-evaluation (not human approved)",
+  "reviewed_on": "2026-12-29",
+  "source_report_sha256": "de5542ce83f91893821ce5dcb9013903ed7a613e01ad0c47628f8f6b4882c323",
+  "source_run_id": "8abd8de0-1416-4f36-ba5f-ea485004f4cd",
+  "dataset_sha256": "fe7781b06985b6416087a3ba44df4daaf186d4fd144970c81d57fc3419810ac6",
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "not_met",
+          "notes": "The answer omits using embeddings to retrieve candidate chunks and comparing retrieval methods."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to inspect cited passages before accepting the answer."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "partially_supported",
+          "relevance": "responsive",
+          "notes": "The full ST106 excerpt explains embedding-based retrieval and inspecting citations. The new selected quote explicitly supports inspection before accepting an answer. It does not establish how to find relevant passages, a purpose invoked in the claim, so the quote is conservatively judged partially supportive."
+        }
+      ],
+      "notes": "The recommendation to inspect evidence is now directly quoted. The generated text is unchanged and still omits the retrieval method; criterion 1 remains unmet."
+    },
+    {
+      "case_id": "RAG-002",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer identifies parameterised queries."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer identifies string concatenation."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "supported",
+          "relevance": "responsive",
+          "notes": "The new selected quote explicitly compares a parameterised query with string concatenation, exactly the two approaches in the unchanged claim. The full ST101 excerpt provides the database-exercise context."
+        }
+      ],
+      "notes": "Both requested query construction approaches are still identified and now directly supported by the selected quotation."
+    },
+    {
+      "case_id": "RAG-003",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies an invalid request."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a missing resource."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "supported",
+          "relevance": "responsive",
+          "notes": "The new selected quote explicitly says to test an invalid request and a missing resource, both failure cases in the unchanged claim. The full ST102 excerpt supports the same exercise."
+        }
+      ],
+      "notes": "Both expected API failure cases are now supported by the specific quote, not merely the enclosing excerpt."
+    },
+    {
+      "case_id": "RAG-004",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly identifies a server-side ownership check."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly says to verify that changing an identifier does not reveal another user's profile."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "supported",
+          "relevance": "responsive",
+          "notes": "The new selected quote explicitly states implementing a server-side ownership check and verifying that changing an identifier does not reveal another user's profile. This directly supports the unchanged claim."
+        }
+      ],
+      "notes": "Both access-control and negative-path verification criteria remain met and are now directly supported by the quote."
+    },
+    {
+      "case_id": "RAG-005",
+      "criterion_reviews": [
+        {
+          "criterion_index": 1,
+          "decision": "met",
+          "notes": "The answer explicitly names approve."
+        },
+        {
+          "criterion_index": 2,
+          "decision": "met",
+          "notes": "The answer explicitly names edit."
+        },
+        {
+          "criterion_index": 3,
+          "decision": "met",
+          "notes": "The answer explicitly names reject."
+        }
+      ],
+      "claim_reviews": [
+        {
+          "claim_index": 1,
+          "excerpt_support": "supported",
+          "quotation_support": "supported",
+          "relevance": "responsive",
+          "notes": "The new selected quote explicitly lists approve, edit and reject as decisions about the suggestion. The full ST107 passage establishes the human-led review context."
+        }
+      ],
+      "notes": "All three requested decisions remain correct against the reference and are directly supported by the selected quote."
+    }
+  ]
+}
