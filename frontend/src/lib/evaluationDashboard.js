@@ -26,3 +26,9 @@ export function getRanking(caseRow, mode, cutoff) {
 export function getQualityCase(cases, caseId) {
   return cases.find(c => c.case_id === caseId) || null
 }
+
+export function filterQuoteCases(cases, query, support = 'all') {
+  const term = query.trim().toLowerCase()
+  return cases.filter(c => (support === 'all' || c.after_support === support) &&
+    [c.case_id,c.question,c.module_code,c.document_title,c.claim].join(' ').toLowerCase().includes(term))
+}

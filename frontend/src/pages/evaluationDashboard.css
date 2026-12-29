@@ -80,3 +80,24 @@
 .ed-dataset {display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;}
 .ed-dataset .ed-control {flex:0 1 300px; max-width:100%;}
 .ed-dataset .ed-note {flex:1 1 300px; margin:0;}
+
+.ed-quote-summary {background:#f7faf9; border:1px solid var(--ed-border); border-radius:10px; padding:clamp(14px,2vw,22px); margin:18px 0;}
+.ed-quote-bars {display:grid; gap:12px; margin:12px 0;}
+.ed-quote-bar-row {display:grid; grid-template-columns:70px minmax(0,1fr) 116px; align-items:center; gap:12px;}
+.ed-quote-bar-row > strong:last-child {text-align:right; font-variant-numeric:tabular-nums;}
+.ed-quote-track {height:12px;}
+.ed-quote-track > span {display:block; height:100%; background:var(--ed-accent); border-radius:999px;}
+.ed-quote-delta {font-weight:750; font-size:clamp(20px,3vw,28px); color:var(--ed-accent);}
+.ed-quote-table {width:100%; table-layout:fixed; border-collapse:collapse; margin:18px 0; text-align:left; font-variant-numeric:tabular-nums;}
+.ed-quote-table caption {font-weight:750; text-align:left; margin:0 0 8px;}
+.ed-quote-table tr {border-bottom:1px solid var(--ed-border);}
+.ed-quote-table th,.ed-quote-table td {padding:10px 8px; overflow-wrap:anywhere; vertical-align:top;}
+.ed-quote-table th:first-child {width:50%;}
+.ed-quote-table thead {background:#e8f2ef;}
+.ed-quote-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0;}
+.ed-quote-column {border:1px solid var(--ed-border); border-radius:10px; padding:14px; background:#f7faf9; overflow-wrap:anywhere;}
+.ed-quote-column blockquote {border-left:3px solid var(--ed-accent); margin:12px 0; padding-left:10px; overflow-wrap:anywhere;}
+.ed-quote-attention {background:#fff4df; border-color:#dfc6a2; color:#754912;}
+.ed-quote-provenance {margin-top:20px;}
+.ed-quote-provenance dd {margin:4px 0 12px; overflow-wrap:anywhere;}
+@media(max-width:650px) {.ed-quote-grid {grid-template-columns:1fr;} .ed-quote-bar-row {grid-template-columns:minmax(0,1fr) auto; gap:6px;} .ed-quote-track {grid-column:1/-1; grid-row:2;} .ed-quote-bar-row > strong:last-child {grid-column:2;grid-row:1;} .ed-quote-table th,.ed-quote-table td {padding:8px 4px;font-size:13px;} }

@@ -52,3 +52,4 @@ done
 node frontend/tests/evaluationDashboard.browser.cjs
 echo "ST-003-06: real evaluation dashboard browser acceptance checks passed"
 echo "ST-007-04: dual-dataset evaluation dashboard browser acceptance passed"
+echo "ST-008-04: interactive quotation comparison browser acceptance passed"

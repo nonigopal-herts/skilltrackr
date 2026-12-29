@@ -8,6 +8,8 @@ process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(toolHome, 'browsers')
 const { chromium } = require(path.join(toolHome, 'node_modules/playwright'))
 const historicalSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationSnapshot.json'), 'utf8'))
 const technicalSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationTechnicalSnapshot.json'), 'utf8'))
+const comparisonSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/evaluationQuoteComparisonSnapshot.json'), 'utf8'))
+const comparisonView = page => page.getByRole('radio', { name:'Quotation improvement', exact:true })
 const datasetPicker = page => page.getByLabel('Evaluation dataset', { exact: true })
 const origin = 'http://127.0.0.1:4173'
 const artifacts = path.join(toolHome, 'artifacts', 'evaluation-dashboard')
@@ -92,6 +94,36 @@ async function checkAnswer(page, id, snapshot) {
   await checkText(details, reviewed.criteria_met + '/' + reviewed.criteria_total + ' criteria met')
   await checkText(details, reviewed.notes)
   for (const decision of reviewed.criterion_reviews) await checkText(details, decision.notes)
+}
+
+async function checkComparison(page) {
+  await page.getByRole('heading', { name:'RAG quotation improvement', exact:true }).waitFor()
+  const panel=page.locator('.ed-quote-panel')
+  await checkText(panel,'human review pending')
+  await checkText(panel,'Not independent academic validation')
+  const bars=panel.locator('.ed-quote-bar-row')
+  const expected=[comparisonSnapshot.before,comparisonSnapshot.after]
+  for(const [i,data] of expected.entries()){
+    await checkText(bars.nth(i),pct(data.fully_quotation_supported_rate))
+    await checkText(bars.nth(i),data.quotation_support.supported+'/'+data.reviewed_claims)
+  }
+  await checkText(panel,comparisonSnapshot.fully_supported_quote_delta_percentage_points+' percentage points')
+  const table=panel.getByRole('table',{name:'Measured and reviewed outcomes'})
+  const metric=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Fully met answer rubrics',exact:true})})
+  assert.deepEqual(await metric.getByRole('cell').allTextContents(),['4/5','4/5'])
+  assert.equal(await panel.getByRole('status').innerText(),'5 of 5 paired claims')
+}
+async function checkPairedQuote(page,id) {
+  const expected=comparisonSnapshot.cases.find(c=>c.case_id===id)
+  const detail=row(page,id)
+  await openDetails(page,detail)
+  await checkText(detail,expected.claim)
+  const columns=detail.locator('.ed-quote-column')
+  assert.equal(normalize(await columns.nth(0).locator('blockquote').innerText()),normalize(expected.before_quote))
+  assert.equal(normalize(await columns.nth(1).locator('blockquote').innerText()),normalize(expected.after_quote))
+  await checkText(columns.nth(0),expected.before_notes)
+  await checkText(columns.nth(1),expected.after_notes)
+  assert.equal(normalize(await detail.locator('.ed-claim blockquote').innerText()),normalize(expected.source_excerpt))
 }
 
 async function desktop(page) {
@@ -192,6 +224,39 @@ async function desktop(page) {
   assert.equal(await page.locator('details.ed-case[open]').count(), 0)
   await checkMetrics(page, 5, snapshot)
   console.log('Dataset default, v1/v2 switching, exact metrics, source identities and state reset: PASS')
+  await ragView(page).check()
+  await ragView(page).focus()
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await comparisonView(page).isChecked())
+  await assertFocus(page,comparisonView(page))
+  await checkComparison(page)
+  const support=page.getByLabel('Refined quotation support',{exact:true})
+  const comparisonSearch=page.getByRole('searchbox',{name:'Find a comparison case',exact:true})
+  await support.selectOption('partially_supported')
+  assert.equal(await page.getByRole('status').innerText(),'1 of 5 paired claims')
+  await checkPairedQuote(page,'RAG-001')
+  await comparisonSearch.fill('SQL')
+  await page.getByText('No cases match your filters.',{exact:true}).waitFor()
+  await support.selectOption('supported')
+  await checkPairedQuote(page,'RAG-002')
+  const pairedProvenance=page.locator('details.ed-quote-provenance')
+  await openDetails(page,pairedProvenance)
+  await checkText(pairedProvenance,comparisonSnapshot.provenance.baseline_run_id)
+  await checkText(pairedProvenance,comparisonSnapshot.provenance.refined_run_id)
+  await checkText(pairedProvenance,comparisonSnapshot.comparison_report_sha256)
+  await checkText(pairedProvenance,comparisonSnapshot.provenance.input_sha256.refined_report)
+  await checkOverflow(page,'Comparison evidence/provenance')
+  await page.screenshot({path:path.join(artifacts,'desktop-quote-comparison.png')})
+  await datasetPicker(page).selectOption('historical')
+  await checkQuality(page,historicalSnapshot)
+  assert.equal(await comparisonView(page).count(),0)
+  await datasetPicker(page).selectOption('technical')
+  await comparisonView(page).check()
+  await checkComparison(page)
+  assert.equal(await comparisonSearch.inputValue(),'')
+  assert.equal(await support.inputValue(),'all')
+  console.log('Paired quotation metrics, before/after evidence, filters, keyboard, provenance and dataset isolation: PASS')
+
 }
 async function mobile(page) {
   const snapshot = technicalSnapshot
@@ -215,6 +280,16 @@ async function mobile(page) {
   await datasetPicker(page).selectOption('historical')
   await checkQuality(page, historicalSnapshot)
   await checkOverflow(page, '320px historical dataset reflow')
+  await datasetPicker(page).selectOption('technical')
+  await comparisonView(page).check()
+  await checkComparison(page)
+  await page.getByLabel('Refined quotation support',{exact:true}).selectOption('partially_supported')
+  await checkPairedQuote(page,'RAG-001')
+  await openDetails(page,page.locator('details.ed-quote-provenance'))
+  await checkOverflow(page,'320px paired comparison')
+  await page.setViewportSize({width:393,height:852})
+  await checkOverflow(page,'393px paired comparison')
+  await page.screenshot({path:path.join(artifacts,'mobile-quote-comparison.png')})
   console.log('Mobile 393px and 320px reflow with expanded evidence and hashes: PASS')
 }
 async function run(browser, name, options, check) {

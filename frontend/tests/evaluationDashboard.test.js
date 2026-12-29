@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { percent, millis, filterCases, getRanking, getQualityCase } from '../src/lib/evaluationDashboard.js'
+import { percent, millis, filterCases, getRanking, getQualityCase, filterQuoteCases } from '../src/lib/evaluationDashboard.js'
 
 const data = JSON.parse(readFileSync(new URL('../src/data/evaluationSnapshot.json', import.meta.url), 'utf8'))
 
@@ -65,4 +65,28 @@ test('technical query filter and actual source evidence', () => {
   assert.ok(sql.claims[0].text.includes('parameterised queries'))
   assert.equal(getQualityCase(technical.quality.cases, 'RAG-002').criteria_met, 2)
   assert.equal(getQualityCase(technical.quality.cases, 'RAG-008'), null)
+})
+
+const comparison = JSON.parse(readFileSync(new URL('../src/data/evaluationQuoteComparisonSnapshot.json', import.meta.url), 'utf8'))
+
+test('comparison preserves actual paired run counts and limitations', () => {
+  assert.equal(comparison.dataset_sha256, technical.provenance.dataset_sha256)
+  assert.equal(comparison.corpus_sha256, technical.provenance.corpus.corpus_sha256)
+  assert.equal(comparison.provenance.baseline_run_id, technical.provenance.rag.run_id)
+  assert.notEqual(comparison.provenance.refined_run_id, comparison.provenance.baseline_run_id)
+  assert.equal(comparison.before.quotation_support.supported, 0)
+  assert.equal(comparison.after.quotation_support.supported, 4)
+  assert.equal(comparison.after.quotation_support.partially_supported, 1)
+  assert.equal(comparison.fully_supported_quote_delta_percentage_points, 80)
+  assert.equal(comparison.human_review_confirmed, false)
+  assert.equal(comparison.independent_academic_review, false)
+  assert.ok(comparison.cases.every(c => c.source_excerpt.includes(c.before_quote) && c.source_excerpt.includes(c.after_quote)))
+})
+
+test('comparison filtering uses only refined support and real case data', () => {
+  assert.equal(filterQuoteCases(comparison.cases, '', 'supported').length, 4)
+  assert.deepEqual(filterQuoteCases(comparison.cases, '', 'partially_supported').map(c=>c.case_id), ['RAG-001'])
+  assert.deepEqual(filterQuoteCases(comparison.cases, ' SQL ', 'supported').map(c=>c.case_id), ['RAG-002'])
+  assert.equal(filterQuoteCases(comparison.cases, 'ST101', 'partially_supported').length, 0)
+  assert.equal(filterQuoteCases(comparison.cases, '', 'unsupported').length, 0)
 })

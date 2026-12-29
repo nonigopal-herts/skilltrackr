@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import historicalSnapshot from '../data/evaluationSnapshot.json'
 import technicalSnapshot from '../data/evaluationTechnicalSnapshot.json'
+import quoteComparison from '../data/evaluationQuoteComparisonSnapshot.json'
+import QuoteComparisonPanel from './QuoteComparisonPanel.jsx'
 import { CUTOFFS, MODES, METRICS, percent, millis, label, filterCases, getRanking, getQualityCase } from '../lib/evaluationDashboard.js'
 import './evaluationDashboard.css'
 
@@ -139,6 +141,10 @@ export default function EvaluationDashboard() {
   const [dataset, setDataset] = useState('technical')
   const { retrieval, rag, quality, provenance } = datasets[dataset]
   const rs = rag.summary, qs = quality.summary
+  const changeDataset = next => {
+    setDataset(next)
+    if (next === 'historical' && view === 'comparison') setView('rag')
+  }
   useEffect(() => {
     const previousTitle = document.title
     document.title = 'AI Evaluation Lab | SkillTrackr'
@@ -151,28 +157,29 @@ export default function EvaluationDashboard() {
     </header>
     <section className="ed-section ed-dataset" aria-label="Dataset selection">
       <label className="ed-control">Evaluation dataset
-        <select aria-label="Evaluation dataset" value={dataset} onChange={e => setDataset(e.target.value)}>
+        <select aria-label="Evaluation dataset" value={dataset} onChange={e => changeDataset(e.target.value)}>
           <option value="technical">Technical questions · v2.0.0</option>
           <option value="historical">Original benchmark · v1.0.0</option>
         </select>
       </label>
-      <p className="ed-note">Each version is a separate measured report set. The catalogue is unchanged, but the questions differ, so the scores are not a controlled before-and-after comparison.</p>
+      <p className="ed-note">Original and technical datasets have different questions; their scores are not a controlled before-and-after comparison. The technical quotation improvement view compares two runs on the same dataset.</p>
     </section>
-    <div className="ed-stats ed-overview">
+    {view !== 'comparison' && <div className="ed-stats ed-overview">
       <Card label="Catalogue" value={provenance.corpus.modules + ' modules'} detail={provenance.corpus.documents + ' documents · ' + provenance.corpus.chunks + ' embedded chunks'} />
       <Card label="Hybrid Recall@5" value={percent(retrieval.summary.hybrid.cutoffs['5'].recall)} detail={retrieval.summary.hybrid.cutoffs['5'].positive_cases + ' positive test queries'} />
       <Card label="RAG status matches" value={rs.status_matches + '/' + rs.cases} detail="Behaviour, not answer accuracy" />
-      <Card label="Quotation support" value={qs.quotation_support.supported + '/' + qs.reviewed_claim_count} detail="AI-assisted · human review pending" tone="ed-attention" />
-    </div>
+      <Card label={dataset === 'technical' ? "Baseline quotation support" : "Quotation support"} value={qs.quotation_support.supported + '/' + qs.reviewed_claim_count} detail="AI-assisted · human review pending" tone="ed-attention" />
+    </div>}
     <fieldset className="ed-switch"><legend className="ed-sr">Evaluation view</legend>
       <label><input type="radio" name="evaluation-view" value="retrieval" checked={view === 'retrieval'} onChange={() => setView('retrieval')} />Retrieval benchmark</label>
       <label><input type="radio" name="evaluation-view" value="rag" checked={view === 'rag'} onChange={() => setView('rag')} />RAG &amp; semantic quality</label>
+      {dataset === 'technical' && <label><input type="radio" name="evaluation-view" value="comparison" checked={view === 'comparison'} onChange={() => setView('comparison')} />Quotation improvement</label>}
     </fieldset>
-    {view === 'retrieval' ? <RetrievalPanel key={'retrieval-' + dataset} retrieval={retrieval} /> : <QualityPanel key={'rag-' + dataset} rag={rag} quality={quality} />}
-    <details key={'provenance-' + dataset} className="ed-section ed-provenance"><summary>Report provenance and limitations</summary>
+    {view === 'retrieval' ? <RetrievalPanel key={'retrieval-' + dataset} retrieval={retrieval} /> : view === 'comparison' ? <QuoteComparisonPanel key="quote-comparison" comparison={quoteComparison} /> : <QualityPanel key={'rag-' + dataset} rag={rag} quality={quality} />}
+    {view !== 'comparison' && <details key={'provenance-' + dataset} className="ed-section ed-provenance"><summary>Report provenance and limitations</summary>
       <p>This is a read-only snapshot of executed local evaluations, not a live monitor. Results are specific to a small synthetic test dataset; no actual student data or independent academic validation.</p>
       <dl><dt>Dataset</dt><dd>{provenance.dataset_id} v{provenance.dataset_version}</dd><dt>Dataset SHA-256</dt><dd className="ed-hash">{provenance.dataset_sha256}</dd><dt>Corpus SHA-256</dt><dd className="ed-hash">{provenance.corpus.corpus_sha256}</dd>
       {['retrieval', 'rag', 'quality'].map(key => <React.Fragment key={key}><dt>{label(key)} report</dt><dd className="ed-hash">{provenance[key].path}<br />{provenance[key].generated_at_utc}<br />Run: {provenance[key].run_id || provenance[key].source_run_id}<br />SHA-256: {provenance[key].sha256}</dd></React.Fragment>)}</dl>
-    </details>
+    </details>}
   </main>
 }
