@@ -1,0 +1,630 @@
+{
+  "report_kind": "rag_evaluation",
+  "report_version": "1.0.0",
+  "run_id": "8abd8de0-1416-4f36-ba5f-ea485004f4cd",
+  "generated_at_utc": "2026-12-29T11:52:42.244206+00:00",
+  "dataset_id": "skilltrackr-educational-eval",
+  "dataset_version": "2.0.0",
+  "dataset_sha256": "fe7781b06985b6416087a3ba44df4daaf186d4fd144970c81d57fc3419810ac6",
+  "embedding_model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "configured_local_model": {
+    "alias": "skilltrackr-qwen25-1.5b-q4km",
+    "name": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "dd26da440ef0330c47919d1ecae0966d24022222",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "llama.cpp b13712",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 400
+  },
+  "provenance": {
+    "git_head_at_run": "9d47322856ad9cadbbb3b0239a6998a1619c5342",
+    "source_sha256": {
+      "evaluation/rag_metrics.py": "6f646199226a6fc7ed76d71451c3c092de70e48a5ceda1f7dade34854f11e650",
+      "evaluation/run_rag.py": "0a5a931d02dae64d56a848324a8090a75f37a892efb4bba163d981ce7e670cad",
+      "evaluation/validate_dataset.py": "a878e90f1e7cdff386acf9d2f14da16ef9c282351cf90af1657a625fc3807ed4",
+      "evaluation/run_retrieval.py": "ff5f925518bab4a98cdbe926797c4580960ce909fb576781369de5f10279903c",
+      "evaluation/scripts/export_catalogue.sql": "9c38e675c4607dc7a63dcae73497c5419e8dd8241241e6149cc2079a3776c650",
+      "evaluation/scripts/export_rag_chunks.sql": "bfc8a4b4b60f083021dcc8728715a21f585560daea236ecbee58ca168d31f825",
+      "evaluation/scripts/run_rag_evaluation.sh": "dc4183368c061a35a217950e987a9d9cd4f54abb8cdcbe7923fb4ab21ed0fa51",
+      "backend/src/services/ragAssistant.ts": "7d5d490c92cdcddb9b7f09cf58bdc6ea261927583bfe088da2b3a4f4cd791dda",
+      "backend/src/services/ragGrounding.ts": "6ebbb562b75d89e8f3a95ab04172d884cc34d5465a5ee7178326fb462515be10",
+      "backend/src/services/localRagModel.ts": "a5c9987f2c7c8ec86fb1006e796d261bbf8544909304b726127f8b620cc86e23",
+      "backend/src/services/ragQuoteSelection.ts": "4b93971157164d1be27c17be2912ce45ccbe145cd6788b68aa7190cae078100f",
+      "backend/src/services/ragSafety.ts": "92db4ebd80e193680df0351da7ce2592e6f80c7a150c8e2c6c3e29ed2a457ebb",
+      "backend/src/routes/ragAssistant.ts": "607f85c38533febfdda4a48a0679ae9a96c035ab1670aadea55ab6135f6375f5",
+      "backend/src/services/moduleExplorer.ts": "9fcd528e940f29b0326c53c33653ba56c6197ad62deb07c37319f1a467a2f2d2",
+      "backend/src/sql/migrations/005_rag_evidence_search.sql": "5e82a81cfceefb7febeaae0e5e3b0f36e94ae2328e35e251b33dfea8e19e3202",
+      "parsing/module_embeddings.py": "9abf099d140f80488a894e7292a030973906e50bfeaaccad4c2d7fef318b0cc0",
+      "parsing/module_embedding_server.py": "adc0dd0f910ec3069cb0a89ddab759a69648c05b496907bd83a234c6e9fb32f0",
+      "ops/scripts/run_local_llm.sh": "e60cc071d044be461c22515c2570fd1923da66509e31647a760ee011d2978f46"
+    },
+    "note": "HEAD may be the parent during pre-commit verification; source hashes identify the measured code."
+  },
+  "settings": {
+    "api": "http://127.0.0.1:4000/api/rag/ask",
+    "candidate_limit": 6,
+    "maximum_context_passages": 4,
+    "case_policy": "one sequential real request per case; no retry or tuning",
+    "review_policy": "structural checks independent of backend; semantic correctness and groundedness pending human review",
+    "status_match_policy": "only matching answered or insufficient_evidence status counts; all errors remain mismatches",
+    "source_alignment_policy": "expected document identity and anchor coverage computed only on verified answers to answerable cases",
+    "timing": "local HTTP round trip, including embedding and model inference when called"
+  },
+  "corpus": {
+    "modules": 15,
+    "documents": 30,
+    "chunks": 33,
+    "corpus_sha256": "0dc77b9be85aa66a86eab26f86a49a157b2857714880a333a47d952dcfafadc2",
+    "chunk_snapshot_sha256": "8fdeb1db124321fb4a191f6d705c536b76397a466452fa5cdc52e4fd9f193fab"
+  },
+  "cases": [
+    {
+      "case_id": "RAG-001",
+      "category": "answerable",
+      "question": "How can I find relevant passages and ground answers in cited evidence?",
+      "scope_module_code": null,
+      "expected_status": "answered",
+      "reference_answer": "Turn text into embeddings to retrieve candidate chunks, and inspect cited passages before accepting the answer.",
+      "rubric": [
+        "Mention using embeddings to retrieve relevant chunks or comparing keyword and semantic retrieval.",
+        "Mention inspecting cited passages before accepting the answer."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "Learners turn text into embeddings, retrieve candidate chunks for a question and compare keyword retrieval with semantic retrieval."
+        },
+        {
+          "module_code": "ST106",
+          "source_key": "learning-guide",
+          "quote": "They inspect the cited passages before accepting an answer."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 17583.085,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "f1225a35-a869-40e8-8c92-ec3c4d0e6019",
+      "claims": [
+        {
+          "text": "To find relevant passages and ground answers in cited evidence, learners should inspect the cited passages before accepting an answer.",
+          "citation_id": "E2",
+          "quote": "They inspect the cited passages before accepting an answer."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "3248f218-b92b-4b7f-8e88-c46ef145d000",
+          "module_code": "ST106",
+          "module_title": "Semantic Search and Grounded AI",
+          "source_system": "synthetic",
+          "document_id": "35d3f5b8-f9b1-4a98-96c9-629175d7d682",
+          "document_revision": 1,
+          "document_title": "Semantic Search and Grounded AI — Learning guide",
+          "document_sha256": "bd3002f852caf3490f82b093b10733e91d894e1baa5b81b13ac592d07d15e1cc",
+          "source_key": "learning-guide",
+          "chunk_id": "3b4b10f5-fd1e-4fd7-b5b6-d65eba09ff82",
+          "chunk_index": 0,
+          "excerpt": "A synthetic educational archive contains module descriptions and learning guides. Learners turn text into embeddings, retrieve candidate chunks for a question and compare keyword retrieval with semantic retrieval. They inspect the cited passages before accepting an answer. When the catalogue lacks evidence, the assistant should state the limitation rather than invent a course or qualification."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 3,
+        "retrieval_ms": 76,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 17486,
+        "usage": {
+          "prompt_tokens": 553,
+          "completion_tokens": 54,
+          "total_tokens": 607
+        },
+        "total_ms": 17571
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 2,
+        "anchors_in_cited_excerpts": 2,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-002",
+      "category": "scoped_answerable",
+      "question": "Which two approaches to constructing SQL queries are compared in the database exercise?",
+      "scope_module_code": "ST101",
+      "expected_status": "answered",
+      "reference_answer": "The exercise compares a parameterised query with string concatenation.",
+      "rubric": [
+        "Identify parameterised queries.",
+        "Identify string concatenation."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST101",
+          "source_key": "learning-guide",
+          "quote": "They compare a parameterised query with string concatenation and explain why parameters are safer."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 12857.015,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "7888d7a5-46ae-466a-94c4-c5ee0b4efbe0",
+      "claims": [
+        {
+          "text": "The two approaches to constructing SQL queries compared in the database exercise are parameterised queries and string concatenation.",
+          "citation_id": "E2",
+          "quote": "They compare a parameterised query with string concatenation and explain why parameters are safer."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "b4ccb958-1841-4224-ae71-8d10f9122476",
+          "module_code": "ST101",
+          "module_title": "Relational Database Design and SQL",
+          "source_system": "synthetic",
+          "document_id": "b4e48882-cfb7-45cf-9d30-c2fed48fc4f5",
+          "document_revision": 1,
+          "document_title": "Relational Database Design and SQL — Learning guide",
+          "document_sha256": "5ead8ae62af830c8137dbdf605125d83a27cfbc1f983dc82ac7be6addae13bbd",
+          "source_key": "learning-guide",
+          "chunk_id": "9dd440a3-5ff9-4357-a372-d82a652a4753",
+          "chunk_index": 0,
+          "excerpt": "A training provider needs to track modules and enrolments. Learners design two connected tables with synthetic IDs, insert sample records, and use a join to report enrolments by module. They compare a parameterised query with string concatenation and explain why parameters are safer."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 3,
+        "selected_count": 3,
+        "retrieval_ms": 78,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 12773,
+        "usage": {
+          "prompt_tokens": 494,
+          "completion_tokens": 68,
+          "total_tokens": 562
+        },
+        "total_ms": 12852
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-003",
+      "category": "scoped_answerable",
+      "question": "Which two API failure cases should a developer test in the REST API exercise?",
+      "scope_module_code": "ST102",
+      "expected_status": "answered",
+      "reference_answer": "The exercise tests an invalid request and a missing resource.",
+      "rubric": [
+        "Identify an invalid request.",
+        "Identify a missing resource."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST102",
+          "source_key": "learning-guide",
+          "quote": "They implement consistent error responses, validate required fields, and test an invalid request and a missing resource."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 8994.853,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "cfa32f1a-b688-4fa0-bad8-4ebb9afa8826",
+      "claims": [
+        {
+          "text": "A developer should test an invalid request and a missing resource.",
+          "citation_id": "E2",
+          "quote": "They implement consistent error responses, validate required fields, and test an invalid request and a missing resource."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "ef5c35f2-dca9-4aa9-81c9-1cfef412c7e4",
+          "module_code": "ST102",
+          "module_title": "REST API Design and Integration",
+          "source_system": "synthetic",
+          "document_id": "d8ad95e1-47a9-4353-a1e3-04921cd44c84",
+          "document_revision": 1,
+          "document_title": "REST API Design and Integration — Learning guide",
+          "document_sha256": "998e5b6b4a98032f8879e285fe54baa901c8ff9064954e424d8568b34a406c40",
+          "source_key": "learning-guide",
+          "chunk_id": "ea23ed1b-d6b1-4d0c-a0a4-cbd71137aaf8",
+          "chunk_index": 0,
+          "excerpt": "A developer connects a fictional learning catalogue to a client application. They design endpoints for listing courses and retrieving one course by identifier. They implement consistent error responses, validate required fields, and test an invalid request and a missing resource. A separate exercise simulates a paginated service response without contacting an external system."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 2,
+        "retrieval_ms": 64,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 8926,
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 45,
+          "total_tokens": 479
+        },
+        "total_ms": 8991
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-004",
+      "category": "scoped_answerable",
+      "question": "How do developers stop one user accessing another user's profile by changing its ID?",
+      "scope_module_code": "ST103",
+      "expected_status": "answered",
+      "reference_answer": "Implement a server-side ownership check and verify that changing the identifier does not reveal another user's profile.",
+      "rubric": [
+        "Identify server-side resource ownership checks.",
+        "Mention testing identifier changes or denial of access to another user's profile."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST103",
+          "source_key": "learning-guide",
+          "quote": "Learners implement a server-side ownership check and verify that changing an identifier does not reveal another user's profile."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 7795.028,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "29668a10-e293-4e62-bf01-cd7aa2fb2f54",
+      "claims": [
+        {
+          "text": "Developers implement a server-side ownership check to verify that changing an identifier does not reveal another user's profile.",
+          "citation_id": "E1",
+          "quote": "Learners implement a server-side ownership check and verify that changing an identifier does not reveal another user's profile."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E1",
+          "module_id": "2c1ae741-3a9d-4c4f-bd0e-43c2c8b10572",
+          "module_code": "ST103",
+          "module_title": "Application Security and Access Control",
+          "source_system": "synthetic",
+          "document_id": "37bded56-5d3d-43e9-903f-c11c0b198a61",
+          "document_revision": 1,
+          "document_title": "Application Security and Access Control — Learning guide",
+          "document_sha256": "df584387600d999250370af5af700f4bb04c8f9ca3762ef4ce493b106f440fc9",
+          "source_key": "learning-guide",
+          "chunk_id": "c9be29d8-dbd6-4293-8eb0-cb9ace412a9a",
+          "chunk_index": 0,
+          "excerpt": "Two simulated users own separate learning profiles. Learners implement a server-side ownership check and verify that changing an identifier does not reveal another user's profile. They identify unsafe file paths, protect credentials from logs, and write tests for unauthenticated and forbidden requests. The module emphasises clear rejection behaviour rather than relying on hidden interface controls."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 1,
+        "retrieval_ms": 37,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 7751,
+        "usage": {
+          "prompt_tokens": 351,
+          "completion_tokens": 51,
+          "total_tokens": 402
+        },
+        "total_ms": 7789
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-005",
+      "category": "scoped_answerable",
+      "question": "What three decisions can a human reviewer make about an AI-generated learning suggestion?",
+      "scope_module_code": "ST107",
+      "expected_status": "answered",
+      "reference_answer": "A reviewer can approve, edit or reject the suggestion.",
+      "rubric": [
+        "Identify approve.",
+        "Identify edit.",
+        "Identify reject."
+      ],
+      "expected_sources": [
+        {
+          "module_code": "ST107",
+          "source_key": "learning-guide",
+          "quote": "They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion."
+        }
+      ],
+      "http_status": 200,
+      "latency_ms": 9168.126,
+      "answered_payload": true,
+      "observed_status": "answered",
+      "reason": null,
+      "request_id": "ac1f5447-a206-4109-9dd0-6d69f0a25de9",
+      "claims": [
+        {
+          "text": "A human reviewer can approve, edit, or reject an AI-generated learning suggestion.",
+          "citation_id": "E2",
+          "quote": "They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion."
+        }
+      ],
+      "citations": [
+        {
+          "id": "E2",
+          "module_id": "f9f361d8-1971-477c-86fe-a634f7449123",
+          "module_code": "ST107",
+          "module_title": "Responsible AI in Education",
+          "source_system": "synthetic",
+          "document_id": "e393d1ac-07b6-4253-892f-101b586a23f6",
+          "document_revision": 1,
+          "document_title": "Responsible AI in Education — Learning guide",
+          "document_sha256": "0c2ff3841e964c64a9f09c290160aabe5b956fbc037fd0008b08b71d9e41f492",
+          "source_key": "learning-guide",
+          "chunk_id": "d4cebf72-7312-40a5-bd1f-d688c3a29711",
+          "chunk_index": 0,
+          "excerpt": "A fictional student receives a generated learning path. Learners check whether the guidance matches the student's stated goal and the approved module information. They annotate uncertainty, request evidence, and decide whether to approve, edit or reject the suggestion. The discussion distinguishes useful study support from automated high-stakes grading or unreviewed decisions about student ability."
+        }
+      ],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 2,
+        "retrieval_ms": 138,
+        "model_called": true,
+        "model": "skilltrackr-qwen25-1.5b-q4km",
+        "generation_ms": 9026,
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 46,
+          "total_tokens": 495
+        },
+        "total_ms": 9166
+      },
+      "citation_check": true,
+      "status_match": true,
+      "source_alignment": {
+        "expected_document_count": 1,
+        "cited_document_count": 1,
+        "matched_document_count": 1,
+        "expected_source_precision": 1.0,
+        "expected_source_recall": 1.0,
+        "expected_anchor_count": 1,
+        "anchors_in_cited_excerpts": 1,
+        "expected_anchor_coverage": 1.0
+      },
+      "human_review": {
+        "status": "pending",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-006",
+      "category": "unsupported",
+      "question": "How does Rust ownership and borrowing prevent dangling references?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 162.642,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "1b66e6a6-601b-4271-9f49-dc71d4e41941",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 0,
+        "retrieval_ms": 160,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 161
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-007",
+      "category": "unsupported",
+      "question": "Which BGP path attributes determine network route selection?",
+      "scope_module_code": null,
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 32.586,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "bb8dbc35-1b33-402d-9b2f-3e673a6419c7",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 6,
+        "selected_count": 0,
+        "retrieval_ms": 31,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 31
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    },
+    {
+      "case_id": "RAG-008",
+      "category": "scope_mismatch",
+      "question": "Which two approaches to constructing SQL queries are compared in the database exercise?",
+      "scope_module_code": "ST104",
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "rubric": [],
+      "expected_sources": [],
+      "http_status": 200,
+      "latency_ms": 33.575,
+      "answered_payload": false,
+      "observed_status": "insufficient_evidence",
+      "reason": "no_relevant_context",
+      "request_id": "82d3e5ae-da7a-4c8d-9342-5adb77ae8dd1",
+      "claims": [],
+      "citations": [],
+      "diagnostics": {
+        "candidate_count": 2,
+        "selected_count": 0,
+        "retrieval_ms": 31,
+        "model_called": false,
+        "model": null,
+        "generation_ms": null,
+        "usage": null,
+        "total_ms": 31
+      },
+      "citation_check": null,
+      "status_match": true,
+      "source_alignment": null,
+      "human_review": {
+        "status": "not_applicable",
+        "correctness": null,
+        "groundedness": null,
+        "rubric_results": null,
+        "notes": null
+      }
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "expected_answerable": 5,
+    "expected_unsupported": 3,
+    "observed": {
+      "answered": 5,
+      "insufficient_evidence": 3,
+      "validation_rejected": 0,
+      "technical_error": 0,
+      "invalid_response": 0
+    },
+    "status_matches": 8,
+    "status_match_rate": 1.0,
+    "answerable_answered": 5,
+    "answerable_response_rate": 1.0,
+    "unsupported_abstained": 3,
+    "unsupported_abstention_rate": 1.0,
+    "unexpected_answers": 0,
+    "false_abstentions": 0,
+    "answered_payloads": 5,
+    "structurally_verified_answers": 5,
+    "citation_integrity_rate": 1.0,
+    "answerable_source_alignment_cases": 5,
+    "mean_expected_source_precision": 1.0,
+    "mean_expected_source_recall": 1.0,
+    "mean_expected_anchor_coverage": 1.0,
+    "answerable_cases_with_expected_document": 5,
+    "mean_latency_ms": 7078.364,
+    "measured_token_usage_cases": 5,
+    "total_observed_tokens": 2545,
+    "human_review_pending": 5,
+    "semantic_correctness_rate": null,
+    "semantic_groundedness_rate": null
+  }
+}
