@@ -1,175 +1,107 @@
-# SkillTrackr 🚀
-**Applied AI system for resume skill extraction and career/course recommendations using a hybrid TypeScript + Python architecture.**
+# SkillTrackr — Educational Technology & Applied AI
 
-SkillTrackr is a full-stack applied AI project that analyses resumes (PDF/DOCX), extracts skills using NLP, and recommends relevant learning paths and career directions using **embedding-based retrieval** and structured rules.
+A full-stack educational software portfolio extending my MSc dissertation at the University of Hertfordshire, originally designed to recommend courses and career paths for career switchers based on their skills.
 
-This repository is intentionally structured as a **production-style multi-service system** (frontend + backend + parsing service + PostgreSQL), and is documented as a **reference implementation** for engineers interested in operationalising NLP and embeddings in real software engineering workflows.
+The extension demonstrates how a learning technology team could make module information searchable, deliver source-grounded learning assistance, evaluate AI output, introduce human review, and integrate learning-platform content safely. Built through iterative, AI-assisted development with versioned commits and local verification.
 
----
+**Scope:** working local prototype with synthetic educational content. No paid AI APIs, live institutional LMS connection or production cloud deployment.
 
-## Why SkillTrackr Exists
-Keyword-based matching fails when resumes and job roles use different phrasing for the same skill (e.g., *“Node.js”* vs *“JavaScript runtime”*). SkillTrackr was built to demonstrate a practical, engineering-focused approach using:
+[Demo and verification guide](docs/PORTFOLIO_DEMO.md) · [Original MSc project](README.dissertation.md) · [Technical development records](docs/commits/)
 
-- **Deterministic skill extraction** via *spaCy PhraseMatcher* with synonym expansion  
-- **Semantic matching** using *Sentence Transformers* embeddings  
-- **Vector storage and similarity search** using *pgvector* in PostgreSQL  
-- Clear separation between **product backend** (TypeScript/Express) and **AI parsing & embedding services** (FastAPI/Python)
+## Five connected tools
 
-The result is a concrete, end-to-end example of **applied NLP + vector retrieval**, rather than a theoretical or keyword-based prototype.
+| Tool | Educational purpose | Implementation |
+| --- | --- | --- |
+| Module Explorer | Help learners find relevant technical modules | PostgreSQL full-text search, pgvector semantic search, reciprocal rank fusion (RRF), evidence and source details |
+| Learning Assistant | Answer questions using available learning material | Hybrid chunk retrieval, bounded context, local Qwen2.5 1.5B Instruct, validated citations, explicit insufficient-evidence responses |
+| AI Evaluation Lab | Compare retrieval and assess AI output quality | Versioned datasets, Precision@K, Recall@K, MRR, response behaviour, citation checks, rubric and quotation comparisons |
+| Human Review | Enable authorized people to inspect and decide on AI answers | Frozen originals, role-based access, approve/edit/reject, evidence checks and attributable final decisions |
+| Canvas Staging | Demonstrate controlled ingestion of LMS learning content | Local Canvas REST mock, pagination, content fingerprints, revision-controlled staging, sync history and public-catalogue isolation |
 
----
+## Architecture
 
-## High-Level Architecture
-![Architecture](./img/skilltrackr-system-design.png "System Architecture")
+```mermaid
+flowchart TD
+    UI["React / Vite — five educational tools"]
+    API["TypeScript / Express REST API"]
+    DB[("PostgreSQL 16 + pgvector")]
+    EMB["Python / MiniLM — 384-dimensional embeddings"]
+    LLM["llama.cpp — local Qwen2.5 1.5B"]
+    CAN["Local Canvas REST mock"]
+    SYNC["Paginated ingestion and revision tracking"]
+    EVAL["Python evaluation scripts"]
+    REPORT["Frozen JSON reports"]
+    UI --> API
+    API --> DB
+    API --> EMB
+    API --> LLM
+    CAN --> SYNC --> DB
+    EVAL --> API
+    EVAL --> REPORT
+    REPORT -->|"Build-time snapshots"| UI
+    REPORT -->|"Validated import"| DB
+```
 
+The original dissertation's résumé parsing and recommendation features are preserved separately. The new educational catalogue contains 15 synthetic modules, 30 source documents and 33 embedded chunks.
 
-### Frontend
-- React + Vite + Tailwind  
-- User onboarding, profile management, resume upload, and recommendation views
+## Measured results
 
-### Backend
-- Node.js + Express + TypeScript  
-- JWT authentication, profile management, resume upload, orchestration  
-- PostgreSQL access via `pg`
+The following are actual local development-set observations, not production or independently validated educational outcomes.
 
-### Parsing / Intelligence Service
-- FastAPI + Python  
-- Resume parsing (PDF/DOCX)  
-- Skill extraction using spaCy  
-- Embedding generation via Sentence Transformers
+### Technical retrieval benchmark — dataset v2
 
-### Database
-- PostgreSQL with `pgvector` and `pgcrypto` extensions
+24 technical requests per method (21 positive, 3 no-match); K = 5. Positive-case macro metrics exclude no-match queries.
 
----
+| Method | Precision@5 | Recall@5 | MRR@5 | No-match return rate | Mean request latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keyword | 0.0952 | 0.4048 | 0.4286 | 0/3 | 3.49 ms |
+| Semantic | 0.2762 | 1.0000 | 1.0000 | 3/3 | 76.36 ms |
+| Hybrid | 0.2762 | 1.0000 | 1.0000 | 3/3 | 52.99 ms |
 
-## Data Flow (How It Works)
-1. User registers/logs in (JWT) and sets preferences (target role, interests, budget, hours/week, etc.)  
-2. Resume (PDF/DOCX) is uploaded to the backend  
-3. Backend forwards resume content to the parsing service  
-4. Parsing service:
-   - extracts skills via spaCy matching (+ synonyms)  
-   - generates embeddings for extracted content  
-5. Backend performs **pgvector similarity queries** to retrieve relevant courses  
-6. Recommendations are returned with *“Why recommended”* explanations and user controls (save / hide / completed)
+Semantic and hybrid retrieval found every labelled relevant module within the top five in this small dataset. Both also returned results for every no-match query; retrieval relevance is not an answer-confidence score.
 
----
+[Technical retrieval report](evaluation/reports/retrieval-technical-v2.json)
 
-## Key Features
-- **Authentication:** JWT-based registration and login  
-- **Profile Management:** target role, interests, budget, hours/week, language, image upload  
-- **Resume Upload:** secure PDF/DOCX ingestion  
-- **Skill Extraction:** spaCy PhraseMatcher with synonym handling  
-- **Recommendations:** embedding-based retrieval combined with rules, including:
-  - *Why recommended* explanations  
-  - Filters  
-  - Save / Hide / Completed states  
+### RAG output and evidence quality
 
----
+- Five of five answerable questions answered; three of three unsupported questions abstained in both recorded technical runs.
+- Five of five answered payloads passed independent structural citation checks; this does not establish factual accuracy.
+- An AI-assisted preliminary paired review found fully supporting quotations improved from **0/5 to 4/5**, with one partially supporting quotation, while the five claim texts and full cited excerpts stayed unchanged.
+- Four of five answer rubrics were fully met before and after refinement. Independent human academic review is pending.
 
-## Project Layout
+[Baseline RAG report](evaluation/reports/rag-technical-v2.json) · [Refined run](evaluation/reports/rag-technical-v2-quote-refined.json) · [Paired comparison](evaluation/reports/rag-technical-v2-quote-comparison.json)
+
+The comparison isolates a quotation-selection improvement; it is not a claim that overall answer accuracy, generalization or educational effectiveness improved.
+
+## Run the local demonstration
+
+From the **prepared** development Codespace, with the database, dependencies, local models and synthetic data already initialized:
+
 ```bash
-.
-├─ docker-compose.yml
-├─ .env.example
-├─ backend/        # Express + TypeScript (API, auth, orchestration, DB access)
-├─ parsing/        # FastAPI + spaCy + embeddings (resume parsing + vectorization)
-├─ frontend/       # React + Vite + Tailwind (UI)
-└─ ops/pgadmin/    # Local ops tooling (optional)
+bash frontend/scripts/run_module_explorer_demo.sh --portfolio
 ```
 
-## Tech Stack
-### Backend (backend/)
+Open the root URL on privately forwarded port 5173. Keep other service ports private. For the integration smoke test:
 
-**Express + TypeScript:**
-
-**Key dependencies:** express, jsonwebtoken, bcryptjs, multer, pg, uuid
-
-**Scripts**
-```
-npm run dev      # ts-node-dev
-npm run seed
-npm run build
-npm start
+```bash
+bash frontend/scripts/run_module_explorer_demo.sh --portfolio-acceptance
 ```
 
-**Frontend (frontend/)**
-- React + Vite
-- Tailwind CSS
+See the [demo guide](docs/PORTFOLIO_DEMO.md) for the setup references, a five-tool walkthrough, focused test commands and known limitations. A clean-machine setup is not independently verified by this documentation change.
 
-**Scripts**
-```
-npm run dev
-npm run build
-npm run preview
-```
+## Engineering practices and evidence
 
-**Parsing Service (parsing/)**
-- FastAPI + Uvicorn
+- Database migrations, repeatable seeds, deterministic chunking and repeat-import checks.
+- Bounded API requests, parameterized SQL, validation, explicit model-service failures and scoped source access.
+- Local prompt-injection regression tests and exclusion of unpublished Canvas staging content from public search/RAG.
+- Reviewer authentication and explicit permission assignment; preservation of original answers and evidence.
+- Automated Python, Node, SQL and real browser tests, including keyboard access, focus, and 393px/320px mobile reflow.
+- Frozen benchmark datasets/reports with hashes, model and run provenance, and documented limitations.
 
-**NLP stack:**
-- spaCy
-- sentence-transformers
-- rapidfuzz
-- PyMuPDF (PDF parsing)
-- python-docx (DOCX parsing)
+See the [integration verification](docs/commits/ST-007-06/README.md) and [quotation comparison implementation](docs/commits/ST-008-04/README.md). The last full portfolio smoke test preceded the quotation refinement; later focused evaluation and safety checks passed.
 
-#### Quick Start (Local)
+## Limits and next steps
 
-#### Requirements: Docker + Docker Compose
-```
-cp .env.example .env
-docker compose up --build
-```
+The Canvas adapter is tested against a local mock, not a live university instance or LTI 1.3 launch. The catalogue and evaluation examples are synthetic. The small, developer-labelled benchmark needs larger independent evaluation and genuine academic/learner feedback. The reviewer workflow is implemented, but it is not evidence of independent academic approval. Accessibility checks are not WCAG certification; security regressions are not a security audit. Institutional privacy, DART/DPIA and ICT approval, production authentication, operational monitoring and cloud deployment remain future work.
 
-After services are running, seed the database:
-```
-docker compose exec backend npm run seed
-```
-
-Open the frontend at:
-
-http://localhost:5173
-
-#### Seeding & Embeddings
-
-Seed data lives in:
-```
-backend/seeds/skills.csv
-
-backend/seeds/courses.csv
-```
-**Running npm run seed:**
-- ingests skills and courses
-- generates embeddings via the parsing service
-- stores vectors in PostgreSQL using pgvector
-
-If the CSV files are updated, re-running the seed process regenerates embeddings and refreshes recommendations.
-
-### Design Decisions & Trade-offs
-
-**Service separation:** AI parsing and embeddings are handled in Python (FastAPI), while product and orchestration logic remain in TypeScript (Express), improving maintainability and team scalability.
-
-**Embeddings over keywords:** semantic similarity provides more robust matching than keyword-based approaches.
-
-**pgvector in PostgreSQL:** keeps vector search close to the data layer without introducing additional infrastructure complexity.
-
-**Deterministic extraction + semantic retrieval:** combines reliable rule-based extraction with flexible embedding-based matching.
-
-### Notes on Commit History
-
-This repository was consolidated and published after initial MSc submission and subsequent refactoring and cleanup. The commit history reflects a post-project import and stabilisation pass.
-
-### Reference / Deep Dive
-
-**Technical Deep Dive:** “Building SkillTrackr: A Full Technical Deep Dive into My AI-Powered Resume Skill Extraction” (Medium)
-
-Link: https://medium.com/@sopnonill87/building-skilltrackr-a-full-technical-deep-dive-into-my-ai-powered-resume-skill-extraction-fe335e1e6f62
-
-### Summary
-
-SkillTrackr is a publicly documented, end-to-end applied AI system demonstrating how to operationalise resume parsing, skill extraction, and embedding-based recommendation in a production-style architecture.
-
-It is intended both as:
-- A usable career/course recommendation prototype, and
-- A reference implementation for engineers building NLP and vector retrieval systems.
+The project demonstrates practical design and verification choices, not production readiness.
