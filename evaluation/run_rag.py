@@ -69,7 +69,8 @@ def provenance():
         "evaluation/run_retrieval.py", "evaluation/scripts/export_catalogue.sql",
         "evaluation/scripts/export_rag_chunks.sql", "evaluation/scripts/run_rag_evaluation.sh",
         "backend/src/services/ragAssistant.ts", "backend/src/services/ragGrounding.ts",
-        "backend/src/services/localRagModel.ts", "backend/src/routes/ragAssistant.ts",
+        "backend/src/services/localRagModel.ts", "backend/src/services/ragQuoteSelection.ts",
+        "backend/src/services/ragSafety.ts", "backend/src/routes/ragAssistant.ts",
         "backend/src/services/moduleExplorer.ts", "backend/src/sql/migrations/005_rag_evidence_search.sql",
         "parsing/module_embeddings.py", "parsing/module_embedding_server.py", "ops/scripts/run_local_llm.sh"
     ]

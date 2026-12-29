@@ -36,7 +36,7 @@ function Answer({ response }) {
   return <>
     <div className="rag-review">
       <strong>Human review required</strong>
-      <p>Source identity and quoted text were checked. This does not prove every claim is factually correct or supported by its quotation.</p>
+      <p>Source identity and quoted text were checked. The server may select a more lexically relevant quotation from the same cited passage. This does not prove factual correctness or semantic support.</p>
     </div>
     <ol className="rag-claims">
       {response.claims.map((claim, index) => <li key={index}>

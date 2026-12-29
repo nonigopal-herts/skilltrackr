@@ -5,6 +5,7 @@ import { validateEmbedding } from './moduleExplorer';
 import type { QueryRunner } from './moduleExplorer';
 import { RAG_POLICY, RagError, validateRagRequest, prepareRagContext, validateRagOutput } from './ragGrounding';
 import type { ReadyContext } from './ragGrounding';
+import { refineValidatedQuotes } from './ragQuoteSelection';
 import type { requestLocalDraft } from './localRagModel';
 
 type Dependencies = {
@@ -41,7 +42,9 @@ export function createRagAssistant({ db, embed, generate }: Dependencies) {
         };
       }
       const draft = await generate(context);
-      const answer = validateRagOutput(draft.raw, context);
+      // Refuse invalid model output before considering any quote refinement.
+      const validated = validateRagOutput(draft.raw, context);
+      const answer = refineValidatedQuotes(validated, context);
       // Whitelist metrics; never return the raw model response or prompt.
       const usage = draft.usage === null ? null : {
         prompt_tokens: draft.usage.prompt_tokens, completion_tokens: draft.usage.completion_tokens,

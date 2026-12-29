@@ -2,7 +2,7 @@
 # Run deterministic security regressions and real API source-isolation checks.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-(cd backend && node -r ts-node/register/transpile-only --test tests/rag_grounding.test.cjs tests/local_rag_model.test.cjs tests/rag_assistant.test.cjs tests/rag_security.test.cjs)
+(cd backend && node -r ts-node/register/transpile-only --test tests/rag_grounding.test.cjs tests/local_rag_model.test.cjs tests/rag_assistant.test.cjs tests/rag_security.test.cjs tests/rag_quote_selection.test.cjs)
 (cd frontend && node --test tests/ragAssistant.test.js && npm run build)
 model_python="$HOME/.venvs/skilltrackr-embeddings/bin/python"
 [[ -x "$model_python" && -x backend/node_modules/.bin/ts-node ]] || {
